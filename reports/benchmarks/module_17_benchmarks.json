@@ -1,0 +1,68 @@
+{
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_logical_cores": 16,
+    "ram_total_gb": 15.34
+  },
+  "dataset_workload": {
+    "raw_rows_parsed": 140256,
+    "raw_customers": 370,
+    "cleaned_15min_rows": 105216,
+    "cleaned_customers": 311,
+    "hourly_rows": 26304,
+    "train_feature_rows": 18312,
+    "feature_count": 27
+  },
+  "pipeline_timings_s": {
+    "ingestion_checksum_and_raw_parse_s": 41.4661,
+    "hourly_transformation_s": 0.297,
+    "xgboost_single_fit_train_split_s": 3.6514,
+    "engine_sha256_verify_and_load_s": 0.021,
+    "forecast_24h_p50_ms": 102.4,
+    "forecast_24h_p95_ms": 137.29,
+    "peak_detection_ms": 0.33
+  },
+  "milp_benchmarks": {
+    "low": {
+      "device_count": 30,
+      "enabled_device_count": 29,
+      "solver_status": "optimal",
+      "solver_runtime_s": 0.0275,
+      "total_wall_s": 0.1757,
+      "binary_vars": 294,
+      "constraints": 167,
+      "peak_reduction_kw": 1179.4000000000233
+    },
+    "medium": {
+      "device_count": 60,
+      "enabled_device_count": 57,
+      "solver_status": "optimal",
+      "solver_runtime_s": 0.103,
+      "total_wall_s": 0.2053,
+      "binary_vars": 562,
+      "constraints": 292,
+      "peak_reduction_kw": 2340.8800000000047
+    },
+    "high": {
+      "device_count": 100,
+      "enabled_device_count": 93,
+      "solver_status": "optimal",
+      "solver_runtime_s": 0.0863,
+      "total_wall_s": 0.1903,
+      "binary_vars": 940,
+      "constraints": 435,
+      "peak_reduction_kw": 3994.0599999999977
+    }
+  },
+  "api_benchmarks": {
+    "health_p50_ms": 6.1,
+    "health_p95_ms": 18.09,
+    "post_forecast_cold_ms": 178.88,
+    "post_optimization_medium_ms": 155.5,
+    "concurrent_16_requests_wall_s": 0.3925,
+    "concurrent_all_succeeded": true
+  },
+  "model_loaded_sha256": "9558b156cdcd6989e686df0b32b53a12"
+}

@@ -1,0 +1,37 @@
+# GridSmart Module 03 — Data Profiling and Exploratory Data Analysis Configuration
+input:
+  raw_file: "data/raw/LD2011_2014.txt"
+  encoding: "utf-8"
+  delimiter: ";"
+  quotechar: '"'
+  decimal_separator: ","
+  timestamp_format: "%Y-%m-%d %H:%M:%S"
+  timezone: "Europe/Lisbon"
+  sampling_minutes: 15
+
+outputs:
+  report_dir: "reports/profiling"
+  figures_dir: "reports/figures"
+  quality_report_filename: "data_quality_report.json"
+  customer_profile_filename: "customer_profile.csv"
+  customer_selection_filename: "customer_selection_report.md"
+  cleaning_rules_filename: "recommended_cleaning_rules.md"
+  log_file: "logs/profiling.jsonl"
+
+customer_selection:
+  # Transparent, reproducible eligibility rules for community simulation candidates
+  max_missing_fraction: 0.0
+  max_negative_count: 0
+  max_infinite_count: 0
+  # 320 customers are active by 2012-01-02 (giving a complete 3-year 2012-2014 window)
+  max_first_nonzero_timestamp: "2012-01-02 00:00:00"
+  min_last_nonzero_timestamp: "2014-12-01 00:00:00"
+  # Active-period zero tolerance (excludes pre-creation leading zeros)
+  max_active_zero_fraction: 0.02
+  # Maximum consecutive zero intervals during active span (96 * 15min = 24 hours)
+  max_consecutive_active_zero_intervals: 96
+  min_mean_kw: 0.1
+  min_std_kw: 0.01
+
+extreme_iqr_multiplier: 3.0
+chunk_size_rows: 20000

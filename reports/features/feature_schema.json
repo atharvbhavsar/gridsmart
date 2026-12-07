@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "uci_eld_2012_2014_community_v1",
+  "feature_version": "1.0.0",
+  "timestamp_column": "timestamp_start",
+  "target_column": "avg_power_kw",
+  "target_unit": "kW",
+  "max_lookback_hours": 168,
+  "feature_names": [
+    "hour_of_day",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "lag_1h",
+    "lag_2h",
+    "lag_24h",
+    "lag_48h",
+    "lag_168h",
+    "rolling_mean_24h",
+    "rolling_std_24h",
+    "rolling_min_24h",
+    "rolling_max_24h",
+    "rolling_mean_168h",
+    "rolling_std_168h",
+    "rolling_min_168h",
+    "rolling_max_168h",
+    "lag_1h_is_complete_hour",
+    "lag_1h_completeness_ratio",
+    "lag_1h_imputed_cell_count",
+    "lag_1h_dst_adjusted_intervals",
+    "rolling_24h_imputed_cells",
+    "rolling_24h_complete_hours"
+  ],
+  "features": [
+    {
+      "name": "hour_of_day",
+      "category": "calendar",
+      "dtype": "int32",
+      "unit": "hour (0-23)",
+      "description": "Hour of day extracted from interval start timestamp (Europe/Lisbon).",
+      "lookback_hours": 0
+    },
+    {
+      "name": "day_of_week",
+      "category": "calendar",
+      "dtype": "int32",
+      "unit": "day_index (0=Mon..6=Sun)",
+      "description": "ISO day of week index (0=Monday through 6=Sunday).",
+      "lookback_hours": 0
+    },
+    {
+      "name": "month",
+      "category": "calendar",
+      "dtype": "int32",
+      "unit": "month (1-12)",
+      "description": "Calendar month of year (1=January through 12=December).",
+      "lookback_hours": 0
+    },
+    {
+      "name": "is_weekend",
+      "category": "calendar",
+      "dtype": "int32",
+      "unit": "binary (0/1)",
+      "description": "Indicator equal to 1 for Saturday/Sunday and 0 for weekdays.",
+      "lookback_hours": 0
+    },
+    {
+      "name": "hour_sin",
+      "category": "cyclical",
+      "dtype": "float64",
+      "unit": "dimensionless [-1, 1]",
+      "description": "Sine encoding of 24-hour daily cycle: sin(2*pi*hour_of_day/24).",
+      "lookback_hours": 0
+    },
+    {
+      "name": "hour_cos",
+      "category": "cyclical",
+      "dtype": "float64",
+      "unit": "dimensionless [-1, 1]",
+      "description": "Cosine encoding of 24-hour daily cycle: cos(2*pi*hour_of_day/24).",
+      "lookback_hours": 0
+    },
+    {
+      "name": "dow_sin",
+      "category": "cyclical",
+      "dtype": "float64",
+      "unit": "dimensionless [-1, 1]",
+      "description": "Sine encoding of 7-day weekly cycle: sin(2*pi*day_of_week/7).",
+      "lookback_hours": 0
+    },
+    {
+      "name": "dow_cos",
+      "category": "cyclical",
+      "dtype": "float64",
+      "unit": "dimensionless [-1, 1]",
+      "description": "Cosine encoding of 7-day weekly cycle: cos(2*pi*day_of_week/7).",
+      "lookback_hours": 0
+    },
+    {
+      "name": "lag_1h",
+      "category": "lag",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Community hourly average power at exact timestamp t - 1 hour(s).",
+      "lookback_hours": 1
+    },
+    {
+      "name": "lag_2h",
+      "category": "lag",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Community hourly average power at exact timestamp t - 2 hour(s).",
+      "lookback_hours": 2
+    },
+    {
+      "name": "lag_24h",
+      "category": "lag",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Community hourly average power at exact timestamp t - 24 hour(s).",
+      "lookback_hours": 24
+    },
+    {
+      "name": "lag_48h",
+      "category": "lag",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Community hourly average power at exact timestamp t - 48 hour(s).",
+      "lookback_hours": 48
+    },
+    {
+      "name": "lag_168h",
+      "category": "lag",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Community hourly average power at exact timestamp t - 168 hour(s).",
+      "lookback_hours": 168
+    },
+    {
+      "name": "rolling_mean_24h",
+      "category": "rolling",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Shifted rolling mean of hourly avg_power_kw over t-24h .. t-1h (excludes current target).",
+      "lookback_hours": 24
+    },
+    {
+      "name": "rolling_std_24h",
+      "category": "rolling",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Shifted rolling sample std of hourly avg_power_kw over t-24h .. t-1h.",
+      "lookback_hours": 24
+    },
+    {
+      "name": "rolling_min_24h",
+      "category": "rolling",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Shifted rolling minimum of hourly avg_power_kw over t-24h .. t-1h.",
+      "lookback_hours": 24
+    },
+    {
+      "name": "rolling_max_24h",
+      "category": "rolling",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Shifted rolling maximum of hourly avg_power_kw over t-24h .. t-1h.",
+      "lookback_hours": 24
+    },
+    {
+      "name": "rolling_mean_168h",
+      "category": "rolling",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Shifted rolling mean of hourly avg_power_kw over t-168h .. t-1h (excludes current target).",
+      "lookback_hours": 168
+    },
+    {
+      "name": "rolling_std_168h",
+      "category": "rolling",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Shifted rolling sample std of hourly avg_power_kw over t-168h .. t-1h.",
+      "lookback_hours": 168
+    },
+    {
+      "name": "rolling_min_168h",
+      "category": "rolling",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Shifted rolling minimum of hourly avg_power_kw over t-168h .. t-1h.",
+      "lookback_hours": 168
+    },
+    {
+      "name": "rolling_max_168h",
+      "category": "rolling",
+      "dtype": "float64",
+      "unit": "kW",
+      "description": "Shifted rolling maximum of hourly avg_power_kw over t-168h .. t-1h.",
+      "lookback_hours": 168
+    },
+    {
+      "name": "lag_1h_is_complete_hour",
+      "category": "quality",
+      "dtype": "int32",
+      "unit": "binary (0/1)",
+      "description": "Whether hour t-1h had all 4 expected 15-min intervals.",
+      "lookback_hours": 1
+    },
+    {
+      "name": "lag_1h_completeness_ratio",
+      "category": "quality",
+      "dtype": "float64",
+      "unit": "ratio (0-1]",
+      "description": "Observed-to-expected 15-min interval ratio at hour t-1h.",
+      "lookback_hours": 1
+    },
+    {
+      "name": "lag_1h_imputed_cell_count",
+      "category": "quality",
+      "dtype": "int32",
+      "unit": "count",
+      "description": "Number of causally imputed customer cells during hour t-1h.",
+      "lookback_hours": 1
+    },
+    {
+      "name": "lag_1h_dst_adjusted_intervals",
+      "category": "quality",
+      "dtype": "int32",
+      "unit": "count",
+      "description": "Number of DST-adjusted 15-min intervals during hour t-1h.",
+      "lookback_hours": 1
+    },
+    {
+      "name": "rolling_24h_imputed_cells",
+      "category": "quality",
+      "dtype": "float64",
+      "unit": "count",
+      "description": "Sum of imputed_cell_count across t-24h .. t-1h.",
+      "lookback_hours": 24
+    },
+    {
+      "name": "rolling_24h_complete_hours",
+      "category": "quality",
+      "dtype": "float64",
+      "unit": "count",
+      "description": "Count of complete hours across t-24h .. t-1h.",
+      "lookback_hours": 24
+    }
+  ],
+  "training_feature_stats": {
+    "hour_of_day": {
+      "mean": 11.5,
+      "std": 6.922375567014396,
+      "min": 0.0,
+      "max": 23.0
+    },
+    "day_of_week": {
+      "mean": 3.0,
+      "std": 2.000054611236272,
+      "min": 0.0,
+      "max": 6.0
+    },
+    "month": {
+      "mean": 6.2988204456094365,
+      "std": 3.539033567079456,
+      "min": 1.0,
+      "max": 12.0
+    },
+    "is_weekend": {
+      "mean": 0.2857142857142857,
+      "std": 0.4517662868735154,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "hour_sin": {
+      "mean": -1.4793273154682076e-17,
+      "std": 0.7071260891742959,
+      "min": -1.0,
+      "max": 1.0
+    },
+    "hour_cos": {
+      "mean": -5.5486899963791137e-17,
+      "std": 0.7071260891742961,
+      "min": -1.0,
+      "max": 1.0
+    },
+    "dow_sin": {
+      "mean": -1.1252588104545056e-17,
+      "std": 0.707126089174296,
+      "min": -0.9749279121818236,
+      "max": 0.9749279121818236
+    },
+    "dow_cos": {
+      "mean": -2.0177054532287684e-17,
+      "std": 0.707126089174296,
+      "min": -0.9009688679024191,
+      "max": 1.0
+    },
+    "lag_1h": {
+      "mean": 204214.54910461028,
+      "std": 80116.52077913359,
+      "min": 85578.6575662947,
+      "max": 445669.6614174781
+    },
+    "lag_2h": {
+      "mean": 204216.0406558015,
+      "std": 80116.451747506,
+      "min": 85578.6575662947,
+      "max": 445669.6614174781
+    },
+    "lag_24h": {
+      "mean": 204229.59493556118,
+      "std": 80116.11670554182,
+      "min": 85578.6575662947,
+      "max": 445669.6614174781
+    },
+    "lag_48h": {
+      "mean": 204249.20362316005,
+      "std": 80112.58177113706,
+      "min": 85578.6575662947,
+      "max": 445669.6614174781
+    },
+    "lag_168h": {
+      "mean": 204268.34871852346,
+      "std": 80127.71388079926,
+      "min": 85578.6575662947,
+      "max": 445669.6614174781
+    },
+    "rolling_mean_24h": {
+      "mean": 204224.14656939852,
+      "std": 34743.07683549795,
+      "min": 111945.13222647241,
+      "max": 301198.30978188856
+    },
+    "rolling_std_24h": {
+      "mean": 70397.92769604812,
+      "std": 21962.80492027014,
+      "min": 18121.6881627518,
+      "max": 134242.29258707495
+    },
+    "rolling_min_24h": {
+      "mean": 102605.70691353161,
+      "std": 8877.450510211258,
+      "min": 85578.6575662947,
+      "max": 129989.09815757285
+    },
+    "rolling_max_24h": {
+      "mean": 283750.3736934298,
+      "std": 57386.23179903306,
+      "min": 141962.23363321173,
+      "max": 445669.6614174781
+    },
+    "rolling_mean_168h": {
+      "mean": 204272.01372155233,
+      "std": 33741.08849100381,
+      "min": 165952.02558889086,
+      "max": 283686.0424885577
+    },
+    "rolling_std_168h": {
+      "mean": 69773.20490676088,
+      "std": 21044.240235982474,
+      "min": 46147.410026639765,
+      "max": 116282.84857662623
+    },
+    "rolling_min_168h": {
+      "mean": 98536.03464834586,
+      "std": 8191.26265412036,
+      "min": 85578.6575662947,
+      "max": 119137.95230912892
+    },
+    "rolling_max_168h": {
+      "mean": 298790.57522294624,
+      "std": 63059.259214350706,
+      "min": 222413.2533922337,
+      "max": 445669.6614174781
+    },
+    "lag_1h_is_complete_hour": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "lag_1h_completeness_ratio": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "lag_1h_imputed_cell_count": {
+      "mean": 0.08464394932284841,
+      "std": 6.397764963717227,
+      "min": 0.0,
+      "max": 582.0
+    },
+    "lag_1h_dst_adjusted_intervals": {
+      "mean": 0.0008737439930100481,
+      "std": 0.046730245072064545,
+      "min": 0.0,
+      "max": 3.0
+    },
+    "rolling_24h_imputed_cells": {
+      "mean": 2.031454783748362,
+      "std": 39.31516717847796,
+      "min": 0.0,
+      "max": 777.0
+    },
+    "rolling_24h_complete_hours": {
+      "mean": 24.0,
+      "std": 0.0,
+      "min": 24.0,
+      "max": 24.0
+    }
+  }
+}

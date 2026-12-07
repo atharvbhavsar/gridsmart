@@ -1,0 +1,28 @@
+# GridSmart Module 14 — FastAPI Backend Configuration
+server:
+  title: "GridSmart Energy Forecasting & Peak Optimization API"
+  version: "0.1.0"
+  cors_allowed_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+    - "http://localhost:3000"
+
+security:
+  # Keep false for isolated local demo; set true (and configure GRIDSMART_API_KEY) for non-local use.
+  require_api_key: false
+  api_key_header: "X-API-Key"
+
+execution:
+  max_optimization_workers: 2
+  max_pending_jobs: 8
+  optimization_timeout_seconds: 35.0
+  default_dataset_id: "uci_eld_2012_2014_community_v1"
+
+paths:
+  engine_config_yaml: "configs/engine.yaml"
+  peak_config_yaml: "configs/peak_risk.yaml"
+  devices_config_yaml: "configs/devices.yaml"
+  optimization_config_yaml: "configs/optimization.yaml"
+  reports_root: "reports"
+  models_root: "models"
+  log_file: "logs/backend_api.jsonl"

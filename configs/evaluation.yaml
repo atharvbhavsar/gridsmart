@@ -1,0 +1,39 @@
+# GridSmart Module 13 — Forecast-Aware vs Realized Optimization Evaluation Configuration
+input:
+  hourly_parquet: "data/processed/community_load_hourly.parquet"
+  engine_config_yaml: "configs/engine.yaml"
+  devices_config_yaml: "configs/devices.yaml"
+  optimization_config_yaml: "configs/optimization.yaml"
+
+experiment:
+  random_seed: 42
+  include_oracle_reference: true
+  evaluation_days:
+    - date: "2014-07-22"
+      day_category: "opening_summer"
+      notes: "First held-out test day (high summer afternoon load)"
+    - date: "2014-08-08"
+      day_category: "high_demand_accurate"
+      notes: "High-demand summer weekday with accurate forecast"
+    - date: "2014-08-26"
+      day_category: "peak_demand_day"
+      notes: "Highest held-out test demand day with under-predicted peak"
+    - date: "2014-09-24"
+      day_category: "median_normal_day"
+      notes: "Median autumn weekday load"
+    - date: "2014-10-23"
+      day_category: "forecast_error_day"
+      notes: "Held-out weekday with elevated forecast error"
+    - date: "2014-12-25"
+      day_category: "holiday_anomaly_day"
+      notes: "Christmas holiday anomaly where uncalibrated weekday forecast over-predicts"
+  flexibility_scenarios:
+    - "low"
+    - "medium"
+    - "high"
+    - "limited_flexibility"
+
+outputs:
+  report_dir: "reports/optimization_eval"
+  figures_dir: "reports/optimization_eval/figures"
+  log_file: "logs/optimization_eval.jsonl"

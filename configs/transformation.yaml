@@ -1,0 +1,35 @@
+# GridSmart Module 05 — Data Transformation and PostgreSQL Configuration
+dataset:
+  dataset_id: "uci_eld_2012_2014_community_v1"
+  dataset_name: "GridSmart Simulated Community Hourly Demand (2012-2014)"
+  source_name: "UCI ElectricityLoadDiagrams20112014"
+  source_url: "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014"
+  timezone: "Europe/Lisbon"
+  timestamp_convention: "interval_start_left_closed_left"
+  power_unit: "kW"
+  energy_unit: "kWh"
+
+input:
+  cleaned_parquet: "data/interim/cleaned_community_load_15min.parquet"
+  customer_profile_csv: "reports/profiling/customer_profile.csv"
+  cleaning_report_json: "reports/cleaning/cleaning_quality_report.json"
+  source_interval_minutes: 15
+  target_resolution_minutes: 60
+
+transformation:
+  # Raw UCI timestamps are end-of-interval labels; shifting -15 min aligns [00:00, 01:00) to 00:00
+  source_timestamp_offset_minutes: -15
+  expected_intervals_per_hour: 4
+  min_intervals_for_complete_hour: 4
+  incomplete_hour_policy: "flag_and_preserve" # flag_and_preserve | drop_incomplete
+
+outputs:
+  processed_dir: "data/processed"
+  hourly_parquet_filename: "community_load_hourly.parquet"
+  hourly_csv_filename: "community_load_hourly.csv"
+  customers_parquet_filename: "community_customers.parquet"
+  customers_csv_filename: "community_customers.csv"
+  report_dir: "reports/transformation"
+  report_json_filename: "transformation_report.json"
+  report_md_filename: "transformation_summary.md"
+  log_file: "logs/transformation.jsonl"

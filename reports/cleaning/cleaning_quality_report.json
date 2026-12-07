@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-06T13:20:41.571584+00:00",
+  "configuration": {
+    "window": {
+      "start_timestamp": "2012-01-01 00:15:00",
+      "end_timestamp": "2015-01-01 00:00:00",
+      "train_end_timestamp": "2014-01-01 00:00:00"
+    },
+    "policies": {
+      "duplicate_timestamp_policy": "keep_first",
+      "negative_value_policy": "impute_causal",
+      "nonfinite_value_policy": "impute_causal",
+      "missing_timestamp_policy": "reindex_and_impute_causal",
+      "max_causal_ffill_steps": 4,
+      "seasonal_lag_steps": 672,
+      "fallback_daily_lag_steps": 96,
+      "quarantine_if_unimputable": true
+    },
+    "dst": {
+      "march_zero_policy": "impute_causal",
+      "march_dst_years": [
+        2012,
+        2013,
+        2014
+      ],
+      "october_double_policy": "halve_aggregated",
+      "october_dst_years": [
+        2012,
+        2013,
+        2014
+      ],
+      "october_spike_ratio_threshold": 1.4
+    },
+    "spike_detection": {
+      "mad_multiplier": 10.0,
+      "p99_multiplier": 1.5,
+      "action": "flag_only"
+    }
+  },
+  "before_cleaning": {
+    "row_count": 105216,
+    "customer_count": 311,
+    "missing_timestamp_count": 0,
+    "duplicate_timestamp_count": 0,
+    "missing_value_count": 0,
+    "negative_value_count": 0,
+    "infinite_value_count": 0,
+    "zero_value_count": 8279,
+    "total_load_mean_kw": 203042.9626,
+    "total_load_max_kw": 448788.542
+  },
+  "after_cleaning": {
+    "row_count": 105216,
+    "customer_count": 311,
+    "missing_timestamp_count": 0,
+    "duplicate_timestamp_count": 0,
+    "missing_value_count": 0,
+    "negative_value_count": 0,
+    "infinite_value_count": 0,
+    "zero_value_count": 5888,
+    "total_load_mean_kw": 203040.7399,
+    "total_load_max_kw": 448788.542
+  },
+  "reconciliation": {
+    "raw_rows_total": 140256,
+    "raw_customers_total": 370,
+    "selected_customers_count": 311,
+    "excluded_customers_count": 59,
+    "pre_window_excluded_rows": 35040,
+    "post_window_excluded_rows": 0,
+    "invalid_timestamp_rows_quarantined": 0,
+    "duplicate_rows_removed": 0,
+    "quarantined_unimputable_rows": 0,
+    "accepted_existing_rows": 105216,
+    "reindexed_missing_rows_added": 0,
+    "final_accepted_rows": 105216,
+    "total_target_cells": 32722176,
+    "corrected_cells_count": 6111,
+    "imputed_cells_count": 2391,
+    "dst_adjusted_cells_count": 6111,
+    "flagged_spike_cells_count": 308,
+    "unchanged_valid_cells_count": 32716065
+  },
+  "operations_breakdown": {
+    "imputed_causal_ffill_lag_1": 600,
+    "imputed_causal_ffill_lag_2": 597,
+    "imputed_causal_ffill_lag_3": 597,
+    "imputed_causal_ffill_lag_4": 597,
+    "suspicious_spike_flagged": 308,
+    "dst_october_halve_aggregated": 12
+  }
+}

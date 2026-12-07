@@ -1,0 +1,37 @@
+# GridSmart Module 06 — Feature Engineering Configuration
+dataset:
+  dataset_id: "uci_eld_2012_2014_community_v1"
+  feature_version: "1.0.0"
+  target_column: "avg_power_kw"
+  timestamp_column: "timestamp_start"
+  target_unit: "kW"
+  resolution_minutes: 60
+
+input:
+  hourly_parquet: "data/processed/community_load_hourly.parquet"
+  transformation_report_json: "reports/transformation/transformation_report.json"
+
+features:
+  lag_hours: [1, 2, 24, 48, 168]
+  rolling_windows_hours: [24, 168]
+  include_cyclical: true
+  include_quality_lags: true
+  insufficient_history_policy: "drop_and_log" # drop_and_log | raise
+
+split:
+  train_ratio: 0.70
+  validation_ratio: 0.15
+  test_ratio: 0.15
+  evaluation_window_hours: 24
+  align_to_evaluation_window: true
+
+outputs:
+  processed_dir: "data/processed"
+  train_filename: "features_train.parquet"
+  validation_filename: "features_validation.parquet"
+  test_filename: "features_test.parquet"
+  report_dir: "reports/features"
+  schema_json_filename: "feature_schema.json"
+  report_json_filename: "feature_engineering_report.json"
+  report_md_filename: "feature_engineering_report.md"
+  log_file: "logs/features.jsonl"

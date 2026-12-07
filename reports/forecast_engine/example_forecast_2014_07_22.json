@@ -1,0 +1,211 @@
+{
+  "run_id": "8e8af853-7fc9-566d-b151-9f2c5ed2d5f1",
+  "dataset_id": "uci_eld_2012_2014_community_v1",
+  "model_version": "xgb_lr05_d4_n400_sub85_l1",
+  "model_family": "xgboost",
+  "forecast_strategy": "recursive",
+  "feature_version": "1.0.0",
+  "execution_mode": "historical_replay",
+  "forecast_origin": "2014-07-22T00:00:00",
+  "horizon_hours": 24,
+  "history_start": "2014-07-15T00:00:00",
+  "history_end": "2014-07-21T23:00:00",
+  "history_rows_used": 168,
+  "uncertainty_method": "not_included_no_validated_intervals",
+  "summary_peak_kw": 365774.40625,
+  "summary_total_kwh": 6008940.5234375,
+  "predictions": [
+    {
+      "horizon_step": 1,
+      "timestamp_start": "2014-07-22T00:00:00",
+      "predicted_kw": 135393.921875,
+      "predicted_kwh": 135393.921875,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 2,
+      "timestamp_start": "2014-07-22T01:00:00",
+      "predicted_kw": 117284.328125,
+      "predicted_kwh": 117284.328125,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 3,
+      "timestamp_start": "2014-07-22T02:00:00",
+      "predicted_kw": 114082.6875,
+      "predicted_kwh": 114082.6875,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 4,
+      "timestamp_start": "2014-07-22T03:00:00",
+      "predicted_kw": 111953.8203125,
+      "predicted_kwh": 111953.8203125,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 5,
+      "timestamp_start": "2014-07-22T04:00:00",
+      "predicted_kw": 109642.4375,
+      "predicted_kwh": 109642.4375,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 6,
+      "timestamp_start": "2014-07-22T05:00:00",
+      "predicted_kw": 118077.046875,
+      "predicted_kwh": 118077.046875,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 7,
+      "timestamp_start": "2014-07-22T06:00:00",
+      "predicted_kw": 130755.09375,
+      "predicted_kwh": 130755.09375,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 8,
+      "timestamp_start": "2014-07-22T07:00:00",
+      "predicted_kw": 144008.46875,
+      "predicted_kwh": 144008.46875,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 9,
+      "timestamp_start": "2014-07-22T08:00:00",
+      "predicted_kw": 164736.359375,
+      "predicted_kwh": 164736.359375,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 10,
+      "timestamp_start": "2014-07-22T09:00:00",
+      "predicted_kw": 259342.34375,
+      "predicted_kwh": 259342.34375,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 11,
+      "timestamp_start": "2014-07-22T10:00:00",
+      "predicted_kw": 313796.28125,
+      "predicted_kwh": 313796.28125,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 12,
+      "timestamp_start": "2014-07-22T11:00:00",
+      "predicted_kw": 328744.0625,
+      "predicted_kwh": 328744.0625,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 13,
+      "timestamp_start": "2014-07-22T12:00:00",
+      "predicted_kw": 340331.53125,
+      "predicted_kwh": 340331.53125,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 14,
+      "timestamp_start": "2014-07-22T13:00:00",
+      "predicted_kw": 351727.75,
+      "predicted_kwh": 351727.75,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 15,
+      "timestamp_start": "2014-07-22T14:00:00",
+      "predicted_kw": 357391.15625,
+      "predicted_kwh": 357391.15625,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 16,
+      "timestamp_start": "2014-07-22T15:00:00",
+      "predicted_kw": 362019.71875,
+      "predicted_kwh": 362019.71875,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 17,
+      "timestamp_start": "2014-07-22T16:00:00",
+      "predicted_kw": 365774.40625,
+      "predicted_kwh": 365774.40625,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 18,
+      "timestamp_start": "2014-07-22T17:00:00",
+      "predicted_kw": 365739.1875,
+      "predicted_kwh": 365739.1875,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 19,
+      "timestamp_start": "2014-07-22T18:00:00",
+      "predicted_kw": 360420.3125,
+      "predicted_kwh": 360420.3125,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 20,
+      "timestamp_start": "2014-07-22T19:00:00",
+      "predicted_kw": 352069.5625,
+      "predicted_kwh": 352069.5625,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 21,
+      "timestamp_start": "2014-07-22T20:00:00",
+      "predicted_kw": 336122.6875,
+      "predicted_kwh": 336122.6875,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 22,
+      "timestamp_start": "2014-07-22T21:00:00",
+      "predicted_kw": 315703.65625,
+      "predicted_kwh": 315703.65625,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 23,
+      "timestamp_start": "2014-07-22T22:00:00",
+      "predicted_kw": 269311.53125,
+      "predicted_kwh": 269311.53125,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    },
+    {
+      "horizon_step": 24,
+      "timestamp_start": "2014-07-22T23:00:00",
+      "predicted_kw": 184512.171875,
+      "predicted_kwh": 184512.171875,
+      "lower_bound_kw": null,
+      "upper_bound_kw": null
+    }
+  ]
+}

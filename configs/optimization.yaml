@@ -1,0 +1,21 @@
+# GridSmart Module 12 — MILP Peak Load Optimization Configuration
+solver:
+  name: "HiGHS"
+  time_limit_seconds: 30.0
+  mip_rel_gap: 0.0
+  threads: 1
+  random_seed: 42
+  msg: false
+
+optimization:
+  horizon_hours: 24
+  beyond_horizon_policy: "reject" # reject | clip_to_horizon_if_feasible
+  hard_capacity_kw: null
+  minimize_start_deviation: true
+  secondary_peak_tolerance_kw: 1.0e-3
+  validation_tolerance_kw: 1.0e-3
+  peak_comparison_tolerance_kw: 1.0e-3
+
+outputs:
+  report_dir: "reports/optimization"
+  log_file: "logs/optimization.jsonl"

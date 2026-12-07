@@ -1,0 +1,22 @@
+# GridSmart Module 09 — 24-Hour Production / Replay Forecasting Engine Configuration
+model:
+  model_dir: "models/module_08"
+  final_model_filename: "final_model.joblib"
+  frozen_selection_filename: "frozen_selection.json"
+  feature_schema_json: "reports/features/feature_schema.json"
+  feature_config_yaml: "configs/features.yaml"
+
+data:
+  default_hourly_parquet: "data/processed/community_load_hourly.parquet"
+  dataset_id: "uci_eld_2012_2014_community_v1"
+
+forecasting:
+  horizon_hours: 24
+  min_valid_kw: 0.0
+  max_valid_kw: 2000000.0
+  out_of_bounds_policy: "raise" # raise | clip_lower_zero
+  allow_uncertainty_intervals: false
+
+outputs:
+  examples_dir: "reports/forecast_engine"
+  log_file: "logs/forecast_engine.jsonl"

@@ -1,0 +1,58 @@
+# GridSmart Module 11 — Simulated Flexible Load Modelling Configuration
+# Initial modelling assumption: each simulated device draws constant rated_power_kw
+# while active during an hourly interval (power = rated_power_kw * on_off).
+# All devices below are synthetic community-scale aggregations for simulation only;
+# they are NOT measured physical household or industrial appliances.
+
+simulation:
+  random_seed: 42
+  horizon_hours: 24
+  constant_power_assumption_note: >-
+    Initial v1 simulator assumes constant rated_power_kw during each active 1-hour slot;
+    real appliances exhibit variable ramping, standby, and thermostat cycling curves.
+
+scenarios:
+  low:
+    ev_charger: 8
+    washing_machine: 8
+    water_heater: 8
+    water_pump: 6
+    disabled_probability: 0.05
+  medium:
+    ev_charger: 16
+    washing_machine: 16
+    water_heater: 16
+    water_pump: 12
+    disabled_probability: 0.05
+  high:
+    ev_charger: 26
+    washing_machine: 26
+    water_heater: 26
+    water_pump: 22
+    disabled_probability: 0.05
+
+device_templates:
+  ev_charger:
+    power_kw_range: [120.0, 260.0]
+    duration_hours_range: [3, 6]
+    interruptible: true
+    overnight_probability: 0.65
+  washing_machine:
+    power_kw_range: [60.0, 140.0]
+    duration_hours_range: [2, 3]
+    interruptible: false
+    overnight_probability: 0.30
+  water_heater:
+    power_kw_range: [100.0, 220.0]
+    duration_hours_range: [2, 4]
+    interruptible: true
+    overnight_probability: 0.50
+  water_pump:
+    power_kw_range: [150.0, 340.0]
+    duration_hours_range: [3, 5]
+    interruptible: false
+    overnight_probability: 0.45
+
+outputs:
+  scenarios_dir: "reports/scenarios"
+  log_file: "logs/flexible_loads.jsonl"

@@ -1,0 +1,52 @@
+# GridSmart Module 04 — Data Cleaning and Quality Validation Configuration
+input:
+  raw_file: "data/raw/LD2011_2014.txt"
+  customer_profile_file: "reports/profiling/customer_profile.csv"
+  encoding: "utf-8"
+  delimiter: ";"
+  quotechar: '"'
+  decimal_separator: ","
+  timestamp_format: "%Y-%m-%d %H:%M:%S"
+  timezone: "Europe/Lisbon"
+  sampling_minutes: 15
+
+outputs:
+  interim_dir: "data/interim"
+  cleaned_filename: "cleaned_community_load_15min.parquet"
+  rejected_filename: "rejected_records.parquet"
+  operations_log_filename: "cleaning_operations_log.parquet"
+  report_dir: "reports/cleaning"
+  quality_report_filename: "cleaning_quality_report.json"
+  quality_summary_filename: "cleaning_quality_summary.md"
+  log_file: "logs/cleaning.jsonl"
+
+window:
+  # All 311 selected customers are active from 2012-01-01 00:15:00 through 2015-01-01 00:00:00
+  start_timestamp: "2012-01-01 00:15:00"
+  end_timestamp: "2015-01-01 00:00:00"
+  # Learned thresholds (e.g., spike detection bounds) are fitted strictly on <= train_end_timestamp
+  train_end_timestamp: "2014-01-01 00:00:00"
+
+policies:
+  duplicate_timestamp_policy: "keep_first" # keep_first | mean | reject_all
+  negative_value_policy: "impute_causal" # impute_causal | quarantine_row
+  nonfinite_value_policy: "impute_causal" # impute_causal | quarantine_row
+  missing_timestamp_policy: "reindex_and_impute_causal" # reindex_and_impute_causal | quarantine_only
+  max_causal_ffill_steps: 4 # 1 hour of recent valid value
+  seasonal_lag_steps: 672 # 7 days * 96 intervals (strictly past)
+  fallback_daily_lag_steps: 96 # 1 day * 96 intervals (strictly past)
+  quarantine_if_unimputable: true
+
+dst:
+  # Module 03 proved 2011 behaved normally (0.89x/0.91x), while 2012-2014 exhibited DST artifacts
+  march_zero_policy: "impute_causal" # impute_causal | flag_only
+  march_dst_years: [2012, 2013, 2014]
+  october_double_policy: "halve_aggregated" # halve_aggregated | flag_only
+  october_dst_years: [2012, 2013, 2014]
+  october_spike_ratio_threshold: 1.4
+
+spike_detection:
+  # Fitted strictly on training split (<= train_end_timestamp); spikes are flagged, never deleted
+  mad_multiplier: 10.0
+  p99_multiplier: 1.5
+  action: "flag_only"

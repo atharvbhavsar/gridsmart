@@ -1,0 +1,357 @@
+{
+  "analysis_id": "4045e29e-5dac-5f19-bbb2-22d03e165913",
+  "run_id": "8e8af853-7fc9-566d-b151-9f2c5ed2d5f1",
+  "dataset_id": "uci_eld_2012_2014_community_v1",
+  "model_version": "xgb_lr05_d4_n400_sub85_l1",
+  "forecast_strategy": "recursive",
+  "execution_mode": "historical_replay",
+  "forecast_origin": "2014-07-22T00:00:00",
+  "horizon_hours": 24,
+  "peak_kw": 365774.40625,
+  "peak_timestamps": [
+    "2014-07-22T16:00:00"
+  ],
+  "peak_horizon_steps": [
+    17
+  ],
+  "min_kw": 109642.4375,
+  "min_timestamps": [
+    "2014-07-22T04:00:00"
+  ],
+  "average_kw": 250372.52180989584,
+  "total_kwh": 6008940.5234375,
+  "load_factor": 0.6844998379650732,
+  "load_factor_status": "defined",
+  "configured_capacity_kw": 360000.0,
+  "capacity_known": true,
+  "is_simulated_capacity": true,
+  "capacity_label": "Simulated community demonstration reference capacity",
+  "capacity_disclaimer": "Simulated demonstration capacity thresholds only; does not claim actual physical grid overload risk or feeder rating.",
+  "overall_risk_level": "overload",
+  "high_risk_hour_count": 12,
+  "exceedance_hour_count": 4,
+  "max_utilization_pct": 101.6040017361111,
+  "max_excess_kw": 5774.40625,
+  "hourly_assessments": [
+    {
+      "horizon_step": 1,
+      "timestamp_start": "2014-07-22T00:00:00",
+      "predicted_kw": 135393.921875,
+      "is_peak_hour": false,
+      "utilization_pct": 37.60942274305555,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 2,
+      "timestamp_start": "2014-07-22T01:00:00",
+      "predicted_kw": 117284.328125,
+      "is_peak_hour": false,
+      "utilization_pct": 32.57898003472222,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 3,
+      "timestamp_start": "2014-07-22T02:00:00",
+      "predicted_kw": 114082.6875,
+      "is_peak_hour": false,
+      "utilization_pct": 31.68963541666667,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 4,
+      "timestamp_start": "2014-07-22T03:00:00",
+      "predicted_kw": 111953.8203125,
+      "is_peak_hour": false,
+      "utilization_pct": 31.098283420138888,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 5,
+      "timestamp_start": "2014-07-22T04:00:00",
+      "predicted_kw": 109642.4375,
+      "is_peak_hour": false,
+      "utilization_pct": 30.456232638888892,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 6,
+      "timestamp_start": "2014-07-22T05:00:00",
+      "predicted_kw": 118077.046875,
+      "is_peak_hour": false,
+      "utilization_pct": 32.7991796875,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 7,
+      "timestamp_start": "2014-07-22T06:00:00",
+      "predicted_kw": 130755.09375,
+      "is_peak_hour": false,
+      "utilization_pct": 36.320859375,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 8,
+      "timestamp_start": "2014-07-22T07:00:00",
+      "predicted_kw": 144008.46875,
+      "is_peak_hour": false,
+      "utilization_pct": 40.002352430555554,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 9,
+      "timestamp_start": "2014-07-22T08:00:00",
+      "predicted_kw": 164736.359375,
+      "is_peak_hour": false,
+      "utilization_pct": 45.76009982638889,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 10,
+      "timestamp_start": "2014-07-22T09:00:00",
+      "predicted_kw": 259342.34375,
+      "is_peak_hour": false,
+      "utilization_pct": 72.03953993055555,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 11,
+      "timestamp_start": "2014-07-22T10:00:00",
+      "predicted_kw": 313796.28125,
+      "is_peak_hour": false,
+      "utilization_pct": 87.16563368055556,
+      "risk_level": "high",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 12,
+      "timestamp_start": "2014-07-22T11:00:00",
+      "predicted_kw": 328744.0625,
+      "is_peak_hour": false,
+      "utilization_pct": 91.3177951388889,
+      "risk_level": "critical",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 13,
+      "timestamp_start": "2014-07-22T12:00:00",
+      "predicted_kw": 340331.53125,
+      "is_peak_hour": false,
+      "utilization_pct": 94.53653645833333,
+      "risk_level": "critical",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 14,
+      "timestamp_start": "2014-07-22T13:00:00",
+      "predicted_kw": 351727.75,
+      "is_peak_hour": false,
+      "utilization_pct": 97.70215277777777,
+      "risk_level": "critical",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 15,
+      "timestamp_start": "2014-07-22T14:00:00",
+      "predicted_kw": 357391.15625,
+      "is_peak_hour": false,
+      "utilization_pct": 99.27532118055555,
+      "risk_level": "critical",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 16,
+      "timestamp_start": "2014-07-22T15:00:00",
+      "predicted_kw": 362019.71875,
+      "is_peak_hour": false,
+      "utilization_pct": 100.56103298611112,
+      "risk_level": "overload",
+      "is_capacity_exceedance": true
+    },
+    {
+      "horizon_step": 17,
+      "timestamp_start": "2014-07-22T16:00:00",
+      "predicted_kw": 365774.40625,
+      "is_peak_hour": true,
+      "utilization_pct": 101.6040017361111,
+      "risk_level": "overload",
+      "is_capacity_exceedance": true
+    },
+    {
+      "horizon_step": 18,
+      "timestamp_start": "2014-07-22T17:00:00",
+      "predicted_kw": 365739.1875,
+      "is_peak_hour": false,
+      "utilization_pct": 101.59421875000001,
+      "risk_level": "overload",
+      "is_capacity_exceedance": true
+    },
+    {
+      "horizon_step": 19,
+      "timestamp_start": "2014-07-22T18:00:00",
+      "predicted_kw": 360420.3125,
+      "is_peak_hour": false,
+      "utilization_pct": 100.11675347222221,
+      "risk_level": "overload",
+      "is_capacity_exceedance": true
+    },
+    {
+      "horizon_step": 20,
+      "timestamp_start": "2014-07-22T19:00:00",
+      "predicted_kw": 352069.5625,
+      "is_peak_hour": false,
+      "utilization_pct": 97.79710069444445,
+      "risk_level": "critical",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 21,
+      "timestamp_start": "2014-07-22T20:00:00",
+      "predicted_kw": 336122.6875,
+      "is_peak_hour": false,
+      "utilization_pct": 93.36741319444445,
+      "risk_level": "critical",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 22,
+      "timestamp_start": "2014-07-22T21:00:00",
+      "predicted_kw": 315703.65625,
+      "is_peak_hour": false,
+      "utilization_pct": 87.69546006944444,
+      "risk_level": "high",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 23,
+      "timestamp_start": "2014-07-22T22:00:00",
+      "predicted_kw": 269311.53125,
+      "is_peak_hour": false,
+      "utilization_pct": 74.80875868055556,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    },
+    {
+      "horizon_step": 24,
+      "timestamp_start": "2014-07-22T23:00:00",
+      "predicted_kw": 184512.171875,
+      "is_peak_hour": false,
+      "utilization_pct": 51.25338107638889,
+      "risk_level": "normal",
+      "is_capacity_exceedance": false
+    }
+  ],
+  "peak_periods": [
+    {
+      "period_id": 1,
+      "start_timestamp": "2014-07-22T10:00:00",
+      "last_hour_start": "2014-07-22T21:00:00",
+      "duration_hours": 12,
+      "horizon_steps": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "peak_kw": 365774.40625,
+      "peak_timestamp": "2014-07-22T16:00:00",
+      "mean_kw": 345820.0260416667,
+      "max_utilization_pct": 101.6040017361111,
+      "highest_risk_level": "overload"
+    }
+  ],
+  "exceedance_events": [
+    {
+      "event_id": 1,
+      "start_timestamp": "2014-07-22T15:00:00",
+      "last_hour_start": "2014-07-22T18:00:00",
+      "duration_hours": 4,
+      "horizon_steps": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "max_predicted_kw": 365774.40625,
+      "max_excess_kw": 5774.40625,
+      "max_utilization_pct": 101.6040017361111,
+      "total_excess_kwh": 13953.625
+    }
+  ],
+  "warnings": [
+    {
+      "code": "SIMULATED_CAPACITY_EXCEEDANCE",
+      "severity": "critical",
+      "is_simulated": true,
+      "affected_hours": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "affected_timestamps": [
+        "2014-07-22T15:00:00",
+        "2014-07-22T16:00:00",
+        "2014-07-22T17:00:00",
+        "2014-07-22T18:00:00"
+      ],
+      "threshold_pct": 100.0,
+      "message": "4 hour(s) across 1 event(s) exceed simulated reference threshold (360,000.0 kW, >100.0%)."
+    },
+    {
+      "code": "SIMULATED_CRITICAL_UTILIZATION",
+      "severity": "high",
+      "is_simulated": true,
+      "affected_hours": [
+        12,
+        13,
+        14,
+        15,
+        20,
+        21
+      ],
+      "affected_timestamps": [
+        "2014-07-22T11:00:00",
+        "2014-07-22T12:00:00",
+        "2014-07-22T13:00:00",
+        "2014-07-22T14:00:00",
+        "2014-07-22T19:00:00",
+        "2014-07-22T20:00:00"
+      ],
+      "threshold_pct": 90.0,
+      "message": "6 hour(s) reached critical utilization under simulated reference threshold (90.0% to 100.0%)."
+    },
+    {
+      "code": "SIMULATED_HIGH_UTILIZATION",
+      "severity": "warning",
+      "is_simulated": true,
+      "affected_hours": [
+        11,
+        22
+      ],
+      "affected_timestamps": [
+        "2014-07-22T10:00:00",
+        "2014-07-22T21:00:00"
+      ],
+      "threshold_pct": 75.0,
+      "message": "2 hour(s) reached high utilization under simulated reference threshold (75.0% to <90.0%)."
+    }
+  ]
+}

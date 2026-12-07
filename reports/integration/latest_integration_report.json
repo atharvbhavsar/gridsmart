@@ -1,0 +1,122 @@
+{
+  "execution_id": "onl-a7812f42-52be-4f5d-bd21-cd008dbdc688",
+  "mode": "online_replay",
+  "contract_version": "1.0.0",
+  "overall_status": "completed",
+  "dataset_id": "uci_eld_2012_2014_community_v1",
+  "feature_version": "1.0.0",
+  "model_version": "xgb_lr05_d4_n400_sub85_l1",
+  "forecast_run_id": "373f3f24-2d6c-5e7e-afd8-2651ad906d1d",
+  "peak_analysis_id": "4ed63a0b-9cf6-56f9-aaf4-74f0aa038e13",
+  "scenario_id": "c063eefd-9a25-50e4-a4b0-acef530b5ff6",
+  "optimization_id": "9db08b93-584a-5eba-a817-63ddc5b4a343",
+  "steps": [
+    {
+      "step_name": "validate_compatibility",
+      "status": "completed",
+      "attempts": 1,
+      "duration_seconds": 0.1024,
+      "started_at_utc": "2026-12-06T16:53:32.602680Z",
+      "finished_at_utc": "2026-12-06T16:53:32.705607Z",
+      "details": {
+        "dataset_id": "uci_eld_2012_2014_community_v1",
+        "feature_version": "1.0.0",
+        "model_version": "xgb_lr05_d4_n400_sub85_l1"
+      },
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "step_name": "fetch_history_and_forecast",
+      "status": "completed",
+      "attempts": 1,
+      "duration_seconds": 0.1187,
+      "started_at_utc": "2026-12-06T16:53:32.705607Z",
+      "finished_at_utc": "2026-12-06T16:53:32.824570Z",
+      "details": {
+        "run_id": "373f3f24-2d6c-5e7e-afd8-2651ad906d1d",
+        "summary_peak_kw": 368349.9375,
+        "summary_total_kwh": 6073528.375
+      },
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "step_name": "detect_peaks",
+      "status": "completed",
+      "attempts": 1,
+      "duration_seconds": 0.0068,
+      "started_at_utc": "2026-12-06T16:53:32.824570Z",
+      "finished_at_utc": "2026-12-06T16:53:32.831348Z",
+      "details": {
+        "analysis_id": "4ed63a0b-9cf6-56f9-aaf4-74f0aa038e13",
+        "overall_risk_level": "overload",
+        "load_factor": 0.6870197508630408
+      },
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "step_name": "prepare_flexible_scenario",
+      "status": "completed",
+      "attempts": 1,
+      "duration_seconds": 0.0262,
+      "started_at_utc": "2026-12-06T16:53:32.831348Z",
+      "finished_at_utc": "2026-12-06T16:53:32.857648Z",
+      "details": {
+        "scenario_id": "c063eefd-9a25-50e4-a4b0-acef530b5ff6",
+        "device_count": 60,
+        "enabled_device_count": 57
+      },
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "step_name": "optimize_and_validate",
+      "status": "completed",
+      "attempts": 1,
+      "duration_seconds": 0.0689,
+      "started_at_utc": "2026-12-06T16:53:32.857648Z",
+      "finished_at_utc": "2026-12-06T16:53:32.926520Z",
+      "details": {
+        "optimization_id": "9db08b93-584a-5eba-a817-63ddc5b4a343",
+        "status": "optimal",
+        "original_peak_kw": 370690.8175,
+        "optimized_peak_kw": 368349.9375,
+        "peak_reduction_kw": 2340.8800000000047,
+        "peak_reduction_pct": 0.6314912292101772,
+        "energy_preserved": true
+      },
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "step_name": "persist_reports",
+      "status": "completed",
+      "attempts": 1,
+      "duration_seconds": 0.0,
+      "started_at_utc": "2026-12-06T16:53:32.926520Z",
+      "finished_at_utc": "2026-12-06T16:53:32.926520Z",
+      "details": {
+        "output_dir": "reports\\integration"
+      },
+      "error_type": null,
+      "error_message": null
+    }
+  ],
+  "metrics": {
+    "forecast_peak_kw": 368349.9375,
+    "forecast_total_kwh": 6073528.375,
+    "overall_risk_level": "overload",
+    "original_peak_kw": 370690.8175,
+    "optimized_peak_kw": 368349.9375,
+    "peak_reduction_kw": 2340.8800000000047,
+    "peak_reduction_pct": 0.6314912292101772,
+    "flexible_energy_preserved": true
+  },
+  "artifacts": {},
+  "started_at_utc": "2026-12-06T16:53:32.602680Z",
+  "finished_at_utc": "2026-12-06T16:53:32.926520Z",
+  "failed_step": null,
+  "error_message": null
+}

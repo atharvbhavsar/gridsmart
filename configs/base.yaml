@@ -1,0 +1,33 @@
+# GridSmart Centralized Base Configuration
+app:
+  name: gridsmart
+  version: "0.1.0"
+  environment: development
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  data_simulation: data/simulation
+  models: models
+  reports: reports
+
+logging:
+  level: INFO
+  format: json # supported: json, console
+  include_timestamp: true
+
+database:
+  host: localhost
+  port: 5432
+  name: gridsmart
+  user: gridsmart
+  pool_size: 5
+  max_overflow: 10
+  echo: false
+
+domain:
+  forecast_horizon_hours: 24
+  resolution_minutes: 60
+  power_unit: kW
+  energy_unit: kWh

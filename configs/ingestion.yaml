@@ -1,0 +1,52 @@
+# GridSmart Module 02 — Raw Data Acquisition and Ingestion Configuration
+dataset:
+  name: ElectricityLoadDiagrams20112014
+  uci_id: 321
+  doi: "10.24432/C58C86"
+  source_page_url: "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014"
+  api_metadata_url: "https://archive.ics.uci.edu/api/dataset?id=321"
+  archive_url: "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip"
+  archive_filename: "electricityloaddiagrams20112014.zip"
+  raw_filename: "LD2011_2014.txt"
+  creators:
+    - "Artur Trindade"
+  last_updated: "2015-03-13"
+
+download:
+  timeout_seconds: 60
+  max_retries: 3
+  backoff_seconds: 2.0
+  chunk_size_bytes: 1048576 # 1 MiB
+  max_uncompressed_bytes: 1073741824 # 1 GiB zip-bomb safety ceiling
+  user_agent: "GridSmart-Ingestion/0.1.0"
+
+paths:
+  raw_dir: "data/raw"
+  manifest_filename: "manifest.json"
+  checksum_filename: "SHA256SUMS.txt"
+  log_file: "logs/ingestion.jsonl"
+
+format:
+  file_format: "semicolon-delimited text (CSV)"
+  encoding: "utf-8"
+  delimiter: ";"
+  quotechar: '"'
+  decimal_separator: ","
+  timestamp_format: "%Y-%m-%d %H:%M:%S"
+  timezone: "Europe/Lisbon"
+  measurement_unit: "kW"
+  kwh_conversion_divisor: 4.0
+  sampling_interval_minutes: 15
+  expected_customers: 370
+  expected_rows: 140256
+  dst_convention: >-
+    All time labels report to Portuguese local time with 96 intervals per day (24*4).
+    On the March spring-forward day (23h), intervals between 01:00 and 02:00 are recorded as 0.
+    On the October fall-back day (25h), intervals between 01:00 and 02:00 aggregate two hours.
+  missing_values_note: "Official UCI metadata reports no missing values."
+  pre_creation_zeros_note: "Clients added after 2011 have prior measurements recorded as 0."
+
+parser:
+  chunk_size_rows: 10000
+  strict: true
+  max_reported_errors: 100

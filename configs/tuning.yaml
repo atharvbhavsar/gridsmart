@@ -1,0 +1,116 @@
+# GridSmart Module 08 — Hyperparameter Tuning & Held-Out Test Evaluation Configuration
+input:
+  hourly_parquet: "data/processed/community_load_hourly.parquet"
+  train_parquet: "data/processed/features_train.parquet"
+  validation_parquet: "data/processed/features_validation.parquet"
+  test_parquet: "data/processed/features_test.parquet"
+  feature_schema_json: "reports/features/feature_schema.json"
+  feature_config_yaml: "configs/features.yaml"
+
+tuning:
+  horizon_hours: 24
+  primary_selection_metric: "wape_pct"
+  random_seed: 42
+  n_jobs: 1
+  retrain_on_train_val: true
+  evaluate_direct_comparison: true
+  xgboost_grid:
+    - trial_id: "xgb_lr05_d6_n400_sub85_l1"
+      n_estimators: 400
+      learning_rate: 0.05
+      max_depth: 6
+      subsample: 0.85
+      colsample_bytree: 0.85
+      reg_lambda: 1.0
+      reg_alpha: 0.0
+    - trial_id: "xgb_lr03_d6_n500_sub85_l1"
+      n_estimators: 500
+      learning_rate: 0.03
+      max_depth: 6
+      subsample: 0.85
+      colsample_bytree: 0.85
+      reg_lambda: 1.0
+      reg_alpha: 0.0
+    - trial_id: "xgb_lr05_d4_n400_sub85_l1"
+      n_estimators: 400
+      learning_rate: 0.05
+      max_depth: 4
+      subsample: 0.85
+      colsample_bytree: 0.85
+      reg_lambda: 1.0
+      reg_alpha: 0.0
+    - trial_id: "xgb_lr03_d5_n600_sub80_l5"
+      n_estimators: 600
+      learning_rate: 0.03
+      max_depth: 5
+      subsample: 0.80
+      colsample_bytree: 0.80
+      reg_lambda: 5.0
+      reg_alpha: 0.5
+    - trial_id: "xgb_lr05_d5_n450_sub80_l2"
+      n_estimators: 450
+      learning_rate: 0.05
+      max_depth: 5
+      subsample: 0.80
+      colsample_bytree: 0.80
+      reg_lambda: 2.0
+      reg_alpha: 0.5
+    - trial_id: "xgb_lr08_d4_n300_sub90_l1"
+      n_estimators: 300
+      learning_rate: 0.08
+      max_depth: 4
+      subsample: 0.90
+      colsample_bytree: 0.90
+      reg_lambda: 1.0
+      reg_alpha: 0.0
+    - trial_id: "xgb_lr03_d7_n500_sub80_l5"
+      n_estimators: 500
+      learning_rate: 0.03
+      max_depth: 7
+      subsample: 0.80
+      colsample_bytree: 0.80
+      reg_lambda: 5.0
+      reg_alpha: 1.0
+    - trial_id: "xgb_lr05_d8_n350_sub80_l5"
+      n_estimators: 350
+      learning_rate: 0.05
+      max_depth: 8
+      subsample: 0.80
+      colsample_bytree: 0.85
+      reg_lambda: 5.0
+      reg_alpha: 1.0
+    - trial_id: "xgb_lr04_d6_n600_sub90_l3"
+      n_estimators: 600
+      learning_rate: 0.04
+      max_depth: 6
+      subsample: 0.90
+      colsample_bytree: 0.85
+      reg_lambda: 3.0
+      reg_alpha: 0.5
+    - trial_id: "xgb_lr08_d6_n250_sub85_l2"
+      n_estimators: 250
+      learning_rate: 0.08
+      max_depth: 6
+      subsample: 0.85
+      colsample_bytree: 0.85
+      reg_lambda: 2.0
+      reg_alpha: 0.0
+  random_forest_grid:
+    - trial_id: "rf_n150_d12_leaf4"
+      n_estimators: 150
+      max_depth: 12
+      min_samples_leaf: 4
+    - trial_id: "rf_n150_d16_leaf4"
+      n_estimators: 150
+      max_depth: 16
+      min_samples_leaf: 4
+    - trial_id: "rf_n150_d16_leaf2"
+      n_estimators: 150
+      max_depth: 16
+      min_samples_leaf: 2
+
+outputs:
+  models_dir: "models/module_08"
+  report_dir: "reports/tuning"
+  figures_dir: "reports/tuning/figures"
+  log_file: "logs/tuning.jsonl"

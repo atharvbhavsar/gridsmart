@@ -1,0 +1,22 @@
+# GridSmart Module 10 — Peak Demand Detection & Demand-Risk Configuration
+# NOTE: Configured capacity and risk bands below are simulation thresholds for
+# demonstration only; they do not represent real feeder/transformer limits.
+
+capacity:
+  configured_capacity_kw: 360000.0
+  is_simulated_capacity: true
+  capacity_label: "Simulated community demonstration reference capacity"
+
+thresholds:
+  # Normal: utilization < high_pct (75%)
+  # High: high_pct <= utilization < critical_pct (75% to <90%)
+  # Critical: critical_pct <= utilization <= overload_pct (90% to 100%)
+  # Overload: utilization > overload_pct (>100%)
+  high_pct: 75.0
+  critical_pct: 90.0
+  overload_pct: 100.0
+  peak_tie_tolerance_kw: 1.0e-9
+
+outputs:
+  report_dir: "reports/peak_detection"
+  log_file: "logs/peak_detection.jsonl"
