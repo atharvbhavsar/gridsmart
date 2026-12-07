@@ -1,0 +1,11 @@
+{
+  "provenance": "real_historical_only_2012_2014",
+  "train_rows": 18312,
+  "test_rows": 3912,
+  "test_start": "2014-07-22 00:00:00",
+  "test_end": "2014-12-31 23:00:00",
+  "mae_kw": 3937.83,
+  "rmse_kw": 6154.08,
+  "wape_pct": 1.8762,
+  "r2_score": 0.9946
+}

@@ -1,0 +1,1015 @@
+{
+  "seed": 20261207,
+  "total_defect_batches": 188,
+  "note": "Private QA manifest \u2014 NOT provided to the cleaning pipeline.",
+  "defects": [
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "missing_optional_email",
+      "row_index": 44,
+      "resident_id": "RES_0045"
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "missing_optional_email",
+      "row_index": 197,
+      "resident_id": "RES_0198"
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "missing_optional_email",
+      "row_index": 86,
+      "resident_id": "RES_0087"
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "missing_optional_email",
+      "row_index": 149,
+      "resident_id": "RES_0150"
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "missing_optional_email",
+      "row_index": 122,
+      "resident_id": "RES_0123"
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "missing_optional_email",
+      "row_index": 87,
+      "resident_id": "RES_0088"
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "whitespace_in_identifier",
+      "row_index": 47
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "whitespace_in_identifier",
+      "row_index": 160
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "whitespace_in_identifier",
+      "row_index": 66
+    },
+    {
+      "dataset": "raw_residents.xlsx",
+      "defect_type": "whitespace_in_identifier",
+      "row_index": 20
+    },
+    {
+      "dataset": "raw_appliances.xlsx",
+      "defect_type": "inconsistent_category_spelling",
+      "row_index": 1627,
+      "device_id": "DEV_01628"
+    },
+    {
+      "dataset": "raw_appliances.xlsx",
+      "defect_type": "inconsistent_category_spelling",
+      "row_index": 2061,
+      "device_id": "DEV_02062"
+    },
+    {
+      "dataset": "raw_appliances.xlsx",
+      "defect_type": "inconsistent_category_spelling",
+      "row_index": 1592,
+      "device_id": "DEV_01593"
+    },
+    {
+      "dataset": "raw_appliances.xlsx",
+      "defect_type": "inconsistent_category_spelling",
+      "row_index": 1035,
+      "device_id": "DEV_01036"
+    },
+    {
+      "month": "2024-01",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-01",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-01",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-01",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-01",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-01",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-02",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-02",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-02",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-02",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-02",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-02",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-03",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-03",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-03",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-03",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-03",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-03",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-04",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-04",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-04",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-04",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-04",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-04",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-05",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-05",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-05",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-05",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-05",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-05",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-06",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-06",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-06",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-06",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-06",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-06",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-07",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-07",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-07",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-07",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-07",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-07",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-08",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-08",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-08",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-08",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-08",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-08",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-09",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-09",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-09",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-09",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-09",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-09",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-10",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-10",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-10",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-10",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-10",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-10",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-11",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-11",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-11",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-11",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-11",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-11",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2024-12",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2024-12",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2024-12",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2024-12",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2024-12",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2024-12",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-01",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-01",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-01",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-01",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-01",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-01",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-02",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-02",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-02",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-02",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-02",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-02",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-03",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-03",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-03",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-03",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-03",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-03",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-04",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-04",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-04",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-04",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-04",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-04",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-05",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-05",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-05",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-05",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-05",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-05",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-06",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-06",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-06",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-06",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-06",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-06",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-07",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-07",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-07",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-07",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-07",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-07",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-08",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-08",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-08",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-08",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-08",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-08",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-09",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-09",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-09",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-09",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-09",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-09",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-10",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-10",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-10",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-10",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-10",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-10",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-11",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-11",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-11",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-11",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-11",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-11",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2025-12",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2025-12",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2025-12",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2025-12",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2025-12",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2025-12",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2026-01",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2026-01",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2026-01",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2026-01",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2026-01",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2026-01",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2026-02",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2026-02",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2026-02",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2026-02",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2026-02",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2026-02",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2026-03",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2026-03",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2026-03",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2026-03",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2026-03",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2026-03",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2026-04",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2026-04",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2026-04",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2026-04",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2026-04",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2026-04",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    },
+    {
+      "month": "2026-05",
+      "defect": "missing_readings",
+      "count": 40
+    },
+    {
+      "month": "2026-05",
+      "defect": "negative_power",
+      "count": 10
+    },
+    {
+      "month": "2026-05",
+      "defect": "invalid_numeric_string",
+      "count": 10
+    },
+    {
+      "month": "2026-05",
+      "defect": "unusual_demand_spike",
+      "count": 12
+    },
+    {
+      "month": "2026-05",
+      "defect": "meter_outage_streak",
+      "count": 4
+    },
+    {
+      "month": "2026-05",
+      "defect": "structural_drops_dups_swaps_format",
+      "dropped": 4,
+      "duplicates": 6,
+      "swaps": 1
+    }
+  ]
+}

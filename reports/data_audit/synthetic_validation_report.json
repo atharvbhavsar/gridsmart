@@ -1,0 +1,59 @@
+{
+  "ingestion_summary": {
+    "total_rows": 540468,
+    "customer_count": 370,
+    "invalid_timestamps": 0,
+    "invalid_numeric_cells": 41
+  },
+  "real_2013_2014": {
+    "row_count": 70081,
+    "mean_kw": 223572.4,
+    "median_kw": 228086.4,
+    "std_kw": 81207.11,
+    "min_kw": 342.6,
+    "p95_kw": 375891.63,
+    "max_kw": 452652.6,
+    "daily_energy_mean_kwh": 5365737.68,
+    "weekday_mean_kw": 224163.19,
+    "weekend_mean_kw": 222089.74,
+    "autocorr_15m_lag1": 0.9932,
+    "autocorr_24h_lag96": 0.9843,
+    "cross_customer_corr_mean": 0.4578,
+    "missing_nan_pct": 0.0
+  },
+  "synthetic_2015_2026": {
+    "row_count": 400212,
+    "mean_kw": 239835.54,
+    "median_kw": 235652.58,
+    "std_kw": 91515.39,
+    "min_kw": 311.16,
+    "p95_kw": 412463.01,
+    "max_kw": 640689.08,
+    "daily_energy_mean_kwh": 5756052.9,
+    "weekday_mean_kw": 240877.67,
+    "weekend_mean_kw": 237232.98,
+    "autocorr_15m_lag1": 0.9925,
+    "autocorr_24h_lag96": 0.8913,
+    "cross_customer_corr_mean": 0.4608,
+    "missing_nan_pct": 0.00053
+  },
+  "yearly_mean_kw": {
+    "2011": 122716.73,
+    "2012": 212317.43,
+    "2013": 222736.77,
+    "2014": 224410.87,
+    "2015": 218916.52,
+    "2016": 219424.27,
+    "2017": 235461.46,
+    "2018": 239598.21,
+    "2019": 238039.21,
+    "2020": 241755.78,
+    "2021": 249924.98,
+    "2022": 253659.23,
+    "2023": 245609.89,
+    "2024": 249562.85,
+    "2025": 253198.87,
+    "2026": 223061.68
+  },
+  "comparison_figure": "reports\\data_audit\\figures\\real_vs_synthetic_comparison.png"
+}

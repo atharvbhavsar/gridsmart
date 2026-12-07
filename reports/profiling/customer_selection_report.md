@@ -1,6 +1,6 @@
 # Customer Selection Report — Simulated Community Candidates
 
-- **Generated (UTC):** 2026-12-06T13:09:36.544571+00:00
+- **Generated (UTC):** 2026-12-07T16:53:33.721840+00:00
 - **Total Customers Analyzed:** 370
 - **Selected Candidates:** 311
 - **Excluded Customers:** 59
@@ -9,13 +9,13 @@
 
 | Rule | Configured Threshold | Customers Passing |
 | :--- | :--- | ---: |
-| Maximum missing value fraction | `<= 0.0` | 370 |
-| Maximum negative reading count | `<= 0` | 370 |
+| Maximum missing value fraction | `<= 0.02` | 370 |
+| Maximum negative reading count | `<= 50` | 370 |
 | Maximum infinite value count | `<= 0` | 370 |
 | Active start cutoff (`first_nonzero_timestamp`) | `<= 2012-01-02 00:00:00` | 320 |
-| Active end cutoff (`last_nonzero_timestamp`) | `>= 2014-12-01 00:00:00` | 369 |
-| Active-span zero reading fraction | `<= 2.00%` | 360 |
-| Max consecutive active-span zero intervals | `<= 96` (24h) | 363 |
+| Active end cutoff (`last_nonzero_timestamp`) | `>= 2026-05-01 00:00:00` | 368 |
+| Active-span zero reading fraction | `<= 2.00%` | 327 |
+| Max consecutive active-span zero intervals | `<= 96` (24h) | 330 |
 | Minimum mean and std demand | `mean >= 0.1 kW`, `std >= 0.01 kW` | 370 |
 | **All rules combined** | — | **311** |
 
@@ -26,9 +26,9 @@
 
 ## 3. Selected Community Aggregate Profile
 
-- **Sum of Selected Customer Mean Loads:** `182,720.28 kW`
-- **Median Customer Mean Load:** `137.12 kW`
-- **Selected Mean Load Range:** `2.92 kW` to `37,607.99 kW`
+- **Sum of Selected Customer Mean Loads:** `205,792.54 kW`
+- **Median Customer Mean Load:** `153.55 kW`
+- **Selected Mean Load Range:** `2.33 kW` to `49,226.16 kW`
 
 ### Selected Customer IDs
 
@@ -38,11 +38,11 @@
 
 | Rejection Reason(s) | Customer Count |
 | :--- | ---: |
-| `first_nonzero_after_cutoff` | 46 |
-| `active_zero_fraction_exceeded|consecutive_zero_streak_exceeded` | 4 |
+| `first_nonzero_after_cutoff|active_zero_fraction_exceeded|consecutive_zero_streak_exceeded` | 33 |
+| `first_nonzero_after_cutoff` | 14 |
+| `active_zero_fraction_exceeded|consecutive_zero_streak_exceeded` | 5 |
 | `active_zero_fraction_exceeded` | 3 |
-| `first_nonzero_after_cutoff|active_zero_fraction_exceeded` | 2 |
-| `first_nonzero_after_cutoff|active_zero_fraction_exceeded|consecutive_zero_streak_exceeded` | 1 |
+| `first_nonzero_after_cutoff|active_zero_fraction_exceeded` | 1 |
+| `first_nonzero_after_cutoff|inactive_before_end_cutoff|active_zero_fraction_exceeded|consecutive_zero_streak_exceeded` | 1 |
 | `inactive_before_end_cutoff` | 1 |
-| `consecutive_zero_streak_exceeded` | 1 |
 | `first_nonzero_after_cutoff|consecutive_zero_streak_exceeded` | 1 |

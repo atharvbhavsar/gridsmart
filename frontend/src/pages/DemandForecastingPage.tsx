@@ -37,10 +37,10 @@ import {
 type HistoryRange = "24h" | "7d" | "30d" | "custom";
 
 const REPLAY_PRESETS = [
-  { label: "Held-Out Peak Day (2014-07-24)", date: "2014-07-24" },
-  { label: "Summer Weekday (2014-08-15)", date: "2014-08-15" },
-  { label: "Autumn Day (2014-10-15)", date: "2014-10-15" },
-  { label: "Winter Holiday (2014-12-25)", date: "2014-12-25" },
+  { label: "Forecast June 1, 2026 (Beyond Dataset)", date: "2026-06-01" },
+  { label: "Recent Synthetic Replay (2026-05-15)", date: "2026-05-15" },
+  { label: "2025 Summer Replay (2025-07-15)", date: "2025-07-15" },
+  { label: "Original Real Data (2014-07-24)", date: "2014-07-24" },
 ];
 
 export function DemandForecastingPage({
@@ -61,13 +61,13 @@ export function DemandForecastingPage({
     setActivePeakAnalysis,
   } = useAppState();
 
-  const [replayDate, setReplayDate] = useState<string>("2014-07-24");
+  const [replayDate, setReplayDate] = useState<string>("2026-05-15");
   const [forecastLoading, setForecastLoading] = useState(false);
   const [forecastError, setForecastError] = useState<string | null>(null);
 
   const [historyRange, setHistoryRange] = useState<HistoryRange>("7d");
-  const [customStartDate, setCustomStartDate] = useState<string>("2014-07-17");
-  const [customEndDate, setCustomEndDate] = useState<string>("2014-07-24");
+  const [customStartDate, setCustomStartDate] = useState<string>("2026-05-08");
+  const [customEndDate, setCustomEndDate] = useState<string>("2026-05-15");
   const [historyPoints, setHistoryPoints] = useState<HistoryPoint[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
@@ -92,7 +92,7 @@ export function DemandForecastingPage({
           {
             forecast_origin: `${dateStr}T00:00:00`,
             dataset_id: activeDataset.dataset_id,
-            execution_mode: "historical_replay",
+            execution_mode: dateStr >= "2026-06-01" ? "scheduled_forecast" : "historical_replay",
           },
           ctrl.signal
         );
@@ -424,7 +424,7 @@ export function DemandForecastingPage({
                   id="replay-date-input"
                   type="date"
                   min="2012-01-08"
-                  max="2014-12-30"
+                  max="2026-06-01"
                   value={replayDate}
                   onChange={(e) => setReplayDate(e.target.value)}
                   className="rounded-lg border border-[#E2E8F0] bg-white py-2 pl-9 pr-3 text-[14px] font-medium text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none"
@@ -442,7 +442,16 @@ export function DemandForecastingPage({
               {forecastLoading ? "Predicting..." : "Predict Next 24 Hours"}
             </button>
 
-            <StatusIndicator tone="neutral" label="Historical Replay" />
+            <StatusIndicator
+              tone="neutral"
+              label={
+                replayDate >= "2026-06-01"
+                  ? "Synthetic-Extended Forecast (Beyond Dataset)"
+                  : replayDate >= "2015-01-01"
+                  ? "Synthetic-Extended Replay (2015–2026)"
+                  : "Real Historical Replay (2012–2014)"
+              }
+            />
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -689,7 +698,7 @@ export function DemandForecastingPage({
               <input
                 type="date"
                 min="2012-01-01"
-                max="2014-12-31"
+                max="2026-05-31"
                 value={customStartDate}
                 onChange={(e) => setCustomStartDate(e.target.value)}
                 className="ml-1 rounded border border-[#E2E8F0] bg-white px-2 py-1 text-[12px]"
@@ -700,7 +709,7 @@ export function DemandForecastingPage({
               <input
                 type="date"
                 min="2012-01-01"
-                max="2014-12-31"
+                max="2026-05-31"
                 value={customEndDate}
                 onChange={(e) => setCustomEndDate(e.target.value)}
                 className="ml-1 rounded border border-[#E2E8F0] bg-white px-2 py-1 text-[12px]"

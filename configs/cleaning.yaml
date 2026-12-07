@@ -1,6 +1,6 @@
 # GridSmart Module 04 — Data Cleaning and Quality Validation Configuration
 input:
-  raw_file: "data/raw/LD2011_2014.txt"
+  raw_file: "data/interim/raw_excel_ingested.parquet"
   customer_profile_file: "reports/profiling/customer_profile.csv"
   encoding: "utf-8"
   delimiter: ";"
@@ -21,11 +21,11 @@ outputs:
   log_file: "logs/cleaning.jsonl"
 
 window:
-  # All 311 selected customers are active from 2012-01-01 00:15:00 through 2015-01-01 00:00:00
+  # Selected customers active from 2012-01-01 00:15:00 through 2026-05-31 23:45:00
   start_timestamp: "2012-01-01 00:15:00"
-  end_timestamp: "2015-01-01 00:00:00"
-  # Learned thresholds (e.g., spike detection bounds) are fitted strictly on <= train_end_timestamp
-  train_end_timestamp: "2014-01-01 00:00:00"
+  end_timestamp: "2026-05-31 23:45:00"
+  # Learned thresholds fitted strictly on <= train_end_timestamp (inside 70% training split)
+  train_end_timestamp: "2022-01-01 00:00:00"
 
 policies:
   duplicate_timestamp_policy: "keep_first" # keep_first | mean | reject_all

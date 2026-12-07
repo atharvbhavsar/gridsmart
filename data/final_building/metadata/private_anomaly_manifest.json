@@ -1,0 +1,6222 @@
+{
+  "seed": 20261208,
+  "total_defects": 1048,
+  "note": "Private QA manifest \u2014 NOT read by cleaning pipeline.",
+  "defects": [
+    {
+      "sheet": "Flat_Master",
+      "defect": "missing_optional_email",
+      "row": 101
+    },
+    {
+      "sheet": "Flat_Master",
+      "defect": "missing_optional_email",
+      "row": 71
+    },
+    {
+      "sheet": "Flat_Master",
+      "defect": "missing_optional_email",
+      "row": 106
+    },
+    {
+      "sheet": "Flat_Master",
+      "defect": "missing_optional_email",
+      "row": 18
+    },
+    {
+      "sheet": "Flat_Master",
+      "defect": "missing_optional_email",
+      "row": 60
+    },
+    {
+      "sheet": "Flat_Master",
+      "defect": "whitespace_in_flat_number",
+      "row": 13
+    },
+    {
+      "sheet": "Flat_Master",
+      "defect": "whitespace_in_flat_number",
+      "row": 72
+    },
+    {
+      "sheet": "Flat_Master",
+      "defect": "whitespace_in_flat_number",
+      "row": 84
+    },
+    {
+      "sheet": "Flat_Master",
+      "defect": "whitespace_in_flat_number",
+      "row": 195
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 1138
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 1847
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 103
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 1279
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 1078
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 521
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 1215
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 2213
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 1338
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 893
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 1985
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 1056
+    },
+    {
+      "sheet": "Appliance_Master",
+      "defect": "inconsistent_appliance_name",
+      "row": 973
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 1,
+      "c": 1
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 2,
+      "c": 1
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 3,
+      "c": 4
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 4,
+      "c": 5
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 5,
+      "c": 9
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 6,
+      "c": 5
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 7,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 8,
+      "c": 3
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 9,
+      "c": 7
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 10,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 11,
+      "c": 5
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 12,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 74932,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 24048,
+      "c": 39
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 28880,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 17356,
+      "c": 5
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 5923,
+      "c": 146
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 5697,
+      "c": 79
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 41376,
+      "c": 61
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59056,
+      "c": 92
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 11552,
+      "c": 100
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 13178,
+      "c": 171
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 47569,
+      "c": 5
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 26056,
+      "c": 21
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 1190,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 47557,
+      "c": 37
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59489,
+      "c": 104
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70379,
+      "c": 159
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 10195,
+      "c": 180
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 73917,
+      "c": 93
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 69222,
+      "c": 34
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 77486,
+      "c": 143
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 17627,
+      "c": 20
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 57557,
+      "c": 144
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 52687,
+      "c": 130
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 25823,
+      "c": 43
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 64215,
+      "c": 80
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 81944,
+      "c": 41
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 37543,
+      "c": 82
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 84350,
+      "c": 181
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 8753,
+      "c": 60
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 78113,
+      "c": 135
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 12589,
+      "c": 21
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 16626,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 17502,
+      "c": 157
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 82209,
+      "c": 165
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 62086,
+      "c": 111
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 82433,
+      "c": 154
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 61149,
+      "c": 105
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 13883,
+      "c": 103
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 14576,
+      "c": 46
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 56996,
+      "c": 45
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 21148,
+      "c": 22
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 72303,
+      "c": 124
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 43481,
+      "c": 165
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30473,
+      "c": 143
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 22185,
+      "c": 118
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 67714,
+      "c": 18
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51106,
+      "c": 172
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 41912,
+      "c": 50
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 25046,
+      "c": 128
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 84599,
+      "c": 42
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 40872,
+      "c": 109
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 55936,
+      "c": 123
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 62692,
+      "c": 52
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 49040,
+      "c": 91
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 27657,
+      "c": 122
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 32767,
+      "c": 196
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 11203,
+      "c": 100
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 19006,
+      "c": 183
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 11519,
+      "c": 148
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 76999,
+      "c": 142
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 36150,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79296,
+      "c": 165
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 36804,
+      "c": 117
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79396,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 71579,
+      "c": 13
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 28655,
+      "c": 88
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 24876,
+      "c": 19
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 67311,
+      "c": 62
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 16903,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70688,
+      "c": 196
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 25607,
+      "c": 103
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 55287,
+      "c": 37
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 47580,
+      "c": 194
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 62968,
+      "c": 122
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 12923,
+      "c": 51
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 74065,
+      "c": 57
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 3677,
+      "c": 95
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 45104,
+      "c": 171
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 60809,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 60775,
+      "c": 62
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 4588,
+      "c": 100
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 31103,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 31218,
+      "c": 89
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42599,
+      "c": 139
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 36107,
+      "c": 71
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 18282,
+      "c": 161
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 53145,
+      "c": 128
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 62112,
+      "c": 8
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 44519,
+      "c": 82
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 72013,
+      "c": 96
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 17503,
+      "c": 22
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 46674,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 57605,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 72091,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 14188,
+      "c": 115
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 24523,
+      "c": 5
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 49368,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70111,
+      "c": 10
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 43976,
+      "c": 17
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 58082,
+      "c": 184
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 72210,
+      "c": 168
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 36411,
+      "c": 34
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 25804,
+      "c": 76
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 80288,
+      "c": 153
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 81932,
+      "c": 34
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 24540,
+      "c": 103
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 63823,
+      "c": 145
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 78663,
+      "c": 95
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 65717,
+      "c": 174
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 81022,
+      "c": 80
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 37922,
+      "c": 158
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 33166,
+      "c": 189
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59241,
+      "c": 49
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 35581,
+      "c": 77
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 50288,
+      "c": 136
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 48350,
+      "c": 17
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 29329,
+      "c": 17
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 69529,
+      "c": 21
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 12908,
+      "c": 171
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 27495,
+      "c": 92
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 57675,
+      "c": 106
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42111,
+      "c": 80
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 9991,
+      "c": 94
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 57401,
+      "c": 54
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 47011,
+      "c": 141
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 40360,
+      "c": 96
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 52406,
+      "c": 12
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70854,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 19283,
+      "c": 124
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 29448,
+      "c": 34
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 62166,
+      "c": 179
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59420,
+      "c": 121
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 48206,
+      "c": 177
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 19788,
+      "c": 64
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 43734,
+      "c": 199
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 56807,
+      "c": 150
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51503,
+      "c": 113
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 64818,
+      "c": 110
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 38436,
+      "c": 181
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 63390,
+      "c": 123
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 26570,
+      "c": 117
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30548,
+      "c": 12
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 41775,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 9664,
+      "c": 97
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 71101,
+      "c": 92
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30575,
+      "c": 84
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 55807,
+      "c": 88
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 49432,
+      "c": 10
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30281,
+      "c": 25
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 71790,
+      "c": 164
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 12785,
+      "c": 60
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 34344,
+      "c": 118
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 46158,
+      "c": 157
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 28736,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 16346,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 33650,
+      "c": 87
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 16579,
+      "c": 110
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 22736,
+      "c": 163
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79004,
+      "c": 114
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 44072,
+      "c": 85
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 69817,
+      "c": 12
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 27053,
+      "c": 71
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 15548,
+      "c": 47
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 49864,
+      "c": 179
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42094,
+      "c": 113
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 63590,
+      "c": 137
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 7410,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 28070,
+      "c": 13
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 49989,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59098,
+      "c": 34
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51144,
+      "c": 127
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 45015,
+      "c": 89
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 65860,
+      "c": 79
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 13516,
+      "c": 153
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 68856,
+      "c": 52
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 36767,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 37360,
+      "c": 182
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 77203,
+      "c": 10
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 25203,
+      "c": 1
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 15843,
+      "c": 191
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 49256,
+      "c": 97
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 18824,
+      "c": 198
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 68766,
+      "c": 78
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79608,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 34140,
+      "c": 47
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 82255,
+      "c": 144
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 3060,
+      "c": 156
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 39419,
+      "c": 163
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 18142,
+      "c": 76
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 49788,
+      "c": 155
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 56373,
+      "c": 191
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 17337,
+      "c": 7
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 13383,
+      "c": 14
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 54080,
+      "c": 161
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 72265,
+      "c": 20
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 54162,
+      "c": 132
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 44157,
+      "c": 131
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 54337,
+      "c": 100
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 69919,
+      "c": 68
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 13136,
+      "c": 7
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 3447,
+      "c": 136
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 15117,
+      "c": 12
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 21452,
+      "c": 44
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 19898,
+      "c": 72
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 76213,
+      "c": 177
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 54712,
+      "c": 177
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 37521,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 31302,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70507,
+      "c": 85
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 47909,
+      "c": 174
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 83416,
+      "c": 121
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79244,
+      "c": 46
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 33941,
+      "c": 19
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 71158,
+      "c": 183
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 63088,
+      "c": 160
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51896,
+      "c": 132
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 20271,
+      "c": 147
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51717,
+      "c": 192
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 37767,
+      "c": 118
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 77849,
+      "c": 184
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70464,
+      "c": 126
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 34851,
+      "c": 134
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 61285,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 69125,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 55478,
+      "c": 20
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 5780,
+      "c": 89
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 67165,
+      "c": 24
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 10306,
+      "c": 189
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 10825,
+      "c": 190
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 10351,
+      "c": 88
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 81093,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 7258,
+      "c": 78
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 31834,
+      "c": 150
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 52672,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 28840,
+      "c": 105
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 63196,
+      "c": 139
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79179,
+      "c": 158
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51282,
+      "c": 44
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30619,
+      "c": 30
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 53445,
+      "c": 117
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30037,
+      "c": 172
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 44311,
+      "c": 108
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 9926,
+      "c": 57
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 66654,
+      "c": 94
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 38926,
+      "c": 49
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 76470,
+      "c": 17
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 18188,
+      "c": 12
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 73264,
+      "c": 77
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59424,
+      "c": 54
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 40211,
+      "c": 95
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70809,
+      "c": 63
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 65666,
+      "c": 170
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 33482,
+      "c": 133
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 81182,
+      "c": 32
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 62182,
+      "c": 149
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 48345,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 41276,
+      "c": 69
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 41760,
+      "c": 190
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 55232,
+      "c": 21
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 34854,
+      "c": 171
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 65269,
+      "c": 174
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 4276,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 75934,
+      "c": 53
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59448,
+      "c": 57
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 71259,
+      "c": 121
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 22076,
+      "c": 80
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 45122,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 6198,
+      "c": 194
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 74174,
+      "c": 193
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70159,
+      "c": 114
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 10983,
+      "c": 146
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 78973,
+      "c": 171
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 20590,
+      "c": 112
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 76768,
+      "c": 98
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 40203,
+      "c": 66
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 22557,
+      "c": 136
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 67837,
+      "c": 40
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42852,
+      "c": 168
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 37543,
+      "c": 105
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 12781,
+      "c": 123
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 53377,
+      "c": 112
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 15435,
+      "c": 75
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 67806,
+      "c": 29
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30261,
+      "c": 52
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 74627,
+      "c": 23
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 29558,
+      "c": 63
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70803,
+      "c": 138
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59017,
+      "c": 154
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 54604,
+      "c": 128
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 64529,
+      "c": 161
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51184,
+      "c": 154
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 45776,
+      "c": 168
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 45718,
+      "c": 151
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 26070,
+      "c": 92
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 78369,
+      "c": 93
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 58093,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 64444,
+      "c": 13
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51204,
+      "c": 76
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 48169,
+      "c": 169
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 82172,
+      "c": 21
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 77292,
+      "c": 112
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 20493,
+      "c": 94
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 41110,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 77163,
+      "c": 20
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 10463,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 77911,
+      "c": 25
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42433,
+      "c": 76
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 75622,
+      "c": 184
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 65315,
+      "c": 17
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 80084,
+      "c": 13
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 3297,
+      "c": 165
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 39389,
+      "c": 177
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 36839,
+      "c": 36
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 65452,
+      "c": 130
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 22427,
+      "c": 166
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 76441,
+      "c": 7
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 63576,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 12811,
+      "c": 159
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 56927,
+      "c": 117
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42829,
+      "c": 97
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30934,
+      "c": 35
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 17962,
+      "c": 48
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 16638,
+      "c": 39
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 12245,
+      "c": 169
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 21156,
+      "c": 4
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 61354,
+      "c": 190
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 6361,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 81385,
+      "c": 195
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 36745,
+      "c": 113
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 1852,
+      "c": 65
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 17745,
+      "c": 43
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 46522,
+      "c": 23
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79044,
+      "c": 48
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 31262,
+      "c": 55
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 84483,
+      "c": 65
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70551,
+      "c": 101
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 74731,
+      "c": 151
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 71070,
+      "c": 85
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 48183,
+      "c": 177
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 59254,
+      "c": 123
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 23290,
+      "c": 199
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 51128,
+      "c": 128
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 69624,
+      "c": 139
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42279,
+      "c": 95
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 57862,
+      "c": 17
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 34259,
+      "c": 92
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 44885,
+      "c": 72
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 60085,
+      "c": 187
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 62965,
+      "c": 183
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 56833,
+      "c": 7
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 38478,
+      "c": 176
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79601,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 4153,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 50388,
+      "c": 41
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 56826,
+      "c": 7
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 64702,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 52915,
+      "c": 86
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 25745,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 70162,
+      "c": 87
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 2006,
+      "c": 128
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42581,
+      "c": 28
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 48316,
+      "c": 104
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 49014,
+      "c": 83
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 20932,
+      "c": 35
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 53731,
+      "c": 67
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 3972,
+      "c": 30
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 75266,
+      "c": 184
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30854,
+      "c": 163
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 23842,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 40760,
+      "c": 83
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 53954,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 56259,
+      "c": 65
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 2744,
+      "c": 89
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 62793,
+      "c": 76
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 82829,
+      "c": 174
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 45763,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 44818,
+      "c": 137
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 53134,
+      "c": 129
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 63010,
+      "c": 37
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 40263,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 71976,
+      "c": 71
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 36726,
+      "c": 157
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 31210,
+      "c": 10
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 56879,
+      "c": 59
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 52997,
+      "c": 123
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 69180,
+      "c": 97
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79464,
+      "c": 31
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 25521,
+      "c": 163
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 45217,
+      "c": 19
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79427,
+      "c": 66
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 45580,
+      "c": 62
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 2835,
+      "c": 22
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 7149,
+      "c": 61
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 41171,
+      "c": 120
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 22323,
+      "c": 24
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 37113,
+      "c": 173
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 17636,
+      "c": 112
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 76183,
+      "c": 133
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 40181,
+      "c": 121
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 48592,
+      "c": 97
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 78549,
+      "c": 175
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 20158,
+      "c": 82
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 6715,
+      "c": 68
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 6664,
+      "c": 127
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 8216,
+      "c": 129
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 81032,
+      "c": 15
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30261,
+      "c": 198
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 48465,
+      "c": 28
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 8266,
+      "c": 70
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 78396,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 23765,
+      "c": 129
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 68234,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 39478,
+      "c": 14
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 20244,
+      "c": 35
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 11490,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 53448,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 1389,
+      "c": 62
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30540,
+      "c": 164
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 25187,
+      "c": 132
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 78267,
+      "c": 90
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 29914,
+      "c": 91
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 10179,
+      "c": 23
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 38438,
+      "c": 47
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 11000,
+      "c": 60
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 61973,
+      "c": 105
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 28312,
+      "c": 120
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 4552,
+      "c": 174
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 79085,
+      "c": 60
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 46170,
+      "c": 146
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 30365,
+      "c": 176
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 69651,
+      "c": 53
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 57146,
+      "c": 118
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 74517,
+      "c": 3
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 74795,
+      "c": 196
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 42644,
+      "c": 45
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 9142,
+      "c": 3
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 46016,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_value",
+      "r": 23655,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 4,
+      "c": 4
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 5,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 6,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 7,
+      "c": 1
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 8,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 9,
+      "c": 4
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 10,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 11,
+      "c": 5
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 32856,
+      "c": 53
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 73552,
+      "c": 65
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 47605,
+      "c": 108
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 71509,
+      "c": 92
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 17012,
+      "c": 55
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 46908,
+      "c": 182
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 352,
+      "c": 115
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 72118,
+      "c": 141
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 69188,
+      "c": 109
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 23862,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 11155,
+      "c": 31
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 80500,
+      "c": 26
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 81077,
+      "c": 163
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 31305,
+      "c": 61
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 70181,
+      "c": 179
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 60222,
+      "c": 9
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 55728,
+      "c": 144
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 62339,
+      "c": 171
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 17209,
+      "c": 146
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 33138,
+      "c": 82
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 1822,
+      "c": 168
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 77585,
+      "c": 44
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 70900,
+      "c": 164
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 2402,
+      "c": 89
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 11725,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 44448,
+      "c": 112
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 6254,
+      "c": 117
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 29692,
+      "c": 55
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 14990,
+      "c": 170
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 29952,
+      "c": 106
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 25657,
+      "c": 122
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 76400,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 82943,
+      "c": 106
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 37795,
+      "c": 21
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 2525,
+      "c": 109
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 33981,
+      "c": 132
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 77896,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 37963,
+      "c": 74
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 71546,
+      "c": 44
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 12065,
+      "c": 119
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 1438,
+      "c": 28
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 78451,
+      "c": 106
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 55856,
+      "c": 89
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 46435,
+      "c": 187
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 45006,
+      "c": 114
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 37992,
+      "c": 191
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 26518,
+      "c": 138
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 37998,
+      "c": 72
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 6771,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 75205,
+      "c": 59
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 72556,
+      "c": 184
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 36247,
+      "c": 84
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 74012,
+      "c": 168
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 40097,
+      "c": 88
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 50645,
+      "c": 70
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 33757,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 27290,
+      "c": 41
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 1987,
+      "c": 84
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 64897,
+      "c": 49
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 24004,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 54903,
+      "c": 191
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 22789,
+      "c": 56
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 16659,
+      "c": 35
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 32822,
+      "c": 149
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 31837,
+      "c": 193
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 13537,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 56524,
+      "c": 63
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 28732,
+      "c": 169
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 55586,
+      "c": 111
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 74232,
+      "c": 198
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 37576,
+      "c": 111
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 35438,
+      "c": 155
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 38361,
+      "c": 158
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 14322,
+      "c": 53
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 13200,
+      "c": 179
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 52341,
+      "c": 91
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 19149,
+      "c": 102
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 34516,
+      "c": 104
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 15841,
+      "c": 144
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 31169,
+      "c": 119
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 82693,
+      "c": 111
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 7018,
+      "c": 40
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 78768,
+      "c": 114
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 28652,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 80637,
+      "c": 122
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 84547,
+      "c": 96
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 15567,
+      "c": 134
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 74165,
+      "c": 31
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 21366,
+      "c": 29
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 63772,
+      "c": 19
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 67306,
+      "c": 4
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 52371,
+      "c": 57
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 56618,
+      "c": 15
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 31746,
+      "c": 146
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 14833,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 21370,
+      "c": 10
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 74994,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 38481,
+      "c": 145
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 27006,
+      "c": 26
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 54826,
+      "c": 47
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 63634,
+      "c": 26
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 37112,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 67626,
+      "c": 131
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 77786,
+      "c": 9
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 42909,
+      "c": 1
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 28466,
+      "c": 45
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 52972,
+      "c": 199
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 19952,
+      "c": 82
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 73166,
+      "c": 132
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 56627,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 38560,
+      "c": 17
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 3056,
+      "c": 130
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 50855,
+      "c": 30
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 4617,
+      "c": 6
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 33459,
+      "c": 20
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 72930,
+      "c": 81
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 7860,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 41264,
+      "c": 132
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 22990,
+      "c": 180
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 70729,
+      "c": 66
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 70121,
+      "c": 191
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 50003,
+      "c": 181
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 36586,
+      "c": 155
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 7987,
+      "c": 83
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 5019,
+      "c": 86
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 39096,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 33782,
+      "c": 82
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 79351,
+      "c": 195
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 53338,
+      "c": 102
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 76603,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 4526,
+      "c": 80
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 69359,
+      "c": 138
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 35644,
+      "c": 89
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 13598,
+      "c": 25
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 47446,
+      "c": 117
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 21242,
+      "c": 132
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 38874,
+      "c": 48
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 78387,
+      "c": 69
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 73406,
+      "c": 47
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 81629,
+      "c": 90
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 45212,
+      "c": 18
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 59106,
+      "c": 40
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 17266,
+      "c": 122
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 8422,
+      "c": 74
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 57662,
+      "c": 33
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 15368,
+      "c": 194
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 61945,
+      "c": 48
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 48650,
+      "c": 190
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 13168,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 33837,
+      "c": 184
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 17246,
+      "c": 36
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 31349,
+      "c": 19
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 74404,
+      "c": 159
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 1060,
+      "c": 4
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 64279,
+      "c": 20
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 27431,
+      "c": 67
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 54049,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 78709,
+      "c": 9
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 50242,
+      "c": 153
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 68120,
+      "c": 137
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 52573,
+      "c": 165
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 31416,
+      "c": 190
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 79215,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 12153,
+      "c": 110
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 15036,
+      "c": 54
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 80895,
+      "c": 101
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 731,
+      "c": 50
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 53016,
+      "c": 105
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 15953,
+      "c": 143
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 73151,
+      "c": 160
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 3747,
+      "c": 31
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "invalid_string",
+      "r": 17078,
+      "c": 25
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 8,
+      "c": 10
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 9,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 10,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 11,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 12,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 8146,
+      "c": 189
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 4748,
+      "c": 175
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 11019,
+      "c": 69
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 30935,
+      "c": 59
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 41250,
+      "c": 190
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 56452,
+      "c": 38
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 67776,
+      "c": 183
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 61681,
+      "c": 96
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 55184,
+      "c": 138
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 5749,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 4768,
+      "c": 47
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 27997,
+      "c": 197
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 40732,
+      "c": 3
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 53845,
+      "c": 194
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 42256,
+      "c": 18
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 36558,
+      "c": 129
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 2327,
+      "c": 42
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 3909,
+      "c": 51
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 12351,
+      "c": 70
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 32795,
+      "c": 62
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 51272,
+      "c": 135
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 61362,
+      "c": 96
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 34481,
+      "c": 68
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 80276,
+      "c": 78
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 28338,
+      "c": 38
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 28494,
+      "c": 115
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 8727,
+      "c": 184
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 49043,
+      "c": 139
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 47055,
+      "c": 30
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 43037,
+      "c": 173
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 32674,
+      "c": 65
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 73359,
+      "c": 161
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 35015,
+      "c": 70
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 70653,
+      "c": 88
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 28681,
+      "c": 42
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 8948,
+      "c": 141
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 12062,
+      "c": 109
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 16257,
+      "c": 135
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 15824,
+      "c": 173
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 38702,
+      "c": 185
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 55216,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 78414,
+      "c": 191
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 83504,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 82490,
+      "c": 7
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 80673,
+      "c": 154
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 73437,
+      "c": 38
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 42055,
+      "c": 8
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 51108,
+      "c": 180
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 60489,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 33826,
+      "c": 37
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 23632,
+      "c": 123
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 58516,
+      "c": 171
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 12304,
+      "c": 20
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 29475,
+      "c": 17
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 24331,
+      "c": 107
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 69213,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 37029,
+      "c": 177
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 68493,
+      "c": 96
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 79902,
+      "c": 51
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 17080,
+      "c": 90
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 24131,
+      "c": 168
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 43058,
+      "c": 199
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 69090,
+      "c": 130
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 64607,
+      "c": 170
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 50299,
+      "c": 196
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 27550,
+      "c": 137
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 13144,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 2490,
+      "c": 8
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 65619,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 39846,
+      "c": 9
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 17997,
+      "c": 146
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 81703,
+      "c": 105
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 15604,
+      "c": 102
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 75079,
+      "c": 176
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 38294,
+      "c": 67
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 27070,
+      "c": 45
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 28065,
+      "c": 53
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 56607,
+      "c": 166
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 9324,
+      "c": 16
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 16635,
+      "c": 95
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 71806,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 51531,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 78770,
+      "c": 41
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 78341,
+      "c": 1
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 73909,
+      "c": 120
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 80240,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 55076,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 73486,
+      "c": 164
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 76150,
+      "c": 155
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 81518,
+      "c": 92
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 50359,
+      "c": 23
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 70347,
+      "c": 180
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 20665,
+      "c": 163
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 40319,
+      "c": 173
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 190,
+      "c": 82
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 18374,
+      "c": 133
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 12936,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 43730,
+      "c": 64
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 14847,
+      "c": 124
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 46700,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 44917,
+      "c": 196
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 81877,
+      "c": 149
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 71028,
+      "c": 91
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 45211,
+      "c": 127
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 11126,
+      "c": 162
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 11380,
+      "c": 77
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 24556,
+      "c": 15
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 7101,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 66216,
+      "c": 90
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 43122,
+      "c": 62
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 76541,
+      "c": 172
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 12243,
+      "c": 158
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 61300,
+      "c": 49
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 47365,
+      "c": 27
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "negative_power",
+      "r": 1690,
+      "c": 48
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 12,
+      "c": 5
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 13,
+      "c": 8
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 14,
+      "c": 8
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 15,
+      "c": 6
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 49806,
+      "c": 128
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 31745,
+      "c": 52
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 69943,
+      "c": 112
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 57985,
+      "c": 86
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 39873,
+      "c": 96
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 12093,
+      "c": 147
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 53598,
+      "c": 183
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 21507,
+      "c": 77
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 63894,
+      "c": 148
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 35514,
+      "c": 158
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 16230,
+      "c": 174
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 10691,
+      "c": 117
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 64745,
+      "c": 18
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 6636,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 51321,
+      "c": 34
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 61602,
+      "c": 86
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 51317,
+      "c": 153
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 67105,
+      "c": 49
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 21387,
+      "c": 150
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 43167,
+      "c": 147
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 23887,
+      "c": 36
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 65886,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 30117,
+      "c": 89
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 14774,
+      "c": 186
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 70924,
+      "c": 187
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 69712,
+      "c": 21
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 6410,
+      "c": 77
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 83599,
+      "c": 141
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 65305,
+      "c": 182
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 9934,
+      "c": 176
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 14367,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 68968,
+      "c": 58
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 72511,
+      "c": 144
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 34885,
+      "c": 185
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 3596,
+      "c": 99
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 58519,
+      "c": 156
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 23057,
+      "c": 191
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 16489,
+      "c": 51
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 34242,
+      "c": 115
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 50909,
+      "c": 49
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 46161,
+      "c": 143
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 79445,
+      "c": 36
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 41103,
+      "c": 119
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 57541,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 49704,
+      "c": 80
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 42463,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 70562,
+      "c": 156
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 18627,
+      "c": 131
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 80011,
+      "c": 136
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 5464,
+      "c": 114
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 56734,
+      "c": 108
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 32160,
+      "c": 143
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 34679,
+      "c": 160
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 66895,
+      "c": 78
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 75034,
+      "c": 182
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 1050,
+      "c": 106
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 5733,
+      "c": 22
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 67383,
+      "c": 1
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 47393,
+      "c": 161
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 74867,
+      "c": 181
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 8149,
+      "c": 146
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 8607,
+      "c": 170
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 19262,
+      "c": 191
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 62104,
+      "c": 84
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 24360,
+      "c": 182
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 24502,
+      "c": 142
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 73943,
+      "c": 185
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 51766,
+      "c": 106
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 18148,
+      "c": 192
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 63140,
+      "c": 92
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 41584,
+      "c": 69
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 45727,
+      "c": 128
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 36218,
+      "c": 193
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 16616,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 2042,
+      "c": 79
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 18685,
+      "c": 80
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 81874,
+      "c": 62
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 41915,
+      "c": 171
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 46307,
+      "c": 198
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 76333,
+      "c": 194
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 16753,
+      "c": 76
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 13814,
+      "c": 55
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 23860,
+      "c": 183
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 1475,
+      "c": 104
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 5641,
+      "c": 150
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 75109,
+      "c": 145
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 71507,
+      "c": 148
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 24714,
+      "c": 47
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 8959,
+      "c": 20
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 59111,
+      "c": 198
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 54573,
+      "c": 160
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 69255,
+      "c": 85
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 48033,
+      "c": 127
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 55080,
+      "c": 31
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 52980,
+      "c": 129
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "unusual_spike",
+      "r": 22530,
+      "c": 163
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 16,
+      "c": 3
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 17,
+      "c": 3
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 18,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 19,
+      "c": 3
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 20,
+      "c": 9
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 21,
+      "c": 2
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 11390,
+      "c": 48
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 57588,
+      "c": 119
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 10437,
+      "c": 189
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 33023,
+      "c": 32
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 48097,
+      "c": 73
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 80917,
+      "c": 97
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 58967,
+      "c": 111
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 72970,
+      "c": 98
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 61149,
+      "c": 173
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 40204,
+      "c": 28
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 49577,
+      "c": 155
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 75634,
+      "c": 136
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 3598,
+      "c": 104
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 19636,
+      "c": 34
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 55265,
+      "c": 54
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 49312,
+      "c": 184
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 6432,
+      "c": 13
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 42659,
+      "c": 77
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 58581,
+      "c": 127
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 72613,
+      "c": 47
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 71888,
+      "c": 134
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 64634,
+      "c": 195
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 58590,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 70862,
+      "c": 165
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 14929,
+      "c": 130
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 63424,
+      "c": 85
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 6286,
+      "c": 51
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 41443,
+      "c": 97
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 76141,
+      "c": 185
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 10156,
+      "c": 110
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 64585,
+      "c": 42
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 33232,
+      "c": 28
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 1827,
+      "c": 118
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 5768,
+      "c": 190
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 32034,
+      "c": 127
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 35575,
+      "c": 39
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 12052,
+      "c": 16
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 5087,
+      "c": 114
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 62706,
+      "c": 63
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 17666,
+      "c": 150
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 42741,
+      "c": 145
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 37267,
+      "c": 169
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 35751,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 23710,
+      "c": 91
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 24279,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 48927,
+      "c": 85
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 65358,
+      "c": 22
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 12594,
+      "c": 49
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 41439,
+      "c": 41
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 71546,
+      "c": 181
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 6646,
+      "c": 182
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 51676,
+      "c": 50
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 51998,
+      "c": 178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 52125,
+      "c": 170
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 63303,
+      "c": 126
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 74736,
+      "c": 189
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 20604,
+      "c": 185
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 24198,
+      "c": 159
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 11170,
+      "c": 23
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 5692,
+      "c": 115
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 26727,
+      "c": 56
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 70084,
+      "c": 170
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 2837,
+      "c": 192
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 45074,
+      "c": 42
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 2489,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 19903,
+      "c": 62
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 82002,
+      "c": 153
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 81590,
+      "c": 116
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 36775,
+      "c": 80
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 3113,
+      "c": 121
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 75599,
+      "c": 68
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 62179,
+      "c": 159
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 33551,
+      "c": 120
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 48295,
+      "c": 181
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 84014,
+      "c": 170
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 32582,
+      "c": 24
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 66904,
+      "c": 198
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 56256,
+      "c": 0
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 43834,
+      "c": 152
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 68643,
+      "c": 118
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 53226,
+      "c": 63
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 45151,
+      "c": 59
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 70390,
+      "c": 122
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 1558,
+      "c": 11
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 2799,
+      "c": 188
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 53355,
+      "c": 15
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 78357,
+      "c": 158
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 27402,
+      "c": 94
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 27149,
+      "c": 136
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 33597,
+      "c": 12
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 12975,
+      "c": 34
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 22328,
+      "c": 75
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 34122,
+      "c": 140
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 63349,
+      "c": 49
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 40423,
+      "c": 13
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 53022,
+      "c": 76
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 54956,
+      "c": 132
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 51151,
+      "c": 50
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 18175,
+      "c": 122
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 79599,
+      "c": 67
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 4283,
+      "c": 175
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 57580,
+      "c": 158
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 48908,
+      "c": 99
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 66805,
+      "c": 195
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 76670,
+      "c": 125
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 67255,
+      "c": 43
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 17551,
+      "c": 1
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 64992,
+      "c": 113
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 60669,
+      "c": 41
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 31279,
+      "c": 6
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 79578,
+      "c": 175
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 78083,
+      "c": 32
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 44504,
+      "c": 187
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "decimal_or_whitespace_format",
+      "r": 59029,
+      "c": 167
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "meter_outage_streak",
+      "flat": "102",
+      "r_start": 66235
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "meter_outage_streak",
+      "flat": "1504",
+      "r_start": 6237
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "meter_outage_streak",
+      "flat": "2010",
+      "r_start": 45308
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "meter_outage_streak",
+      "flat": "1404",
+      "r_start": 40612
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "meter_outage_streak",
+      "flat": "1106",
+      "r_start": 17099
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 17873
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 68600
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 60408
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 18240
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 59811
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 72617
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 54715
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 81073
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 63594
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 37879
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 77002
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 50512
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 30042
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 69261
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 48936
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 54447
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 71478
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 61894
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 23970
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 24178
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 57844
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 47724
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 12548
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 70695
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "slash_timestamp",
+      "r": 39640
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2024-02-07 22:30:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2024-05-11 01:00:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2024-07-15 16:15:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2024-08-14 17:45:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2024-08-25 06:30:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2024-09-06 17:15:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2024-09-09 00:45:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2024-10-20 10:00:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2024-10-20 10:45:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2024-10-22 06:30:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2024-11-22 14:45:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2024-12-21 12:15:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2025-01-09 21:15:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2025-04-24 22:00:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2025-05-19 22:45:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2025-09-19 07:00:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2025-10-11 03:15:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2025-10-18 14:30:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2025-10-24 13:30:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "duplicate_row",
+      "ts": "2025-11-15 20:45:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2026-04-17 12:30:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "missing_timestamp",
+      "ts": "2026-05-14 02:15:00"
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "out_of_order_swap",
+      "row": 200
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "out_of_order_swap",
+      "row": 1500
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "out_of_order_swap",
+      "row": 8000
+    },
+    {
+      "sheet": "Raw_Meter_Readings_kW",
+      "defect": "out_of_order_swap",
+      "row": 25000
+    }
+  ]
+}

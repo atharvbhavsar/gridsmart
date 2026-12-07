@@ -1,0 +1,32 @@
+{
+  "building_name": "GreenView Residency",
+  "raw_workbook": "data\\final_building\\raw\\GridSmart_Final_Raw_Dataset.xlsx",
+  "is_synthetic": true,
+  "master_cleaning": {
+    "flats_count": 200,
+    "appliances_count": 2295,
+    "flat_whitespace_trimmed": 0,
+    "missing_optional_emails": 5,
+    "appliance_names_standardized": 13,
+    "foreign_key_valid": true
+  },
+  "meter_cleaning": {
+    "raw_timestamps": 84670,
+    "cleaned_timestamps": 84672,
+    "duplicate_timestamps_resolved": 10,
+    "missing_timestamps_recovered": 12,
+    "invalid_string_cells_remediated": 108,
+    "negative_cells_remediated": 120,
+    "missing_cells_imputed": 749,
+    "spike_cells_capped": 100
+  },
+  "aggregations": {
+    "hourly_flat_rows": 4233600,
+    "hourly_building_rows": 21168,
+    "date_start": "2024-01-01 00:00:00",
+    "date_end": "2026-05-31 23:00:00",
+    "building_mean_kw": 211.1,
+    "building_peak_kw": 546.9,
+    "flat_to_building_max_diff_kw": 0.0
+  }
+}

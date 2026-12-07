@@ -1,6 +1,6 @@
 # GridSmart Module 06 — Feature Engineering Configuration
 dataset:
-  dataset_id: "uci_eld_2012_2014_community_v1"
+  dataset_id: "uci_eld_2012_2026_extended_v1"
   feature_version: "1.0.0"
   target_column: "avg_power_kw"
   timestamp_column: "timestamp_start"

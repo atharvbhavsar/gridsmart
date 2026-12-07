@@ -1,25 +1,25 @@
 # Data Transformation Report — Module 05
 
-- **Generated (UTC):** 2026-12-06T13:26:34.032460+00:00
-- **Dataset ID:** `uci_eld_2012_2014_community_v1`
+- **Generated (UTC):** 2026-12-07T16:54:45.087847+00:00
+- **Dataset ID:** `uci_eld_2012_2026_extended_v1`
 - **Scope Note:** Selected customer aggregate represents a **simulated community**, not a single physical building.
 - **Timestamp Convention:** `interval_start_left_closed_left` (15-min end-of-interval shifted by `-15 min`, floored to hour start).
 - **Units:** Average Power (`kW`), Energy (`kWh`).
 
 ## 1. Transformation Summary
 
-- **15-minute intervals ingested:** `105,216`
-- **Hourly records exported:** `26,304` (`2012-01-01 00:00:00` to `2014-12-31 23:00:00`)
-- **Incomplete hours detected:** `0` (policy: `flag_and_preserve`)
+- **15-minute intervals ingested:** `505,439`
+- **Hourly records exported:** `126,360` (`2012-01-01 00:00:00` to `2026-05-31 23:00:00`)
+- **Incomplete hours detected:** `1` (policy: `flag_and_preserve`)
 - **Consistent customer count:** `311` (hash: `88d6a3172b19533e...`)
-- **Total community energy:** `5,340,783,622.19 kWh`
+- **Total community energy:** `26,740,548,470.70 kWh`
 - **15-min vs hourly kWh conservation diff:** `0.000000000 kWh`
-- **Mean hourly average power:** `203,040.74 kW`
-- **Max hourly average power:** `445,669.66 kW`
-- **Max 15-min community peak:** `448,788.54 kW`
+- **Mean hourly average power:** `211,622.29 kW`
+- **Max hourly average power:** `583,577.64 kW`
+- **Max 15-min community peak:** `592,102.26 kW`
 
 ## 2. Exported Artifacts
 
-- `data/processed/community_load_hourly.parquet` (SHA-256 `a654da7a503b6a43908f55a3e36d0c578e370e40387d8dc3b0623562b3641383`)
-- `data/processed/community_load_hourly.csv` (SHA-256 `d94d47e45294b2ac0c784f8b07efdfed28998193f2b7dab507771b4fe885c655`)
+- `data/processed/community_load_hourly.parquet` (SHA-256 `994ac45488b19a33deba873a42efb16c577c19da968e1cb48041e7269efc1c11`)
+- `data/processed/community_load_hourly.csv` (SHA-256 `f7c18eaab6e50103475ac5d4f634e63550f82b919d577d0ce8b416cf327fbaa9`)
 - `data/processed/community_customers.parquet` & `data/processed/community_customers.csv`

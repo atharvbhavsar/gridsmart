@@ -16,7 +16,16 @@ from backend.middleware import (
     register_exception_handlers,
 )
 from backend.repositories import GridSmartRepository
-from backend.routers import data, devices, forecasts, metrics_reports, optimization, system
+from backend.routers import (
+    data,
+    devices,
+    final_building,
+    forecasts,
+    metrics_reports,
+    optimization,
+    society,
+    system,
+)
 from backend.services import GridSmartBackendService
 from gridsmart.config import LoggingConfig, get_settings
 from gridsmart.db import create_db_engine
@@ -104,4 +113,6 @@ def create_app(
     app.include_router(devices.router)
     app.include_router(optimization.router)
     app.include_router(metrics_reports.router)
+    app.include_router(society.router)
+    app.include_router(final_building.router)
     return app

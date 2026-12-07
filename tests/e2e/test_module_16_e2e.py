@@ -390,7 +390,7 @@ def test_real_dataset_approved_model_demonstration(tmp_path: Path) -> None:
             output_dir=tmp_path / "integration",
         )
         assert out.execution_report.overall_status == "completed"
-        assert out.forecast.model_version == "xgb_lr05_d4_n400_sub85_l1"
+        assert out.forecast.model_version == "xgboost_direct_24h"
         assert out.optimization.status == "optimal"
         assert (out.optimization.peak_reduction_kw or 0.0) > 0.0
         assert out.optimization.flexible_energy_preserved is True

@@ -249,6 +249,8 @@ def test_community_fleets_achieve_meaningful_peak_reduction(
 @pytest.mark.unit
 def test_test_predictions_metrics_match_held_out_report() -> None:
     """Verify Test B: test_predictions.csv recalculation matches test_model_comparison.csv."""
+    import pandas as pd
+
     settings = load_api_settings()
     dummy_repo: Any = None
     service = GridSmartBackendService(
@@ -260,9 +262,12 @@ def test_test_predictions_metrics_match_held_out_report() -> None:
     assert preds.total_points > 0
     assert len(preds.points) == preds.total_points
 
+    cmp_df = pd.read_csv(settings.paths.reports_root / "tuning" / "test_model_comparison.csv")
+    row = cmp_df.loc[cmp_df["model_name"] == preds.model_name].iloc[0]
+
     total_actual = sum(float(p["actual_kw"]) for p in preds.points)
     total_abs_err = sum(float(p["abs_error_kw"]) for p in preds.points)
     wape_pct = (total_abs_err / total_actual) * 100.0
     mae_kw = total_abs_err / len(preds.points)
-    assert wape_pct == pytest.approx(3.051, abs=0.05)
-    assert mae_kw == pytest.approx(6403.95, abs=60.0)
+    assert wape_pct == pytest.approx(float(row["wape_pct"]), abs=0.05)
+    assert mae_kw == pytest.approx(float(row["mae_kw"]), abs=60.0)

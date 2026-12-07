@@ -25,13 +25,13 @@ const REPORT_CHOICES = [
 ];
 
 const VERIFICATION_ITEMS = [
-  { name: "Data Quality & Continuity", detail: "26,304 hourly records audited (0.0 kWh 15m diff)" },
-  { name: "Chronological Model Training", detail: "70/15/15 split; 400 rounds verified" },
-  { name: "Held-Out Forecast Accuracy", detail: "3.051% WAPE, R² = 0.9827 on 3,912 test hours" },
-  { name: "Data Leakage Prevention", detail: "Strict pre-origin lag/calendar windows enforced" },
+  { name: "Raw Excel Dataset (2011–2026)", detail: "16 yearly workbooks, 540,468 rows, 370 customers" },
+  { name: "Data Quality & Causal Cleaning", detail: "505,439 accepted rows, 25,204 cells imputed, 311 meters" },
+  { name: "Hourly Energy Conservation", detail: "126,360 hourly rows (0.0 kWh 15m-vs-hourly diff)" },
+  { name: "Chronological 70/15/15 Split", detail: "88,320 train / 18,936 val / 18,936 test hours" },
+  { name: "Separate Real & Synthetic Eval", detail: "Real 2012–14 WAPE 1.88% | Extended WAPE 9.00%" },
   { name: "MILP Mathematical Correctness", detail: "Exact benchmark & brute-force checks passed" },
-  { name: "Energy Conservation", detail: "100% required device energy preserved" },
-  { name: "Device Constraint Satisfaction", detail: "0 window, duration, or continuity violations" },
+  { name: "June 1, 2026 Forecast + MILP", detail: "4.32% peak reduction, 100% energy preserved" },
   { name: "System Integration & E2E", detail: "Python unit/E2E, Vitest, and Playwright passed" },
 ];
 

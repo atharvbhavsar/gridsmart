@@ -1,0 +1,38 @@
+building:
+  building_name: "GreenView Residency"
+  floors: 20
+  flats_per_floor: 10
+  total_flats: 200
+  timezone: "Asia/Kolkata"
+  configured_grid_capacity_kw: 420.0
+  random_seed: 20261208
+  start_date: "2024-01-01"
+  end_date: "2026-05-31"
+  interval_minutes: 15
+  data_source: "synthetic_final_building"
+
+paths:
+  root_dir: "data/final_building"
+  raw_xlsx: "data/final_building/raw/GridSmart_Final_Raw_Dataset.xlsx"
+  interim_dir: "data/final_building/interim"
+  cleaned_dir: "data/final_building/cleaned"
+  processed_dir: "data/final_building/processed"
+  features_dir: "data/final_building/features"
+  validation_dir: "data/final_building/validation"
+  metadata_dir: "data/final_building/metadata"
+  models_dir: "models/final_building"
+  reports_dir: "reports/final_building"
+  testing_reports_dir: "reports/testing/final_building"
+  verification_report: "reports/testing/final_building_verification.md"
+
+email:
+  smtp_host_env: "SMTP_HOST"
+  smtp_port_env: "SMTP_PORT"
+  smtp_username_env: "SMTP_USERNAME"
+  smtp_app_password_env: "SMTP_APP_PASSWORD"
+  smtp_use_tls_env: "SMTP_USE_TLS"
+  smtp_from_email_env: "SMTP_FROM_EMAIL"
+  allowed_recipients_default:
+    - "atharvbhavsar99@gmail.com"
+    - "aq593715@gmail.com"
+    - "bhavsaratharv9@gmail.com"

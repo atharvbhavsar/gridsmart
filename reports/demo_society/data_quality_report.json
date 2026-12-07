@@ -1,0 +1,40 @@
+{
+  "society_name": "GreenView Residency",
+  "data_source": "synthetic_demo_society",
+  "is_synthetic": true,
+  "master_data_cleaning": {
+    "flats_count": 200,
+    "residents_count": 200,
+    "whitespace_identifiers_trimmed": 4,
+    "missing_optional_emails": 6,
+    "appliances_count": 2217,
+    "appliance_categories_standardized": 4,
+    "foreign_key_checks_passed": true
+  },
+  "meter_readings_cleaning": {
+    "raw_workbooks_processed": 29,
+    "total_raw_rows": 17273146,
+    "total_cleaned_rows": 17272972,
+    "total_rejected_rows": 174,
+    "defects_detected_and_remediated": {
+      "missing_power": 1740,
+      "negative_power": 290,
+      "invalid_strings": 143,
+      "spikes_capped": 348,
+      "duplicates_resolved": 174,
+      "outage_rows_flagged": 116,
+      "energy_mismatch_corrected": 491
+    },
+    "rejected_batches": []
+  },
+  "aggregations": {
+    "hourly_flat_rows": 4233600,
+    "hourly_building_rows": 84672,
+    "hourly_society_rows": 21168,
+    "date_start": "2024-01-01 00:00:00",
+    "date_end": "2026-05-31 23:00:00",
+    "society_mean_kw": 205.07,
+    "society_peak_kw": 536.79,
+    "flat_to_building_to_society_max_diff_kw": 0.0
+  }
+}

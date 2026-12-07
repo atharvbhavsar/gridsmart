@@ -5,6 +5,8 @@ server:
   cors_allowed_origins:
     - "http://localhost:5173"
     - "http://127.0.0.1:5173"
+    - "http://localhost:4173"
+    - "http://127.0.0.1:4173"
     - "http://localhost:3000"
 
 security:
@@ -16,7 +18,7 @@ execution:
   max_optimization_workers: 2
   max_pending_jobs: 8
   optimization_timeout_seconds: 35.0
-  default_dataset_id: "uci_eld_2012_2014_community_v1"
+  default_dataset_id: "uci_eld_2012_2026_extended_v1"
 
 paths:
   engine_config_yaml: "configs/engine.yaml"

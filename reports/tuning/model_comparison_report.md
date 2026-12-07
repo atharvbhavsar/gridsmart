@@ -4,7 +4,7 @@
 
 - **Selection Rule**: Minimum validation wape_pct, tie-breaking by rmse_kw, mean_abs_peak_magnitude_error_kw, mean_abs_peak_timing_error_hours, mae_kw
 - **Candidates Evaluated (Train/Val Only)**: 17 trials (10 XGBoost configs, 3 Random Forest configs, Linear Regression, 2 Seasonal Naive baselines, plus Direct 24h XGBoost comparison)
-- **Selected & Frozen Model**: `xgb_lr05_d4_n400_sub85_l1` (validation WAPE = 2.795%)
+- **Selected & Frozen Model**: `xgboost_direct_24h` (validation WAPE = 9.435%)
 - **Retrain Policy Before Final Test**: `retrain_on_train_val=True`
 - **Held-Out Test Leakage Guard**: Candidate selection and hyperparameter freezing completed strictly before accessing held-out test records.
 
@@ -12,27 +12,26 @@
 
 | Rank | Trial ID | Family | Mode | MAE (kW) | RMSE (kW) | WAPE (%) | Peak Err (kW) | Peak Timing (h) |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `xgb_lr05_d4_n400_sub85_l1` | `xgboost` | `recursive` | 5,356.25 | 8,340.35 | 2.795% | 8,600.69 | 0.945 |
-| 2 | `xgb_lr08_d4_n300_sub90_l1` | `xgboost` | `recursive` | 5,370.99 | 8,254.04 | 2.802% | 8,967.23 | 1.006 |
-| 3 | `xgb_lr04_d6_n600_sub90_l3` | `xgboost` | `recursive` | 5,380.05 | 8,404.50 | 2.807% | 9,437.36 | 1.000 |
-| 4 | `xgb_lr03_d5_n600_sub80_l5` | `xgboost` | `recursive` | 5,473.18 | 8,504.92 | 2.856% | 9,498.67 | 0.908 |
-| 5 | `xgb_lr03_d7_n500_sub80_l5` | `xgboost` | `recursive` | 5,484.44 | 8,590.84 | 2.861% | 9,808.04 | 1.012 |
-| 6 | `xgb_lr05_d8_n350_sub80_l5` | `xgboost` | `recursive` | 5,516.63 | 8,546.60 | 2.878% | 9,474.26 | 1.031 |
-| 7 | `xgb_lr05_d5_n450_sub80_l2` | `xgboost` | `recursive` | 5,527.91 | 8,672.11 | 2.884% | 9,950.15 | 1.006 |
-| 8 | `xgb_lr03_d6_n500_sub85_l1` | `xgboost` | `recursive` | 5,537.61 | 8,608.57 | 2.889% | 9,946.56 | 0.951 |
-| 9 | `xgb_lr05_d6_n400_sub85_l1` | `xgboost` | `recursive` | 5,541.23 | 8,620.64 | 2.891% | 9,820.40 | 1.043 |
-| 10 | `xgb_lr08_d6_n250_sub85_l2` | `xgboost` | `recursive` | 5,588.61 | 8,763.11 | 2.916% | 9,872.45 | 1.031 |
-| 14 | `seasonal_naive_24h` | `seasonal_naive` | `seasonal_naive` | 5,874.69 | 8,945.09 | 3.065% | 8,438.70 | 1.129 |
-| 15 | `xgboost_direct_24h` | `xgboost_direct` | `direct_multi_horizon` | 6,731.16 | 9,980.74 | 3.512% | 9,841.76 | 1.294 |
-| 17 | `seasonal_naive_168h` | `seasonal_naive` | `seasonal_naive` | 12,255.32 | 21,479.71 | 6.394% | 21,866.83 | 1.264 |
+| 1 | `xgboost_direct_24h` | `xgboost_direct` | `direct_multi_horizon` | 20,799.69 | 31,787.32 | 9.435% | 32,100.01 | 1.587 |
+| 2 | `xgb_lr05_d8_n350_sub80_l5` | `xgboost` | `recursive` | 21,198.94 | 33,411.06 | 9.616% | 32,613.39 | 1.446 |
+| 3 | `rf_n150_d16_leaf2` | `random_forest` | `recursive` | 21,408.70 | 33,035.96 | 9.711% | 32,848.38 | 1.488 |
+| 4 | `rf_n150_d16_leaf4` | `random_forest` | `recursive` | 21,421.70 | 33,237.41 | 9.717% | 32,815.06 | 1.492 |
+| 5 | `xgb_lr03_d7_n500_sub80_l5` | `xgboost` | `recursive` | 21,792.01 | 34,267.64 | 9.885% | 33,461.38 | 1.406 |
+| 6 | `rf_n150_d12_leaf4` | `random_forest` | `recursive` | 21,919.54 | 33,796.93 | 9.943% | 33,631.48 | 1.445 |
+| 7 | `xgb_lr04_d6_n600_sub90_l3` | `xgboost` | `recursive` | 22,081.02 | 34,804.13 | 10.016% | 33,925.66 | 1.454 |
+| 8 | `xgb_lr08_d6_n250_sub85_l2` | `xgboost` | `recursive` | 22,325.81 | 35,013.22 | 10.127% | 34,240.09 | 1.423 |
+| 9 | `xgb_lr05_d5_n450_sub80_l2` | `xgboost` | `recursive` | 22,397.59 | 34,873.24 | 10.160% | 34,252.19 | 1.458 |
+| 10 | `xgb_lr05_d6_n400_sub85_l1` | `xgboost` | `recursive` | 22,502.62 | 35,205.70 | 10.207% | 34,732.43 | 1.442 |
+| 15 | `seasonal_naive_24h` | `seasonal_naive` | `seasonal_naive` | 26,294.39 | 41,520.57 | 11.927% | 40,185.45 | 1.698 |
+| 16 | `seasonal_naive_168h` | `seasonal_naive` | `seasonal_naive` | 30,870.98 | 45,795.62 | 14.003% | 46,107.58 | 1.653 |
 
-## 3. Held-Out Test Comparison (2014-07-22 00:00:00 to 2014-12-31 23:00:00)
+## 3. Held-Out Test Comparison (2024-04-03 00:00:00 to 2026-05-31 23:00:00)
 
 | Rank | Model | MAE (kW) | RMSE (kW) | WAPE (%) | MAPE (%) | R² | Peak Err (kW) | Peak Timing (h) | Exact Peak (%) |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `xgb_lr05_d4_n400_sub85_l1` | 6,403.95 | 11,071.00 | 3.051% | 3.165% | 0.9827 | 8,768.04 | 0.877 | 38.04% |
-| 2 | `seasonal_naive_24h` | 7,635.71 | 13,388.39 | 3.638% | 3.820% | 0.9746 | 10,295.86 | 0.822 | 52.76% |
-| 3 | `seasonal_naive_168h` | 11,813.74 | 18,409.98 | 5.629% | 5.319% | 0.9521 | 18,455.53 | 0.994 | 47.24% |
+| 1 | `xgboost_direct_24h` | 20,087.47 | 30,343.15 | 8.998% | 8.314% | 0.8844 | 31,324.22 | 1.798 | 21.17% |
+| 2 | `seasonal_naive_24h` | 25,641.57 | 39,630.78 | 11.486% | 10.587% | 0.8028 | 39,374.75 | 1.648 | 27.88% |
+| 3 | `seasonal_naive_168h` | 31,720.13 | 47,064.01 | 14.209% | 13.324% | 0.7219 | 47,968.49 | 1.624 | 27.88% |
 
 ## 4. Held-Out Test Subgroup Analysis (Selected Model)
 
@@ -40,21 +39,22 @@
 
 | Day Type | Hours | MAE (kW) | RMSE (kW) | WAPE (%) | R² |
 |---|---:|---:|---:|---:|---:|
-| Weekday | 2808 | 6,799.74 | 12,144.10 | 3.238% | 0.9794 |
-| Weekend | 1104 | 5,397.25 | 7,694.37 | 2.575% | 0.9913 |
+| Weekday | 13512 | 20,156.34 | 30,270.34 | 9.024% | 0.8860 |
+| Weekend | 5424 | 19,915.91 | 30,523.78 | 8.934% | 0.8804 |
 
 ### Meteorological Seasons
 
 | Season | Hours | MAE (kW) | RMSE (kW) | WAPE (%) | R² |
 |---|---:|---:|---:|---:|---:|
-| Winter | 744 | 6,598.20 | 16,914.28 | 3.890% | 0.8916 |
-| Summer | 984 | 6,878.00 | 9,794.80 | 2.786% | 0.9905 |
-| Autumn | 2184 | 6,124.19 | 8,880.20 | 2.960% | 0.9869 |
+| Winter | 4320 | 12,824.81 | 18,727.98 | 6.538% | 0.9105 |
+| Spring | 5832 | 15,996.97 | 23,136.62 | 7.813% | 0.8872 |
+| Summer | 4416 | 28,652.75 | 41,853.99 | 10.634% | 0.8665 |
+| Autumn | 4368 | 24,072.41 | 34,041.28 | 10.559% | 0.8493 |
 
 ### Horizon Lead-Time Drift
 
-- **Horizon Step 1h**: MAE = 3,093.80 kW, WAPE = 2.435%
-- **Horizon Step 24h**: MAE = 6,909.95 kW, WAPE = 4.143%
+- **Horizon Step 1h**: MAE = 8,378.48 kW, WAPE = 5.868%
+- **Horizon Step 24h**: MAE = 14,265.88 kW, WAPE = 7.626%
 
 ## 5. Generated Figures
 

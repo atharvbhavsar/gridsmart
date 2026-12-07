@@ -51,8 +51,10 @@ def seed_sqlite_from_parquet(db_path: Path, parquet_path: Path, dataset_id: str)
             DatasetRecord.__table__.insert(),
             {
                 "dataset_id": dataset_id,
-                "dataset_name": "UCI Electricity Load Community (2012-2014)",
-                "source_name": "UCI Machine Learning Repository ELD 2011-2014",
+                "dataset_name": (
+                    "UCI Community Load (2012-2014 Real + 2015-May 2026 Synthetic-Extended)"
+                ),
+                "source_name": "UCI ELD 2011-2014 + Synthetic Extension (2015-May 2026)",
                 "source_url": "https://archive.ics.uci.edu/dataset/321",
                 "timezone": "Europe/Lisbon",
                 "timestamp_convention": "hour_start_left_closed_left",

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-06T13:20:41.571584+00:00",
+  "generated_at_utc": "2026-12-07T16:54:37.978737+00:00",
   "configuration": {
     "window": {
       "start_timestamp": "2012-01-01 00:15:00",
-      "end_timestamp": "2015-01-01 00:00:00",
-      "train_end_timestamp": "2014-01-01 00:00:00"
+      "end_timestamp": "2026-05-31 23:45:00",
+      "train_end_timestamp": "2022-01-01 00:00:00"
     },
     "policies": {
       "duplicate_timestamp_policy": "keep_first",
@@ -39,55 +39,56 @@
     }
   },
   "before_cleaning": {
-    "row_count": 105216,
+    "row_count": 505380,
     "customer_count": 311,
-    "missing_timestamp_count": 0,
+    "missing_timestamp_count": 59,
     "duplicate_timestamp_count": 0,
-    "missing_value_count": 0,
-    "negative_value_count": 0,
+    "missing_value_count": 660,
+    "negative_value_count": 84,
     "infinite_value_count": 0,
-    "zero_value_count": 8279,
-    "total_load_mean_kw": 203042.9626,
-    "total_load_max_kw": 448788.542
+    "zero_value_count": 44347,
+    "total_load_mean_kw": 211619.0372,
+    "total_load_max_kw": 592102.2607
   },
   "after_cleaning": {
-    "row_count": 105216,
+    "row_count": 505439,
     "customer_count": 311,
     "missing_timestamp_count": 0,
     "duplicate_timestamp_count": 0,
     "missing_value_count": 0,
     "negative_value_count": 0,
     "infinite_value_count": 0,
-    "zero_value_count": 5888,
-    "total_load_mean_kw": 203040.7399,
-    "total_load_max_kw": 448788.542
+    "zero_value_count": 41957,
+    "total_load_mean_kw": 211622.3597,
+    "total_load_max_kw": 592102.2607
   },
   "reconciliation": {
-    "raw_rows_total": 140256,
+    "raw_rows_total": 540468,
     "raw_customers_total": 370,
     "selected_customers_count": 311,
     "excluded_customers_count": 59,
     "pre_window_excluded_rows": 35040,
     "post_window_excluded_rows": 0,
     "invalid_timestamp_rows_quarantined": 0,
-    "duplicate_rows_removed": 0,
+    "duplicate_rows_removed": 48,
     "quarantined_unimputable_rows": 0,
-    "accepted_existing_rows": 105216,
-    "reindexed_missing_rows_added": 0,
-    "final_accepted_rows": 105216,
-    "total_target_cells": 32722176,
-    "corrected_cells_count": 6111,
-    "imputed_cells_count": 2391,
+    "accepted_existing_rows": 505380,
+    "reindexed_missing_rows_added": 59,
+    "final_accepted_rows": 505439,
+    "total_target_cells": 157191529,
+    "corrected_cells_count": 25204,
+    "imputed_cells_count": 21484,
     "dst_adjusted_cells_count": 6111,
-    "flagged_spike_cells_count": 308,
-    "unchanged_valid_cells_count": 32716065
+    "flagged_spike_cells_count": 3704,
+    "unchanged_valid_cells_count": 157166325
   },
   "operations_breakdown": {
-    "imputed_causal_ffill_lag_1": 600,
-    "imputed_causal_ffill_lag_2": 597,
-    "imputed_causal_ffill_lag_3": 597,
-    "imputed_causal_ffill_lag_4": 597,
-    "suspicious_spike_flagged": 308,
+    "imputed_causal_ffill_lag_1": 19361,
+    "suspicious_spike_flagged": 3704,
+    "imputed_causal_ffill_lag_2": 617,
+    "imputed_causal_ffill_lag_3": 617,
+    "imputed_causal_ffill_lag_4": 617,
+    "imputed_causal_seasonal_lag_672": 272,
     "dst_october_halve_aggregated": 12
   }
 }

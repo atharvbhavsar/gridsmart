@@ -222,7 +222,7 @@ def test_engine_matches_module_08_real_artifacts() -> None:
     offline_selected = offline_preds[offline_preds["model_name"] == engine.model_version].copy()
     offline_selected["forecast_origin_ts"] = pd.to_datetime(offline_selected["forecast_origin"])
 
-    for origin_str in ("2014-07-22 00:00:00", "2014-10-15 00:00:00", "2014-12-31 00:00:00"):
+    for origin_str in ("2024-07-22 00:00:00", "2025-10-15 00:00:00", "2026-05-15 00:00:00"):
         resp = engine.predict_from_dataframe(hourly_df, forecast_origin=origin_str)
         expected_slice = offline_selected[
             offline_selected["forecast_origin_ts"] == pd.Timestamp(origin_str)

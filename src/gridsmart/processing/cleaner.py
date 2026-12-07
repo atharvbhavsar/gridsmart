@@ -99,25 +99,42 @@ def load_selected_customer_ids(customer_profile_path: Path) -> list[str]:
 def load_raw_for_cleaning(
     input_cfg: CleaningInputConfig,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Read raw dataset without modifying it; separate invalid-timestamp rows immediately."""
+    """Read raw dataset (Excel/parquet/TXT) without modifying it; separate invalid timestamps."""
     raw_path = input_cfg.raw_file
     if not raw_path.exists():
         raise FileNotFoundError(f"Raw dataset file not found: {raw_path}")
 
-    raw_df = pd.read_csv(
-        raw_path,
-        sep=input_cfg.delimiter,
-        quotechar=input_cfg.quotechar,
-        decimal=input_cfg.decimal_separator,
-        encoding=input_cfg.encoding,
-        low_memory=False,
-    )
+    if raw_path.is_dir():
+        from gridsmart.ingestion.excel_loader import ingest_raw_excel_dataset
+
+        raw_df, _ = ingest_raw_excel_dataset(raw_path)
+    elif raw_path.suffix.lower() == ".parquet":
+        raw_df = pd.read_parquet(raw_path)
+    else:
+        raw_df = pd.read_csv(
+            raw_path,
+            sep=input_cfg.delimiter,
+            quotechar=input_cfg.quotechar,
+            decimal=input_cfg.decimal_separator,
+            encoding=input_cfg.encoding,
+            low_memory=False,
+        )
+
+    if "Data_Source" in raw_df.columns:
+        raw_df = raw_df.drop(columns=["Data_Source"])
+
     if raw_df.shape[1] < 2:
         raise ProcessingError(f"Raw dataset {raw_path} must have timestamp + customer columns")
 
     ts_col = raw_df.columns[0]
-    raw_ts_strings = raw_df[ts_col].astype(str)
-    parsed_ts = pd.to_datetime(raw_ts_strings, format=input_cfg.timestamp_format, errors="coerce")
+    if pd.api.types.is_datetime64_any_dtype(raw_df[ts_col]):
+        raw_ts_strings = raw_df[ts_col].astype(str)
+        parsed_ts = pd.to_datetime(raw_df[ts_col], errors="coerce")
+    else:
+        raw_ts_strings = raw_df[ts_col].astype(str)
+        parsed_ts = pd.to_datetime(
+            raw_ts_strings, format=input_cfg.timestamp_format, errors="coerce"
+        )
     invalid_ts_mask = parsed_ts.isna()
 
     rejected_rows: list[dict[str, Any]] = []

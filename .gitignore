@@ -65,3 +65,10 @@ frontend/playwright-report/
 Thumbs.db
 .vscode/
 .idea/
+
+# Large generated raw Excel workbooks (>100 MB GitHub limit / bulk raw data; regenerate via pipelines)
+data/final_building/raw/*.xlsx
+data/raw_excel/*.xlsx
+data/demo_society/raw/
+data/demo_society/interim/
+data/demo_society/processed/

@@ -515,6 +515,10 @@ class GridSmartBackendService:
             splits["test_start"] = card_data["test_period"].get("start")
             splits["test_end"] = card_data["test_period"].get("end")
 
+        real_bench_path = rep_root / "tuning" / "real_data_benchmark.json"
+        if real_bench_path.exists():
+            splits["real_data_benchmark"] = json.loads(real_bench_path.read_text(encoding="utf-8"))
+
         train_hist_path = rep_root / "tuning" / "training_history.json"
         training_history = (
             json.loads(train_hist_path.read_text(encoding="utf-8"))
@@ -577,9 +581,19 @@ class GridSmartBackendService:
             raise ApiNotFoundError("Test predictions CSV is empty")
 
         available_models = set(df["model_name"].astype(str))
+        card_path = self.settings.paths.models_root / "module_08" / "model_card.json"
+        preferred_model: str | None = None
+        if card_path.exists():
+            try:
+                card_json = json.loads(card_path.read_text(encoding="utf-8"))
+                preferred_model = card_json.get("frozen_selection", {}).get(
+                    "selected_trial_id"
+                ) or card_json.get("selected_trial_id")
+            except Exception:
+                preferred_model = None
         model_name = (
-            "xgb_lr05_d4_n400_sub85_l1"
-            if "xgb_lr05_d4_n400_sub85_l1" in available_models
+            preferred_model
+            if (preferred_model and preferred_model in available_models)
             else str(df["model_name"].iloc[0])
         )
         df = df[df["model_name"].astype(str) == model_name].copy()

@@ -35,7 +35,8 @@ function asNumber(value: unknown): number | null {
 }
 
 const MODEL_LABELS: Record<string, string> = {
-  xgboost: "XGBoost",
+  xgboost: "XGBoost (Recursive)",
+  xgboost_direct_24h: "XGBoost Direct 24h (Selected)",
   xgb_lr05_d4_n400_sub85_l1: "XGBoost (Selected)",
   random_forest: "Random Forest",
   linear_regression: "Linear Regression",
@@ -181,6 +182,18 @@ export function ModelPerformancePage() {
     }));
   }, [metrics]);
 
+  const realBenchmark = useMemo(() => {
+    const raw = (metrics?.dataset_splits as Record<string, unknown> | undefined)
+      ?.real_data_benchmark as Record<string, unknown> | undefined;
+    if (!raw) return null;
+    return {
+      wape: asNumber(raw.wape_pct),
+      rmse: asNumber(raw.rmse_kw),
+      r2: asNumber(raw.r2_score),
+      testRows: asNumber(raw.test_rows),
+    };
+  }, [metrics]);
+
   if (loading) {
     return <LoadingState label="Loading model training history and held-out test evaluation..." />;
   }
@@ -205,9 +218,27 @@ export function ModelPerformancePage() {
     <div className="space-y-6">
       <PageHeader
         title="Model Performance & Validation"
-        subtitle="Chronological training, validation convergence, and unseen held-out test accuracy (July–December 2014)."
+        subtitle="Chronological training, validation convergence, and held-out test evaluation (2012–2014 Real + 2015–May 2026 Synthetic-Extended)."
         actions={<StatusIndicator tone="success" label="Zero Test Leakage Verified" />}
       />
+
+      {realBenchmark && (
+        <div className="rounded-[10px] border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-[13px] text-[#1E40AF]">
+          <strong className="font-semibold text-[#0F172A]">
+            Separate Real-Data Benchmark (2012–2014 Real Observations Only):
+          </strong>{" "}
+          WAPE{" "}
+          <strong>
+            {realBenchmark.wape !== null ? `${realBenchmark.wape.toFixed(2)}%` : "N/A"}
+          </strong>
+          , RMSE{" "}
+          <strong>{realBenchmark.rmse !== null ? formatMw(realBenchmark.rmse) : "N/A"}</strong>, R²{" "}
+          <strong>{realBenchmark.r2 !== null ? realBenchmark.r2.toFixed(4) : "N/A"}</strong> (
+          {realBenchmark.testRows?.toLocaleString() ?? 0} real test hours). Synthetic-extended
+          metrics below evaluate generalization across the 2015–May 2026 synthetic period and do not
+          guarantee future real-world accuracy.
+        </div>
+      )}
 
       {/* Model Summary & 70/15/15 Split */}
       <SectionCard title="Model Summary & Dataset Distribution">

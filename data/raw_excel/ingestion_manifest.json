@@ -1,0 +1,169 @@
+{
+  "ingested_at_utc": "2026-12-07T16:51:41.928522+00:00",
+  "total_rows": 540468,
+  "customer_count": 370,
+  "total_invalid_timestamps": 0,
+  "total_invalid_numeric_cells": 41,
+  "workbooks": [
+    {
+      "workbook_name": "GridSmart_Raw_2011.xlsx",
+      "row_count": 35039,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 0,
+      "real_rows": 35039,
+      "synthetic_rows": 0,
+      "sha256_checksum": "263a3f0c33ef7dec1ad448acac3c298e653a3a32ab5de3b6f39f94ab71a9457b"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2012.xlsx",
+      "row_count": 35136,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 0,
+      "real_rows": 35136,
+      "synthetic_rows": 0,
+      "sha256_checksum": "4a4ef67d8dc2a0b86b633438a1d42e0e040c01f923e363d16120173debbdee18"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2013.xlsx",
+      "row_count": 35040,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 0,
+      "real_rows": 35040,
+      "synthetic_rows": 0,
+      "sha256_checksum": "2484a5bc7d74f1c000ad39683633dc35d6c96303098be712645889c3aa02b387"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2014.xlsx",
+      "row_count": 35040,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 0,
+      "real_rows": 35040,
+      "synthetic_rows": 0,
+      "sha256_checksum": "df2624a239cdae60e30140eba297a3c0200dbf953d33a5c7b474929d7c7a04ee"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2015.xlsx",
+      "row_count": 35040,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 5,
+      "real_rows": 1,
+      "synthetic_rows": 35039,
+      "sha256_checksum": "f4e8ceff8126a6f27da5a9023ffd21ff5071ed79734ab2aeb0a64539809c071b"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2016.xlsx",
+      "row_count": 35135,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 2,
+      "real_rows": 0,
+      "synthetic_rows": 35135,
+      "sha256_checksum": "d99bcd08020e9f76b9d81b44e2dd82d995ae59a389640b8545102635a5b42289"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2017.xlsx",
+      "row_count": 35039,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 3,
+      "real_rows": 0,
+      "synthetic_rows": 35039,
+      "sha256_checksum": "4e8a0f2f2eb4c42ac4341aca2f780c29b2dc04d2100c0cec55dc56eae308423c"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2018.xlsx",
+      "row_count": 35039,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 6,
+      "real_rows": 0,
+      "synthetic_rows": 35039,
+      "sha256_checksum": "839de423253f8e4d3b6b399706be64997adb738c01fd8b1b594c707c54406618"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2019.xlsx",
+      "row_count": 35039,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 2,
+      "real_rows": 0,
+      "synthetic_rows": 35039,
+      "sha256_checksum": "9a755fd24409f712639816e25b2182801b3ba1d8ad85e9f53fcc6e4dbb19b08a"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2020.xlsx",
+      "row_count": 35135,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 2,
+      "real_rows": 0,
+      "synthetic_rows": 35135,
+      "sha256_checksum": "63da987f76243c8ec61fd5e274171ffa8e5e90c6e0156a116be2cf41f3d1adf0"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2021.xlsx",
+      "row_count": 35039,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 4,
+      "real_rows": 0,
+      "synthetic_rows": 35039,
+      "sha256_checksum": "8e038a8d402aaf70258990c2cd02e89006cd791bfdc4ab09cb6f31bd306a958c"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2022.xlsx",
+      "row_count": 35039,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 2,
+      "real_rows": 0,
+      "synthetic_rows": 35039,
+      "sha256_checksum": "b56e5bd67420202edfb00a9ca29833f4d360425574391a30a6d45013545ba82a"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2023.xlsx",
+      "row_count": 35039,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 5,
+      "real_rows": 0,
+      "synthetic_rows": 35039,
+      "sha256_checksum": "6297dd17809f752a80017f5acdb2bac40967f91b168b3735531df1403a840198"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2024.xlsx",
+      "row_count": 35135,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 5,
+      "real_rows": 0,
+      "synthetic_rows": 35135,
+      "sha256_checksum": "aad496bfcf7b5c48f41ca3104a5419eb3b30eee22aa5d8062e397f23bf0de5df"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2025.xlsx",
+      "row_count": 35039,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 1,
+      "real_rows": 0,
+      "synthetic_rows": 35039,
+      "sha256_checksum": "27c44e727947383ea4fe95608bc1634cc0313b7a53334eb1f66331d24fea7049"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2026_Jan_May.xlsx",
+      "row_count": 14495,
+      "customer_count": 370,
+      "invalid_timestamp_count": 0,
+      "invalid_numeric_cell_count": 4,
+      "real_rows": 0,
+      "synthetic_rows": 14495,
+      "sha256_checksum": "059123a9d62c948483ef849e24cb7e7a31aa5a9839a68e19e5362e2c58afb82f"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "seed": 20260531,
+  "total_injected_anomalies": 876,
+  "workbooks": [
+    {
+      "workbook_name": "GridSmart_Raw_2011.xlsx",
+      "start_date": "2011-01-01 00:15:00",
+      "end_date": "2011-12-31 23:45:00",
+      "actual_record_count": 35039,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "real_historical",
+      "file_size_bytes": 87486891,
+      "sha256_checksum": "263a3f0c33ef7dec1ad448acac3c298e653a3a32ab5de3b6f39f94ab71a9457b"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2012.xlsx",
+      "start_date": "2012-01-01 00:00:00",
+      "end_date": "2012-12-31 23:45:00",
+      "actual_record_count": 35136,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "real_historical",
+      "file_size_bytes": 131213738,
+      "sha256_checksum": "4a4ef67d8dc2a0b86b633438a1d42e0e040c01f923e363d16120173debbdee18"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2013.xlsx",
+      "start_date": "2013-01-01 00:00:00",
+      "end_date": "2013-12-31 23:45:00",
+      "actual_record_count": 35040,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "real_historical",
+      "file_size_bytes": 134262195,
+      "sha256_checksum": "2484a5bc7d74f1c000ad39683633dc35d6c96303098be712645889c3aa02b387"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2014.xlsx",
+      "start_date": "2014-01-01 00:00:00",
+      "end_date": "2014-12-31 23:45:00",
+      "actual_record_count": 35040,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "real_historical",
+      "file_size_bytes": 139660428,
+      "sha256_checksum": "df2624a239cdae60e30140eba297a3c0200dbf953d33a5c7b474929d7c7a04ee"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2015.xlsx",
+      "start_date": "2015-01-01 00:00:00",
+      "end_date": "2015-12-31 23:45:00",
+      "actual_record_count": 35040,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "mixed_boundary_2015_01_01_real_plus_synthetic",
+      "file_size_bytes": 98755290,
+      "sha256_checksum": "f4e8ceff8126a6f27da5a9023ffd21ff5071ed79734ab2aeb0a64539809c071b"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2016.xlsx",
+      "start_date": "2016-01-01 00:15:00",
+      "end_date": "2016-12-31 23:45:00",
+      "actual_record_count": 35135,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 99149941,
+      "sha256_checksum": "d99bcd08020e9f76b9d81b44e2dd82d995ae59a389640b8545102635a5b42289"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2017.xlsx",
+      "start_date": "2017-01-01 00:15:00",
+      "end_date": "2017-12-31 23:45:00",
+      "actual_record_count": 35039,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 99095388,
+      "sha256_checksum": "4e8a0f2f2eb4c42ac4341aca2f780c29b2dc04d2100c0cec55dc56eae308423c"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2018.xlsx",
+      "start_date": "2018-01-01 00:15:00",
+      "end_date": "2018-12-31 23:45:00",
+      "actual_record_count": 35039,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 98981306,
+      "sha256_checksum": "839de423253f8e4d3b6b399706be64997adb738c01fd8b1b594c707c54406618"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2019.xlsx",
+      "start_date": "2019-01-01 00:15:00",
+      "end_date": "2019-12-31 23:45:00",
+      "actual_record_count": 35039,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 98933202,
+      "sha256_checksum": "9a755fd24409f712639816e25b2182801b3ba1d8ad85e9f53fcc6e4dbb19b08a"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2020.xlsx",
+      "start_date": "2020-01-01 00:15:00",
+      "end_date": "2020-12-31 23:45:00",
+      "actual_record_count": 35135,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 99325235,
+      "sha256_checksum": "63da987f76243c8ec61fd5e274171ffa8e5e90c6e0156a116be2cf41f3d1adf0"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2021.xlsx",
+      "start_date": "2021-01-01 00:15:00",
+      "end_date": "2021-12-31 23:45:00",
+      "actual_record_count": 35039,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 99089925,
+      "sha256_checksum": "8e038a8d402aaf70258990c2cd02e89006cd791bfdc4ab09cb6f31bd306a958c"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2022.xlsx",
+      "start_date": "2022-01-01 00:15:00",
+      "end_date": "2022-12-31 23:45:00",
+      "actual_record_count": 35039,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 99138201,
+      "sha256_checksum": "b56e5bd67420202edfb00a9ca29833f4d360425574391a30a6d45013545ba82a"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2023.xlsx",
+      "start_date": "2023-01-01 00:15:00",
+      "end_date": "2023-12-31 23:45:00",
+      "actual_record_count": 35039,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 99125411,
+      "sha256_checksum": "6297dd17809f752a80017f5acdb2bac40967f91b168b3735531df1403a840198"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2024.xlsx",
+      "start_date": "2024-01-01 00:15:00",
+      "end_date": "2024-12-31 23:45:00",
+      "actual_record_count": 35135,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 99503457,
+      "sha256_checksum": "aad496bfcf7b5c48f41ca3104a5419eb3b30eee22aa5d8062e397f23bf0de5df"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2025.xlsx",
+      "start_date": "2025-01-01 00:15:00",
+      "end_date": "2025-12-31 23:45:00",
+      "actual_record_count": 35039,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 99338283,
+      "sha256_checksum": "27c44e727947383ea4fe95608bc1634cc0313b7a53334eb1f66331d24fea7049"
+    },
+    {
+      "workbook_name": "GridSmart_Raw_2026_Jan_May.xlsx",
+      "start_date": "2026-01-01 00:15:00",
+      "end_date": "2026-05-31 23:45:00",
+      "actual_record_count": 14495,
+      "customer_count": 370,
+      "data_frequency": "15min",
+      "data_source": "synthetic_generated",
+      "file_size_bytes": 40700729,
+      "sha256_checksum": "059123a9d62c948483ef849e24cb7e7a31aa5a9839a68e19e5362e2c58afb82f"
+    }
+  ],
+  "real_txt_reconciliation": [
+    {
+      "workbook": "GridSmart_Raw_2011.xlsx",
+      "rows": 35039,
+      "txt_sum_kw": 4299871558.1194
+    },
+    {
+      "workbook": "GridSmart_Raw_2012.xlsx",
+      "rows": 35136,
+      "txt_sum_kw": 7459985375.877
+    },
+    {
+      "workbook": "GridSmart_Raw_2013.xlsx",
+      "rows": 35040,
+      "txt_sum_kw": 7804696386.3729
+    },
+    {
+      "workbook": "GridSmart_Raw_2014.xlsx",
+      "rows": 35040,
+      "txt_sum_kw": 7863356996.4076
+    }
+  ],
+  "zip_archive": "data\\raw_excel\\GridSmart_Raw_Excel_2011_2026.zip",
+  "zip_size_mb": 1535.18
+}

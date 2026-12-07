@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-06T13:26:34.032460+00:00",
+  "generated_at_utc": "2026-12-07T16:54:45.087847+00:00",
   "dataset_metadata": {
-    "dataset_id": "uci_eld_2012_2014_community_v1",
-    "dataset_name": "GridSmart Simulated Community Hourly Demand (2012-2014)",
-    "source_name": "UCI ElectricityLoadDiagrams20112014",
+    "dataset_id": "uci_eld_2012_2026_extended_v1",
+    "dataset_name": "GridSmart Extended Community Hourly Demand (2012-2026 Synthetic-Extended)",
+    "source_name": "UCI ElectricityLoadDiagrams20112014 + Synthetic Extension (2015-May 2026)",
     "source_url": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
     "timezone": "Europe/Lisbon",
     "timestamp_convention": "interval_start_left_closed_left",
@@ -14,34 +14,34 @@
     "customer_count": 311,
     "customer_population_hash": "88d6a3172b19533ea930cfd6293856741affba07ee4d33110e9f7e762c36cc6a",
     "start_timestamp": "2012-01-01 00:00:00",
-    "end_timestamp": "2014-12-31 23:00:00",
-    "row_count": 26304,
+    "end_timestamp": "2026-05-31 23:00:00",
+    "row_count": 126360,
     "is_simulated_community": true,
-    "processed_file_sha256": "a654da7a503b6a43908f55a3e36d0c578e370e40387d8dc3b0623562b3641383",
-    "created_at_utc": "2026-12-06T13:26:34.032460+00:00",
-    "updated_at_utc": "2026-12-06T13:26:34.032460+00:00"
+    "processed_file_sha256": "994ac45488b19a33deba873a42efb16c577c19da968e1cb48041e7269efc1c11",
+    "created_at_utc": "2026-12-07T16:54:45.087847+00:00",
+    "updated_at_utc": "2026-12-07T16:54:45.087847+00:00"
   },
   "statistics": {
-    "total_15min_intervals": 105216,
-    "total_hours_before_policy": 26304,
-    "incomplete_hours_detected": 0,
-    "final_hourly_rows": 26304,
+    "total_15min_intervals": 505439,
+    "total_hours_before_policy": 126360,
+    "incomplete_hours_detected": 1,
+    "final_hourly_rows": 126360,
     "customer_count": 311,
     "customer_population_hash": "88d6a3172b19533ea930cfd6293856741affba07ee4d33110e9f7e762c36cc6a",
-    "total_energy_kwh": 5340783622.193508,
-    "hourly_avg_power_mean_kw": 203040.7398948262,
-    "hourly_avg_power_max_kw": 445669.6614174781,
-    "peak_15min_max_kw": 448788.5419609621,
+    "total_energy_kwh": 26740548470.70121,
+    "hourly_avg_power_mean_kw": 211622.2937661553,
+    "hourly_avg_power_max_kw": 583577.6373,
+    "peak_15min_max_kw": 592102.2606999999,
     "energy_conservation_15m_vs_hourly_diff_kwh": 0.0
   },
   "exports": {
     "hourly_parquet": {
       "path": "data/processed/community_load_hourly.parquet",
-      "sha256": "a654da7a503b6a43908f55a3e36d0c578e370e40387d8dc3b0623562b3641383"
+      "sha256": "994ac45488b19a33deba873a42efb16c577c19da968e1cb48041e7269efc1c11"
     },
     "hourly_csv": {
       "path": "data/processed/community_load_hourly.csv",
-      "sha256": "d94d47e45294b2ac0c784f8b07efdfed28998193f2b7dab507771b4fe885c655"
+      "sha256": "f7c18eaab6e50103475ac5d4f634e63550f82b919d577d0ce8b416cf327fbaa9"
     },
     "customers_parquet": {
       "path": "data/processed/community_customers.parquet"
@@ -52,84 +52,84 @@
   },
   "quality_records": [
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "transformation",
       "metric_name": "total_15min_intervals",
-      "metric_value": 105216.0,
+      "metric_value": 505439.0,
       "details": "Validated 15-minute intervals aggregated",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "transformation",
       "metric_name": "final_hourly_rows",
-      "metric_value": 26304.0,
+      "metric_value": 126360.0,
       "details": "Hourly community aggregate records exported",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "transformation",
       "metric_name": "incomplete_hours_detected",
-      "metric_value": 0.0,
+      "metric_value": 1.0,
       "details": "Policy=flag_and_preserve",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "transformation",
       "metric_name": "total_energy_kwh",
-      "metric_value": 5340783622.193508,
+      "metric_value": 26740548470.70121,
       "details": "Sum of interval_energy_kwh across exported hours",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "transformation",
       "metric_name": "energy_conservation_diff_kwh",
       "metric_value": 0.0,
       "details": "Absolute kWh difference between 15-min intervals and hourly sums",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "cleaning",
       "metric_name": "corrected_cells_count",
-      "metric_value": 6111.0,
+      "metric_value": 25204.0,
       "details": "Carried forward from Module 04 cleaning report",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "cleaning",
       "metric_name": "imputed_cells_count",
-      "metric_value": 2391.0,
+      "metric_value": 21484.0,
       "details": "Carried forward from Module 04 cleaning report",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "cleaning",
       "metric_name": "dst_adjusted_cells_count",
       "metric_value": 6111.0,
       "details": "Carried forward from Module 04 cleaning report",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "cleaning",
       "metric_name": "flagged_spike_cells_count",
-      "metric_value": 308.0,
+      "metric_value": 3704.0,
       "details": "Carried forward from Module 04 cleaning report",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     },
     {
-      "dataset_id": "uci_eld_2012_2014_community_v1",
+      "dataset_id": "uci_eld_2012_2026_extended_v1",
       "stage": "cleaning",
       "metric_name": "quarantined_unimputable_rows",
       "metric_value": 0.0,
       "details": "Carried forward from Module 04 cleaning report",
-      "recorded_at_utc": "2026-12-06T13:26:34.032460+00:00"
+      "recorded_at_utc": "2026-12-07T16:54:45.087847+00:00"
     }
   ]
 }

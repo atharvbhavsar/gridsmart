@@ -119,12 +119,14 @@ def _build_test_environment(tmp_path: Path):
         cur.execute("PRAGMA foreign_keys=ON")
         cur.close()
 
+    api_cfg = load_api_settings(Path("configs/api.yaml"))
+    ds_id = api_cfg.execution.default_dataset_id
     with db_engine.execution_options(schema_translate_map={SCHEMA_NAME: None}).begin() as conn:
         Base.metadata.create_all(conn)
         now_utc = datetime.now(UTC)
         conn.execute(
             DatasetRecord.__table__.insert().values(
-                dataset_id="uci_eld_2012_2014_community_v1",
+                dataset_id=ds_id,
                 dataset_name="synth",
                 source_name="uci",
                 source_url="https://example.invalid",
@@ -148,7 +150,7 @@ def _build_test_environment(tmp_path: Path):
             HourlyEnergyReading.__table__.insert(),
             [
                 {
-                    "dataset_id": "uci_eld_2012_2014_community_v1",
+                    "dataset_id": ds_id,
                     "timestamp_start": ts[i].to_pydatetime(),
                     "avg_power_kw": float(vals[i]),
                     "energy_kwh": float(vals[i]),
@@ -169,7 +171,6 @@ def _build_test_environment(tmp_path: Path):
             ],
         )
 
-    api_cfg = load_api_settings(Path("configs/api.yaml"))
     api_cfg.paths.reports_root = rep_root
     api_cfg.paths.models_root = tmp_path
     api_cfg.paths.log_file = tmp_path / "logs" / "api.jsonl"

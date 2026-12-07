@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-06T13:44:58.286924+00:00",
-  "dataset_id": "uci_eld_2012_2014_community_v1",
+  "generated_at_utc": "2026-12-07T16:55:01.578948+00:00",
+  "dataset_id": "uci_eld_2012_2026_extended_v1",
   "feature_version": "1.0.0",
   "source_hourly_parquet": "data/processed/community_load_hourly.parquet",
-  "source_hourly_sha256": "a654da7a503b6a43908f55a3e36d0c578e370e40387d8dc3b0623562b3641383",
+  "source_hourly_sha256": "994ac45488b19a33deba873a42efb16c577c19da968e1cb48041e7269efc1c11",
   "build_stats": {
-    "input_rows": 26304,
+    "input_rows": 126360,
     "dropped_insufficient_history_rows": 168,
     "dropped_timestamps_start": "2012-01-01 00:00:00",
     "dropped_timestamps_end": "2012-01-07 23:00:00",
-    "retained_rows": 26136,
+    "retained_rows": 126192,
     "feature_count": 27
   },
   "split_ratios": {
@@ -23,56 +23,56 @@
   "splits": [
     {
       "split_name": "train",
-      "row_count": 18312,
-      "complete_24h_windows": 763,
+      "row_count": 88320,
+      "complete_24h_windows": 3680,
       "is_multiple_of_24h": true,
       "start_timestamp": "2012-01-08 00:00:00",
-      "end_timestamp": "2014-02-08 23:00:00",
+      "end_timestamp": "2022-02-03 23:00:00",
       "held_out_for_final_evaluation_only": false,
-      "target_mean_kw": 204213.2655,
-      "target_std_kw": 80117.14,
-      "target_min_kw": 85578.6576,
-      "target_max_kw": 445669.6614
+      "target_mean_kw": 207295.9671,
+      "target_std_kw": 83816.5178,
+      "target_min_kw": 27352.1982,
+      "target_max_kw": 537923.4832
     },
     {
       "split_name": "validation",
-      "row_count": 3912,
-      "complete_24h_windows": 163,
+      "row_count": 18936,
+      "complete_24h_windows": 789,
       "is_multiple_of_24h": true,
-      "start_timestamp": "2014-02-09 00:00:00",
-      "end_timestamp": "2014-07-21 23:00:00",
+      "start_timestamp": "2022-02-04 00:00:00",
+      "end_timestamp": "2024-04-02 23:00:00",
       "held_out_for_final_evaluation_only": false,
-      "target_mean_kw": 191666.4646,
-      "target_std_kw": 72180.6623,
-      "target_min_kw": 85789.626,
-      "target_max_kw": 385150.1087
+      "target_mean_kw": 220458.4556,
+      "target_std_kw": 91041.6816,
+      "target_min_kw": 38845.1473,
+      "target_max_kw": 570896.9863
     },
     {
       "split_name": "test",
-      "row_count": 3912,
-      "complete_24h_windows": 163,
+      "row_count": 18936,
+      "complete_24h_windows": 789,
       "is_multiple_of_24h": true,
-      "start_timestamp": "2014-07-22 00:00:00",
-      "end_timestamp": "2014-12-31 23:00:00",
+      "start_timestamp": "2024-04-03 00:00:00",
+      "end_timestamp": "2026-05-31 23:00:00",
       "held_out_for_final_evaluation_only": true,
-      "target_mean_kw": 209878.1218,
-      "target_std_kw": 84092.1044,
-      "target_min_kw": 75232.0894,
-      "target_max_kw": 399701.6123
+      "target_mean_kw": 223237.4327,
+      "target_std_kw": 89252.9365,
+      "target_min_kw": 27801.118,
+      "target_max_kw": 583577.6373
     }
   ],
   "outputs": {
     "train_parquet": {
       "path": "data/processed/features_train.parquet",
-      "sha256": "d6657c61c7067ad6e328c2f71bc391424816873faa779e454c1cfc8929d7dde2"
+      "sha256": "340c13094bde808a5e8071e75de41bfe851ca2efafb448836d5fbbd948efcda0"
     },
     "validation_parquet": {
       "path": "data/processed/features_validation.parquet",
-      "sha256": "11fde541ac7ce19e9dd4e20419d2f4a5183ad569b23a5d58176fc8322125c24d"
+      "sha256": "2c21a72fae154d76c7a551859de496185cbe9c1a765e65ec9cf63ecf01bead7d"
     },
     "test_parquet": {
       "path": "data/processed/features_test.parquet",
-      "sha256": "a2a80afac3f5ed020eb7bf373c27f1641986e409345bde71409a5439974a6ee3"
+      "sha256": "c8144319e14525f40c3002f2535818c94c934ad8780fac2a9188583603a52ec1"
     },
     "feature_schema_json": "reports/features/feature_schema.json"
   },

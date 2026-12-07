@@ -1,0 +1,7 @@
+[
+  {
+    "stage": "deduplication",
+    "reason": "duplicate_timestamp",
+    "count": 10
+  }
+]

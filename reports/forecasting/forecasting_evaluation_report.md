@@ -4,28 +4,28 @@
 
 - **Target**: `avg_power_kw` (kW)
 - **Horizon**: 24 hours (complete daily origins)
-- **Training Split**: 2012-01-08 00:00:00 to 2014-02-08 23:00:00 (18,312 rows)
-- **Validation Split**: 2014-02-09 00:00:00 to 2014-07-21 23:00:00 (3,912 rows, 163 complete 24h windows)
+- **Training Split**: 2012-01-08 00:00:00 to 2022-02-03 23:00:00 (88,320 rows)
+- **Validation Split**: 2022-02-04 00:00:00 to 2024-04-02 23:00:00 (18,936 rows, 789 complete 24h windows)
 - **Held-Out Test Split Untouched**: `True`
 
 ## 2. Walk-Forward Validation Model Comparison
 
-Ranked ascending by `wape_pct` (all models evaluated over identical 163 complete 24h recursive origins):
+Ranked ascending by `wape_pct` (all models evaluated over identical 789 complete 24h recursive origins):
 
 | Rank | Model | MAE (kW) | RMSE (kW) | WAPE (%) | MAPE (%) | R² | Mean Abs Peak Err (kW) | Mean Abs Peak Timing Err (h) | Exact Peak Hour Match (%) |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `xgboost` | 5541.226 | 8620.637 | 2.891 | 2.611 | 0.9857 | 9820.396 | 1.043 | 48.47% |
-| 2 | `random_forest` | 5848.005 | 9365.217 | 3.051 | 2.735 | 0.9832 | 10564.251 | 1.123 | 44.17% |
-| 3 | `seasonal_naive_24h` | 5874.695 | 8945.095 | 3.065 | 2.977 | 0.9846 | 8438.704 | 1.129 | 44.17% |
-| 4 | `linear_regression` | 7032.642 | 10179.968 | 3.669 | 3.652 | 0.9801 | 9760.851 | 1.687 | 41.72% |
-| 5 | `seasonal_naive_168h` | 12255.315 | 21479.715 | 6.394 | 5.343 | 0.9114 | 21866.826 | 1.264 | 46.63% |
+| 1 | `random_forest` | 21371.986 | 33120.767 | 9.694 | 8.993 | 0.8676 | 32702.371 | 1.480 | 27.25% |
+| 2 | `xgboost` | 22502.620 | 35205.703 | 10.207 | 9.386 | 0.8505 | 34732.432 | 1.442 | 26.36% |
+| 3 | `seasonal_naive_24h` | 26294.391 | 41520.568 | 11.927 | 10.814 | 0.7920 | 40185.448 | 1.698 | 29.02% |
+| 4 | `seasonal_naive_168h` | 30870.980 | 45795.618 | 14.003 | 13.174 | 0.7470 | 46107.582 | 1.653 | 28.52% |
+| 5 | `linear_regression` | 36842.007 | 50668.621 | 16.712 | 16.703 | 0.6902 | 49149.588 | 3.127 | 5.45% |
 
 ## 3. Best Validation Model Summary
 
-- **Selected Model (Validation Only)**: `xgboost`
-- **Validation Accuracy**: MAE = 5541.226 kW, RMSE = 8620.637 kW, WAPE = 2.891%, R² = 0.9857
-- **Peak Demand Accuracy**: Mean Abs Peak Error = 9820.396 kW, Mean Abs Timing Error = 1.043 h, Exact Peak Hour Match = 48.47%
-- **Highest / Lowest Error Hour (xgboost)**: Hour 17:00 (MAE 10162.334 kW) vs Hour 03:00 (MAE 1899.907 kW)
+- **Selected Model (Validation Only)**: `random_forest`
+- **Validation Accuracy**: MAE = 21371.986 kW, RMSE = 33120.767 kW, WAPE = 9.694%, R² = 0.8676
+- **Peak Demand Accuracy**: Mean Abs Peak Error = 32702.371 kW, Mean Abs Timing Error = 1.480 h, Exact Peak Hour Match = 27.25%
+- **Highest / Lowest Error Hour (random_forest)**: Hour 16:00 (MAE 35575.420 kW) vs Hour 03:00 (MAE 6570.966 kW)
 
 ## 4. Generated Evaluation Figures
 

@@ -8,7 +8,7 @@ model:
 
 data:
   default_hourly_parquet: "data/processed/community_load_hourly.parquet"
-  dataset_id: "uci_eld_2012_2014_community_v1"
+  dataset_id: "uci_eld_2012_2026_extended_v1"
 
 forecasting:
   horizon_hours: 24

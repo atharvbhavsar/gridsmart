@@ -1,20 +1,12 @@
-import { AlertCircle, Inbox, Loader2 } from "lucide-react";
+import { AlertCircle, Inbox } from "lucide-react";
+import { BrandedLoader } from "./ui/BrandedLoader";
 
-export function LoadingState({ label = "Loading data from backend..." }: { label?: string }) {
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white p-8 text-sm text-slate-600"
-    >
-      <Loader2 className="h-4 w-4 animate-spin text-sky-600" aria-hidden="true" />
-      <span>{label}</span>
-    </div>
-  );
+export function LoadingState({ label = "Loading data..." }: { label?: string }) {
+  return <BrandedLoader label={label} />;
 }
 
 export function ErrorBanner({
-  title = "Request failed",
+  title = "Unable to complete request",
   message,
   onRetry,
 }: {
@@ -25,20 +17,20 @@ export function ErrorBanner({
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-rose-300 bg-rose-50 p-4 text-sm text-rose-900"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#FECACA] bg-[#FEF2F2] p-4 text-[14px] text-[#991B1B]"
     >
       <div className="flex items-start gap-2.5">
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-700" aria-hidden="true" />
+        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
         <div>
-          <p className="font-semibold">{title}</p>
-          <p className="mt-0.5 text-rose-800">{message}</p>
+          <p className="font-semibold text-[#0F172A]">{title}</p>
+          <p className="mt-0.5 text-[13px] text-[#7F1D1D]">{message}</p>
         </div>
       </div>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="rounded border border-rose-400 bg-white px-3 py-1 text-xs font-semibold text-rose-900 hover:bg-rose-100"
+          className="h-9 rounded-[7px] border border-[#FCA5A5] bg-white px-3.5 text-[13px] font-medium text-[#DC2626] transition-colors duration-150 hover:bg-[#FEF2F2]"
         >
           Retry
         </button>

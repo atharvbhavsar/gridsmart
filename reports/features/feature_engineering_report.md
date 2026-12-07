@@ -1,20 +1,20 @@
 # Feature Engineering Report — Module 06
 
-- **Generated (UTC):** 2026-12-06T13:44:58.286924+00:00
-- **Dataset ID:** `uci_eld_2012_2014_community_v1` | **Feature Version:** `1.0.0`
+- **Generated (UTC):** 2026-12-07T16:55:01.578948+00:00
+- **Dataset ID:** `uci_eld_2012_2026_extended_v1` | **Feature Version:** `1.0.0`
 - **Target Variable:** `avg_power_kw` (`kW`)
 - **Total Engineered Features:** `27`
 - **Warm-up / Insufficient History Dropped:** `168` rows (`2012-01-01 00:00:00` to `2012-01-07 23:00:00`)
-- **Retained Feature Rows:** `26,136`
+- **Retained Feature Rows:** `126,192`
 - **Exogenous Features:** None added (no verified aligned weather/holiday/occupancy dataset).
 
 ## 1. Chronological Splits (70 / 15 / 15)
 
 | Split | Rows | Complete 24h Windows | Start Timestamp | End Timestamp | Mean Target (kW) | Max Target (kW) |
 | :--- | ---: | ---: | :--- | :--- | ---: | ---: |
-| train | 18,312 | 763 | 2012-01-08 00:00:00 | 2014-02-08 23:00:00 | 204,213.27 | 445,669.66 |
-| validation | 3,912 | 163 | 2014-02-09 00:00:00 | 2014-07-21 23:00:00 | 191,666.46 | 385,150.11 |
-| test | 3,912 | 163 | 2014-07-22 00:00:00 | 2014-12-31 23:00:00 | 209,878.12 | 399,701.61 |
+| train | 88,320 | 3,680 | 2012-01-08 00:00:00 | 2022-02-03 23:00:00 | 207,295.97 | 537,923.48 |
+| validation | 18,936 | 789 | 2022-02-04 00:00:00 | 2024-04-02 23:00:00 | 220,458.46 | 570,896.99 |
+| test | 18,936 | 789 | 2024-04-03 00:00:00 | 2026-05-31 23:00:00 | 223,237.43 | 583,577.64 |
 
 ## 2. Feature Data Dictionary
 

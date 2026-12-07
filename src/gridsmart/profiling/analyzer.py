@@ -127,23 +127,40 @@ class ProfilingBundle:
 
 
 def load_raw_dataframe(input_cfg: ProfilingInputConfig) -> pd.DataFrame:
-    """Load the raw semicolon-delimited dataset strictly read-only without mutating values."""
+    """Load raw dataset (Excel directory, ingested parquet, or delimited TXT) strictly read-only."""
     raw_path = input_cfg.raw_file
     if not raw_path.exists():
         raise FileNotFoundError(f"Raw dataset file not found: {raw_path}")
 
     logger.info("Loading raw dataset for profiling", extra={"raw_file": str(raw_path)})
-    df = pd.read_csv(
-        raw_path,
-        sep=input_cfg.delimiter,
-        quotechar=input_cfg.quotechar,
-        decimal=input_cfg.decimal_separator,
-        encoding=input_cfg.encoding,
-        index_col=0,
-        low_memory=False,
-    )
-    df.index = pd.to_datetime(df.index, format=input_cfg.timestamp_format, errors="raise")
+    if raw_path.is_dir():
+        from gridsmart.ingestion.excel_loader import ingest_raw_excel_dataset
+
+        df, _ = ingest_raw_excel_dataset(raw_path)
+    elif raw_path.suffix.lower() == ".parquet":
+        df = pd.read_parquet(raw_path)
+    else:
+        df = pd.read_csv(
+            raw_path,
+            sep=input_cfg.delimiter,
+            quotechar=input_cfg.quotechar,
+            decimal=input_cfg.decimal_separator,
+            encoding=input_cfg.encoding,
+            index_col=0,
+            low_memory=False,
+        )
+        df.index = pd.to_datetime(df.index, format=input_cfg.timestamp_format, errors="raise")
+        df.index.name = "timestamp"
+        df.columns = [str(col).strip() for col in df.columns]
+        return df
+
+    if "Data_Source" in df.columns:
+        df = df.drop(columns=["Data_Source"])
+    ts_col = "Timestamp" if "Timestamp" in df.columns else df.columns[0]
+    df = df.dropna(subset=[ts_col]).copy()
+    df.index = pd.to_datetime(df[ts_col])
     df.index.name = "timestamp"
+    df = df.drop(columns=[ts_col])
     df.columns = [str(col).strip() for col in df.columns]
     return df
 

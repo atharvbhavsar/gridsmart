@@ -1,8 +1,8 @@
 # GridSmart Module 05 — Data Transformation and PostgreSQL Configuration
 dataset:
-  dataset_id: "uci_eld_2012_2014_community_v1"
-  dataset_name: "GridSmart Simulated Community Hourly Demand (2012-2014)"
-  source_name: "UCI ElectricityLoadDiagrams20112014"
+  dataset_id: "uci_eld_2012_2026_extended_v1"
+  dataset_name: "GridSmart Extended Community Hourly Demand (2012-2026 Synthetic-Extended)"
+  source_name: "UCI ElectricityLoadDiagrams20112014 + Synthetic Extension (2015-May 2026)"
   source_url: "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014"
   timezone: "Europe/Lisbon"
   timestamp_convention: "interval_start_left_closed_left"

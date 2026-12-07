@@ -1,0 +1,50 @@
+society:
+  society_id: "SOC_GREENVIEW_01"
+  society_name: "GreenView Residency"
+  society_type: "Residential Apartment Society (Simulated Demo)"
+  buildings: ["A", "B", "C", "D"]
+  floors_per_building: 10
+  flats_per_floor: 5
+  timezone: "Asia/Kolkata"
+  configured_grid_capacity_kw: 480.0
+  building_capacity_kw: 130.0
+  random_seed: 20261207
+  start_date: "2024-01-01"
+  end_date: "2026-05-31"
+  interval_minutes: 15
+  data_source: "synthetic_demo_society"
+
+paths:
+  root_dir: "data/demo_society"
+  raw_dir: "data/demo_society/raw"
+  master_data_dir: "data/demo_society/raw/master_data"
+  meter_readings_dir: "data/demo_society/raw/meter_readings"
+  device_schedules_dir: "data/demo_society/raw/device_schedules"
+  tariffs_dir: "data/demo_society/raw/tariffs"
+  interim_dir: "data/demo_society/interim"
+  processed_dir: "data/demo_society/processed"
+  features_dir: "data/demo_society/features"
+  simulation_dir: "data/demo_society/simulation"
+  validation_dir: "data/demo_society/validation"
+  metadata_dir: "data/demo_society/metadata"
+  models_dir: "models/demo_society"
+  reports_dir: "reports/demo_society"
+  testing_reports_dir: "reports/testing/demo_society"
+
+tariffs_inr_per_kwh:
+  off_peak_night:
+    hours: [0, 1, 2, 3, 4, 5]
+    rate: 4.50
+    label: "Off-Peak"
+  morning_standard:
+    hours: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    rate: 7.20
+    label: "Standard"
+  evening_peak:
+    hours: [18, 19, 20, 21]
+    rate: 10.80
+    label: "Peak"
+  late_standard:
+    hours: [22, 23]
+    rate: 6.40
+    label: "Off-Peak-Shoulder"
