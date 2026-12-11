@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+from datetime import UTC, datetime
 from typing import Any
 
 import joblib
@@ -24,6 +25,7 @@ from gridsmart.final_building.pdf_reports import (
     build_demand_forecast_pdf,
     build_flexible_device_pdf,
 )
+from gridsmart.final_building.resident_auth import ResidentAuthStore
 
 
 class FinalBuildingService:
@@ -32,7 +34,206 @@ class FinalBuildingService:
     def __init__(self, cfg: FinalBuildingSettings | None = None) -> None:
         self.cfg = cfg or load_final_building_settings()
         self._cache: dict[str, Any] = {}
+        self._bld_future_cache: dict[str, Any] | None = None
+        self._flat_future_cache: dict[str, dict[str, Any]] = {}
+        self._multi_horizon_cache: list[dict[str, Any]] | None = None
         self._last_opt: dict[str, Any] | None = None
+        self._auth_store: ResidentAuthStore | None = None
+
+    @property
+    def auth_store(self) -> ResidentAuthStore:
+        if self._auth_store is None:
+            self._auth_store = ResidentAuthStore(
+                self.cfg.paths.metadata_dir,
+                flats_df=self._df("flats", "flats_master.parquet"),
+            )
+        return self._auth_store
+
+    def _load_opt_history(self) -> list[dict[str, Any]]:
+        path = self.cfg.paths.metadata_dir / "optimization_history.json"
+        if not path.exists():
+            return []
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, list) else []
+        except Exception:
+            return []
+
+    def _save_opt_run(self, res: dict[str, Any]) -> None:
+        self.cfg.paths.metadata_dir.mkdir(parents=True, exist_ok=True)
+        history = self._load_opt_history()
+        shifted_recs = [r for r in res.get("device_recommendations", []) if r.get("was_shifted")]
+        entry = {
+            "optimization_id": res["optimization_id"],
+            "forecast_date": res["forecast_date"],
+            "created_at": datetime.now(UTC).isoformat(),
+            "original_peak_kw": res["original_peak_kw"],
+            "optimized_peak_kw": res["optimized_peak_kw"],
+            "peak_reduction_kw": res["peak_reduction_kw"],
+            "peak_reduction_pct": res["peak_reduction_pct"],
+            "appliances_rescheduled": res["appliances_rescheduled"],
+            "device_recommendations": shifted_recs,
+        }
+        history.append(entry)
+        history = history[-20:]
+        path = self.cfg.paths.metadata_dir / "optimization_history.json"
+        path.write_text(json.dumps(history, indent=2), encoding="utf-8")
+
+    def _get_persisted_opt_for_date(self, forecast_date: str) -> dict[str, Any] | None:
+        for entry in reversed(self._load_opt_history()):
+            if entry.get("forecast_date") == forecast_date:
+                return entry
+        return None
+
+    def _bundle(self, fname: str) -> dict[str, Any] | None:
+        key = f"model::{fname}"
+        if key not in self._cache:
+            path = self.cfg.paths.models_dir / fname
+            self._cache[key] = joblib.load(path) if path.exists() else None
+        return self._cache[key]
+
+    @staticmethod
+    def _validate_forecast_date(forecast_date: str) -> pd.Timestamp:
+        try:
+            ts = pd.Timestamp(f"{forecast_date} 00:00:00")
+        except Exception as exc:
+            raise ValueError(f"Invalid forecast_date '{forecast_date}'. Use YYYY-MM-DD.") from exc
+        if pd.isna(ts) or len(forecast_date.strip()) != 10:
+            raise ValueError(f"Invalid forecast_date '{forecast_date}'. Use YYYY-MM-DD.")
+        if ts < pd.Timestamp("2024-01-08 00:00:00") or ts > pd.Timestamp("2028-12-31 00:00:00"):
+            raise ValueError(
+                f"Forecast date '{forecast_date}' must be between 2024-01-08 and 2028-12-31."
+            )
+        return ts
+
+    @staticmethod
+    def _fast_predict_one(model: Any, x_f32: np.ndarray) -> float:
+        if hasattr(model, "estimators_") and model.estimators_:
+            return float(np.mean([est.tree_.predict(x_f32)[0, 0] for est in model.estimators_]))
+        if hasattr(model, "get_booster"):
+            return float(model.get_booster().inplace_predict(x_f32)[0])
+        return float(model.predict(x_f32)[0])
+
+    @staticmethod
+    def _build_building_feature_vec(
+        hist_vals: list[float], t_cur: pd.Timestamp, feat_cols: list[str]
+    ) -> np.ndarray:
+        row_map = {
+            "lag_1h": hist_vals[-1],
+            "lag_2h": hist_vals[-2],
+            "lag_3h": hist_vals[-3],
+            "lag_24h": hist_vals[-24],
+            "lag_48h": hist_vals[-48],
+            "lag_168h": hist_vals[-168],
+            "roll_mean_24h": float(np.mean(hist_vals[-24:])),
+            "roll_std_24h": float(np.std(hist_vals[-24:])),
+            "roll_max_24h": float(np.max(hist_vals[-24:])),
+            "roll_mean_168h": float(np.mean(hist_vals[-168:])),
+            "hour_sin": float(np.sin(2 * np.pi * t_cur.hour / 24.0)),
+            "hour_cos": float(np.cos(2 * np.pi * t_cur.hour / 24.0)),
+            "dow_sin": float(np.sin(2 * np.pi * t_cur.dayofweek / 7.0)),
+            "dow_cos": float(np.cos(2 * np.pi * t_cur.dayofweek / 7.0)),
+            "month_sin": float(np.sin(2 * np.pi * t_cur.month / 12.0)),
+            "month_cos": float(np.cos(2 * np.pi * t_cur.month / 12.0)),
+            "is_weekend": float(1.0 if t_cur.dayofweek >= 5 else 0.0),
+        }
+        return np.array([[row_map[c] for c in feat_cols]], dtype=np.float32)
+
+    @staticmethod
+    def _horizon_metadata(days_beyond: int) -> tuple[str, str]:
+        if days_beyond <= 0:
+            return (
+                "historical",
+                "Historical Evaluation Mode: Comparing causal 24h predictions against "
+                "recorded observations.",
+            )
+        if days_beyond <= 7:
+            return (
+                "short_term",
+                f"Short-term future forecast ({days_beyond} day(s) beyond 2026-05-31). "
+                "Uses recursive lag updates; uncertainty increases with distance.",
+            )
+        if days_beyond <= 30:
+            return (
+                "medium_term",
+                f"Medium-term future forecast ({days_beyond} days beyond 2026-05-31). "
+                "Multi-step recursive predictions accumulate greater uncertainty over "
+                "longer horizons.",
+            )
+        return (
+            "long_term",
+            f"Long-term future forecast ({days_beyond} days beyond 2026-05-31). "
+            "Distant multi-month predictions carry substantially higher uncertainty than "
+            "1-day forecasts.",
+        )
+
+    def _get_multi_horizon_eval(self) -> list[dict[str, Any]]:
+        if self._multi_horizon_cache is not None:
+            return self._multi_horizon_cache
+        bundle = self._bundle("building_model.joblib")
+        if bundle is None:
+            self._multi_horizon_cache = []
+            return []
+        hbld = (
+            self._df("hbld", "hourly_building_consumption.parquet")
+            .sort_values("timestamp_start")
+            .reset_index(drop=True)
+        )
+        ts_series = pd.to_datetime(hbld["timestamp_start"])
+        eval_path = self.cfg.paths.reports_dir / "evaluation_summary.json"
+        test_start_str = "2026-01-20 18:00:00"
+        if eval_path.exists():
+            es = json.loads(eval_path.read_text(encoding="utf-8"))
+            test_start_str = str(
+                es.get("dataset_splits", {}).get("test_range", test_start_str)
+            ).split(" to ")[0]
+        test_start = pd.Timestamp(test_start_str)
+        mask = ts_series >= test_start
+        if not mask.any():
+            self._multi_horizon_cache = []
+            return []
+        idx0 = max(168, int(hbld.index[mask][0]))
+        vals_all = hbld["total_power_kw"].astype(float).tolist()
+        ts_all = ts_series.tolist()
+        model = bundle["model"]
+        feat_cols = bundle["feature_cols"]
+        results: list[dict[str, Any]] = []
+        for days in (1, 7, 30):
+            hrs = days * 24
+            yt_l: list[float] = []
+            yp_l: list[float] = []
+            for st in range(idx0, len(vals_all) - hrs + 1, hrs):
+                hv = vals_all[:st].copy()
+                for h in range(hrs):
+                    tc = ts_all[st + h]
+                    xf = self._build_building_feature_vec(hv, tc, feat_cols)
+                    p = max(10.0, self._fast_predict_one(model, xf))
+                    hv.append(p)
+                    yt_l.append(vals_all[st + h])
+                    yp_l.append(p)
+            if not yt_l:
+                continue
+            yt = np.array(yt_l, dtype=np.float64)
+            yp = np.array(yp_l, dtype=np.float64)
+            ss_tot = float(np.sum((yt - np.mean(yt)) ** 2))
+            results.append(
+                {
+                    "horizon_days": days,
+                    "windows": len(yt_l) // hrs,
+                    "mae_kw": round(float(np.mean(np.abs(yp - yt))), 2),
+                    "rmse_kw": round(float(np.sqrt(np.mean((yp - yt) ** 2))), 2),
+                    "wape_pct": round(
+                        float(np.sum(np.abs(yp - yt)) / max(1e-6, np.sum(np.abs(yt))) * 100.0), 2
+                    ),
+                    "r2_score": (
+                        round(float(1.0 - np.sum((yt - yp) ** 2) / ss_tot), 4)
+                        if ss_tot > 1e-6
+                        else None
+                    ),
+                }
+            )
+        self._multi_horizon_cache = results
+        return results
 
     def _df(self, key: str, fname: str) -> pd.DataFrame:
         if key not in self._cache:
@@ -57,28 +258,28 @@ class FinalBuildingService:
     def _predict_flat_day(
         self, flat_row: dict[str, Any], hflat: pd.DataFrame, target_date: str
     ) -> dict[str, Any]:
-        """Forecast 24h [00:00..23:00] for one flat using only information prior to target_date."""
+        """Forecast 24h [00:00..23:00] for one flat using causal recursive lag features."""
         fid = str(flat_row["Flat_ID"])
-        model_path = self.cfg.paths.models_dir / "flat_shared_model.joblib"
-        bundle = joblib.load(model_path) if model_path.exists() else None
+        bundle = self._bundle("flat_shared_model.joblib")
         flat_type_map = {"1 BHK": 1.0, "2 BHK": 2.0, "3 BHK": 3.0, "4 BHK": 4.0}
 
         fh = hflat[hflat["Flat_ID"] == fid].sort_values("timestamp_start").copy()
         fh["ts"] = pd.to_datetime(fh["timestamp_start"])
         origin_ts = pd.Timestamp(f"{target_date} 00:00:00")
-        hist = fh[fh["ts"] < origin_ts]
-        if len(hist) < 168:
-            hist = fh.iloc[:168]
+        last_hist_ts = fh["ts"].max()
         actual_day = fh[(fh["ts"] >= origin_ts) & (fh["ts"] < origin_ts + pd.Timedelta(hours=24))]
         act_map = actual_day.set_index("ts")["avg_power_kw"].to_dict()
 
-        hist_vals = hist["avg_power_kw"].astype(float).tolist()
         preds: list[dict[str, Any]] = []
-
         if bundle is None:
+            hist = fh[fh["ts"] < origin_ts]
+            if len(hist) < 168:
+                hist = fh.iloc[:168]
+            hist_vals = hist["avg_power_kw"].astype(float).tolist()
             for h in range(24):
                 t_cur = origin_ts + pd.Timedelta(hours=h)
                 p = hist_vals[-24] if len(hist_vals) >= 24 else 0.5
+                hist_vals.append(float(p))
                 act = act_map.get(t_cur)
                 preds.append(
                     {
@@ -92,45 +293,74 @@ class FinalBuildingService:
             model = bundle["model"]
             feat_cols = bundle["feature_cols"]
             ftype_code = flat_type_map.get(str(flat_row["Flat_Type"]), 2.0)
-            rows_x = []
-            # Fast rolling causal inference across 24h
-            for h in range(24):
-                t_cur = origin_ts + pd.Timedelta(hours=h)
-                row_x = pd.DataFrame(
-                    [
-                        {
-                            "lag_1h": hist_vals[-1],
-                            "lag_24h": hist_vals[-24] if len(hist_vals) >= 24 else hist_vals[-1],
-                            "lag_168h": hist_vals[-168] if len(hist_vals) >= 168 else hist_vals[-1],
-                            "roll_mean_24h": float(np.mean(hist_vals[-24:])),
-                            "House_Area_sqft": float(flat_row["House_Area_sqft"]),
-                            "Number_of_Occupants": float(flat_row["Number_of_Occupants"]),
-                            "Total_Registered_Appliances": float(
-                                flat_row["Total_Registered_Appliances"]
-                            ),
-                            "Total_Connected_Load_kW": float(flat_row["Total_Connected_Load_kW"]),
-                            "Sanctioned_Load_kW": float(flat_row["Sanctioned_Load_kW"]),
-                            "flat_type_code": ftype_code,
-                            "hour_sin": float(np.sin(2 * np.pi * t_cur.hour / 24.0)),
-                            "hour_cos": float(np.cos(2 * np.pi * t_cur.hour / 24.0)),
-                            "dow_sin": float(np.sin(2 * np.pi * t_cur.dayofweek / 7.0)),
-                            "dow_cos": float(np.cos(2 * np.pi * t_cur.dayofweek / 7.0)),
-                            "is_weekend": float(1.0 if t_cur.dayofweek >= 5 else 0.0),
-                        }
-                    ]
-                )[feat_cols]
-                pred_kw = max(0.05, float(model.predict(row_x)[0]))
-                hist_vals.append(pred_kw)
-                act = act_map.get(t_cur)
-                rows_x.append(
-                    {
-                        "timestamp": t_cur.strftime("%Y-%m-%d %H:%M:%S"),
-                        "hour": t_cur.strftime("%H:%M"),
-                        "predicted_kw": round(pred_kw, 3),
-                        "actual_kw": round(float(act), 3) if act is not None else None,
+
+            def _flat_feat_vec(hv: list[float], t_cur: pd.Timestamp) -> np.ndarray:
+                row_map = {
+                    "lag_1h": hv[-1],
+                    "lag_24h": hv[-24] if len(hv) >= 24 else hv[-1],
+                    "lag_168h": hv[-168] if len(hv) >= 168 else hv[-1],
+                    "roll_mean_24h": float(np.mean(hv[-24:])),
+                    "House_Area_sqft": float(flat_row["House_Area_sqft"]),
+                    "Number_of_Occupants": float(flat_row["Number_of_Occupants"]),
+                    "Total_Registered_Appliances": float(flat_row["Total_Registered_Appliances"]),
+                    "Total_Connected_Load_kW": float(flat_row["Total_Connected_Load_kW"]),
+                    "Sanctioned_Load_kW": float(flat_row["Sanctioned_Load_kW"]),
+                    "flat_type_code": ftype_code,
+                    "hour_sin": float(np.sin(2 * np.pi * t_cur.hour / 24.0)),
+                    "hour_cos": float(np.cos(2 * np.pi * t_cur.hour / 24.0)),
+                    "dow_sin": float(np.sin(2 * np.pi * t_cur.dayofweek / 7.0)),
+                    "dow_cos": float(np.cos(2 * np.pi * t_cur.dayofweek / 7.0)),
+                    "is_weekend": float(1.0 if t_cur.dayofweek >= 5 else 0.0),
+                }
+                return np.array([[row_map[c] for c in feat_cols]], dtype=np.float32)
+
+            if origin_ts > last_hist_ts:
+                fcache = self._flat_future_cache.get(fid)
+                if fcache is None:
+                    fcache = {
+                        "vals": fh["avg_power_kw"].astype(float).tolist(),
+                        "last_ts": last_hist_ts,
+                        "map": {},
                     }
-                )
-            preds = rows_x
+                    self._flat_future_cache[fid] = fcache
+                target_end_ts = origin_ts + pd.Timedelta(hours=23)
+                while fcache["last_ts"] < target_end_ts:
+                    t_next = fcache["last_ts"] + pd.Timedelta(hours=1)
+                    xf = _flat_feat_vec(fcache["vals"], t_next)
+                    pred_kw = max(0.05, self._fast_predict_one(model, xf))
+                    fcache["vals"].append(pred_kw)
+                    fcache["map"][t_next] = pred_kw
+                    fcache["last_ts"] = t_next
+                for h in range(24):
+                    t_cur = origin_ts + pd.Timedelta(hours=h)
+                    pred_kw = fcache["map"][t_cur]
+                    preds.append(
+                        {
+                            "timestamp": t_cur.strftime("%Y-%m-%d %H:%M:%S"),
+                            "hour": t_cur.strftime("%H:%M"),
+                            "predicted_kw": round(pred_kw, 3),
+                            "actual_kw": None,
+                        }
+                    )
+            else:
+                hist = fh[fh["ts"] < origin_ts]
+                if len(hist) < 168:
+                    hist = fh.iloc[:168]
+                hist_vals = hist["avg_power_kw"].astype(float).tolist()
+                for h in range(24):
+                    t_cur = origin_ts + pd.Timedelta(hours=h)
+                    xf = _flat_feat_vec(hist_vals, t_cur)
+                    pred_kw = max(0.05, self._fast_predict_one(model, xf))
+                    hist_vals.append(pred_kw)
+                    act = act_map.get(t_cur)
+                    preds.append(
+                        {
+                            "timestamp": t_cur.strftime("%Y-%m-%d %H:%M:%S"),
+                            "hour": t_cur.strftime("%H:%M"),
+                            "predicted_kw": round(pred_kw, 3),
+                            "actual_kw": round(float(act), 3) if act is not None else None,
+                        }
+                    )
 
         pred_vals = [p["predicted_kw"] for p in preds]
         act_vals = [p["actual_kw"] for p in preds if p["actual_kw"] is not None]
@@ -504,16 +734,20 @@ class FinalBuildingService:
         breakdown.sort(key=lambda x: x["simulated_kwh"], reverse=True)
 
         # Optimization recs (ONLY rescheduled appliances) & flat before/after demand curve
-        if not self._last_opt or self._last_opt["forecast_date"] != selected_date:
-            self.optimize_building(forecast_date=selected_date)
-        opt_recs: list[dict[str, Any]] = []
-        before_after: list[dict[str, Any]] = []
+        opt_source: dict[str, Any] | None = None
         if self._last_opt and self._last_opt["forecast_date"] == selected_date:
-            opt_recs = [
-                r
-                for r in self._last_opt["device_recommendations"]
-                if r["flat_id"] == fid and r.get("was_shifted")
-            ]
+            opt_source = self._last_opt
+        else:
+            opt_source = self._get_persisted_opt_for_date(selected_date)
+        if not opt_source:
+            opt_source = self.optimize_building(forecast_date=selected_date)
+
+        opt_recs: list[dict[str, Any]] = [
+            r
+            for r in opt_source.get("device_recommendations", [])
+            if r["flat_id"] == fid and r.get("was_shifted")
+        ]
+        before_after: list[dict[str, Any]] = []
         if opt_recs:
             for h_i in range(24):
                 base_p = (
@@ -533,11 +767,54 @@ class FinalBuildingService:
                     }
                 )
 
+        # 30-day historical daily consumption series for this flat
+        hist_daily_series: list[dict[str, Any]] = []
+        if not monthly_slice.empty:
+            ms_copy = monthly_slice.copy()
+            ms_copy["date_str"] = ms_copy["ts"].dt.strftime("%Y-%m-%d")
+            grp = (
+                ms_copy.groupby("date_str", sort=True)
+                .agg(daily_kwh=("energy_kwh", "sum"), peak_kw=("avg_power_kw", "max"))
+                .reset_index()
+            )
+            hist_daily_series = [
+                {
+                    "date": str(r["date_str"]),
+                    "daily_kwh": round(float(r["daily_kwh"]), 2),
+                    "peak_kw": round(float(r["peak_kw"]), 3),
+                }
+                for r in grp.to_dict(orient="records")
+            ]
+
+        # Previous optimization recommendations & email notification history for this flat
+        fno_str = str(f_row["Flat_Number"])
+        prev_recs: list[dict[str, Any]] = []
+        for run in reversed(self._load_opt_history()):
+            for rec in run.get("device_recommendations", []):
+                if rec.get("flat_id") == fid and rec.get("was_shifted"):
+                    prev_recs.append(
+                        {
+                            "optimization_id": run.get("optimization_id"),
+                            "forecast_date": run.get("forecast_date"),
+                            "created_at": run.get("created_at"),
+                            "appliance_name": rec.get("appliance_name"),
+                            "original_time": rec.get("original_time"),
+                            "recommended_time": rec.get("recommended_time"),
+                            "required_energy_kwh": rec.get("required_energy_kwh"),
+                            "constraint_status": rec.get("constraint_status"),
+                        }
+                    )
+        notif_history = [
+            log
+            for log in self.get_email_logs()
+            if str(log.get("flat_number", "")) == fno_str or str(log.get("flat_id", "")) == fid
+        ]
+
         return {
             "is_synthetic": True,
             "flat": {
                 "flat_id": fid,
-                "flat_number": str(f_row["Flat_Number"]),
+                "flat_number": fno_str,
                 "building_name": str(f_row["Building_Name"]),
                 "floor_number": int(f_row["Floor_Number"]),
                 "flat_type": str(f_row["Flat_Type"]),
@@ -553,7 +830,9 @@ class FinalBuildingService:
                 ),
                 "meter_id": str(f_row["Meter_ID"]),
                 "meter_status": str(f_row["Meter_Status"]),
+                "sanctioned_load_kw": float(f_row["Sanctioned_Load_kW"]),
                 "maximum_allowed_load_kw": float(f_row["Maximum_Allowed_Load_kW"]),
+                "total_connected_load_kw": float(f_row["Total_Connected_Load_kW"]),
             },
             "consumption_summary": {
                 "selected_date": selected_date,
@@ -569,10 +848,13 @@ class FinalBuildingService:
                 "daily_kwh_per_sqft": round(daily_kwh / max(1, area_sqft), 4),
             },
             "forecast_comparison": fc,
+            "historical_daily_series": hist_daily_series,
             "held_out_evaluation": heldout_metrics,
             "appliances": app_list,
             "appliance_breakdown": breakdown,
             "optimization_recommendations": opt_recs,
+            "previous_recommendations": prev_recs[:25],
+            "notification_history": list(reversed(notif_history))[:25],
             "before_after_series": before_after,
             "peer_comparison": {
                 "this_flat_daily_kwh": daily_kwh,
@@ -589,23 +871,31 @@ class FinalBuildingService:
         target_id: str | None = None,
         forecast_date: str = "2026-05-15",
     ) -> dict[str, Any]:
-        """Generate 24h Actual vs Predicted comparison for Building or any of 200 Flats."""
+        """Generate 24h Actual vs Predicted or cached future forecast for Building or Flat."""
+        origin_ts = self._validate_forecast_date(forecast_date)
         flats = self._df("flats", "flats_master.parquet")
         hflat = self._df("hflat", "hourly_flat_consumption.parquet")
         hbld = self._df("hbld", "hourly_building_consumption.parquet")
 
+        hbld_s = hbld.sort_values("timestamp_start").copy()
+        hbld_s["ts"] = pd.to_datetime(hbld_s["timestamp_start"])
+        last_hist_ts = hbld_s["ts"].max()
+        last_hist_date = last_hist_ts.strftime("%Y-%m-%d")
+        days_beyond = max(0, (origin_ts.normalize() - last_hist_ts.normalize()).days)
+        horizon_tier, reliability_note = self._horizon_metadata(days_beyond)
+
         eval_summary_path = self.cfg.paths.reports_dir / "evaluation_summary.json"
         test_start_str = "2026-01-01"
+        eval_summary: dict[str, Any] = {}
         if eval_summary_path.exists():
-            es = json.loads(eval_summary_path.read_text(encoding="utf-8"))
+            eval_summary = json.loads(eval_summary_path.read_text(encoding="utf-8"))
             test_start_str = str(
-                es.get("dataset_splits", {}).get("test_range", "2026-01-01")
+                eval_summary.get("dataset_splits", {}).get("test_range", "2026-01-01")
             ).split(" to ")[0][:10]
 
-        origin_ts = pd.Timestamp(f"{forecast_date} 00:00:00")
         date_category = (
             "future_forecast"
-            if forecast_date > "2026-05-31"
+            if origin_ts > last_hist_ts
             else ("held_out_test" if forecast_date >= test_start_str else "historical_training_val")
         )
 
@@ -615,11 +905,26 @@ class FinalBuildingService:
                 raise KeyError(f"Flat not found: {target_id}")
             f_row = m.iloc[0].to_dict()
             fc = self._predict_flat_day(f_row, hflat, forecast_date)
+            pred_daily_kwh = round(sum(p["predicted_kw"] for p in fc["predictions"]), 2)
             return {
                 "scope": "flat",
                 "target_id": str(f_row["Flat_Number"]),
                 "forecast_date": forecast_date,
                 "date_category": date_category,
+                "last_historical_date": last_hist_date,
+                "days_beyond_dataset": days_beyond,
+                "horizon_tier": horizon_tier,
+                "reliability_note": reliability_note,
+                "status_message": (
+                    None
+                    if fc["has_actuals"]
+                    else "Actual electricity readings are not yet available for this date."
+                ),
+                "predicted_daily_kwh": pred_daily_kwh,
+                "historical_reference_metrics": eval_summary.get("flat_aggregate_test_metrics"),
+                "multi_horizon_eval": (
+                    self._get_multi_horizon_eval() if not fc["has_actuals"] else None
+                ),
                 "is_synthetic": True,
                 "disclaimer": (
                     "GreenView Residency synthetic demonstration forecast. Actuals shown only "
@@ -628,59 +933,65 @@ class FinalBuildingService:
                 **fc,
             }
 
-        # Building-level causal 24h prediction
-        hbld_s = hbld.sort_values("timestamp_start").copy()
-        hbld_s["ts"] = pd.to_datetime(hbld_s["timestamp_start"])
-        hist = hbld_s[hbld_s["ts"] < origin_ts]
-        if len(hist) < 168:
-            hist = hbld_s.iloc[:168]
+        # Building-level causal 24h prediction (recursive stepping for future dates)
         actual_day = hbld_s[
             (hbld_s["ts"] >= origin_ts) & (hbld_s["ts"] < origin_ts + pd.Timedelta(hours=24))
         ]
         act_map = actual_day.set_index("ts")["total_power_kw"].to_dict()
 
-        bundle = joblib.load(self.cfg.paths.models_dir / "building_model.joblib")
+        bundle = self._bundle("building_model.joblib")
+        if bundle is None:
+            raise FileNotFoundError("building_model.joblib missing")
         model = bundle["model"]
         feat_cols = bundle["feature_cols"]
-        hist_vals = hist["total_power_kw"].astype(float).tolist()
         preds: list[dict[str, Any]] = []
 
-        for h in range(24):
-            t_cur = origin_ts + pd.Timedelta(hours=h)
-            x_row = pd.DataFrame(
-                [
-                    {
-                        "lag_1h": hist_vals[-1],
-                        "lag_2h": hist_vals[-2],
-                        "lag_3h": hist_vals[-3],
-                        "lag_24h": hist_vals[-24],
-                        "lag_48h": hist_vals[-48],
-                        "lag_168h": hist_vals[-168],
-                        "roll_mean_24h": float(np.mean(hist_vals[-24:])),
-                        "roll_std_24h": float(np.std(hist_vals[-24:])),
-                        "roll_max_24h": float(np.max(hist_vals[-24:])),
-                        "roll_mean_168h": float(np.mean(hist_vals[-168:])),
-                        "hour_sin": float(np.sin(2 * np.pi * t_cur.hour / 24.0)),
-                        "hour_cos": float(np.cos(2 * np.pi * t_cur.hour / 24.0)),
-                        "dow_sin": float(np.sin(2 * np.pi * t_cur.dayofweek / 7.0)),
-                        "dow_cos": float(np.cos(2 * np.pi * t_cur.dayofweek / 7.0)),
-                        "month_sin": float(np.sin(2 * np.pi * t_cur.month / 12.0)),
-                        "month_cos": float(np.cos(2 * np.pi * t_cur.month / 12.0)),
-                        "is_weekend": float(1.0 if t_cur.dayofweek >= 5 else 0.0),
-                    }
-                ]
-            )[feat_cols]
-            p_kw = max(10.0, float(model.predict(x_row)[0]))
-            hist_vals.append(p_kw)
-            act = act_map.get(t_cur)
-            preds.append(
-                {
-                    "timestamp": t_cur.strftime("%Y-%m-%d %H:%M:%S"),
-                    "hour": t_cur.strftime("%H:%M"),
-                    "predicted_kw": round(p_kw, 2),
-                    "actual_kw": round(float(act), 2) if act is not None else None,
+        if origin_ts > last_hist_ts:
+            if self._bld_future_cache is None:
+                self._bld_future_cache = {
+                    "vals": hbld_s["total_power_kw"].astype(float).tolist(),
+                    "last_ts": last_hist_ts,
+                    "map": {},
                 }
-            )
+            bcache = self._bld_future_cache
+            target_end_ts = origin_ts + pd.Timedelta(hours=23)
+            while bcache["last_ts"] < target_end_ts:
+                t_next = bcache["last_ts"] + pd.Timedelta(hours=1)
+                xf = self._build_building_feature_vec(bcache["vals"], t_next, feat_cols)
+                p_kw = max(10.0, self._fast_predict_one(model, xf))
+                bcache["vals"].append(p_kw)
+                bcache["map"][t_next] = p_kw
+                bcache["last_ts"] = t_next
+            for h in range(24):
+                t_cur = origin_ts + pd.Timedelta(hours=h)
+                p_kw = bcache["map"][t_cur]
+                preds.append(
+                    {
+                        "timestamp": t_cur.strftime("%Y-%m-%d %H:%M:%S"),
+                        "hour": t_cur.strftime("%H:%M"),
+                        "predicted_kw": round(p_kw, 2),
+                        "actual_kw": None,
+                    }
+                )
+        else:
+            hist = hbld_s[hbld_s["ts"] < origin_ts]
+            if len(hist) < 168:
+                hist = hbld_s.iloc[:168]
+            hist_vals = hist["total_power_kw"].astype(float).tolist()
+            for h in range(24):
+                t_cur = origin_ts + pd.Timedelta(hours=h)
+                xf = self._build_building_feature_vec(hist_vals, t_cur, feat_cols)
+                p_kw = max(10.0, self._fast_predict_one(model, xf))
+                hist_vals.append(p_kw)
+                act = act_map.get(t_cur)
+                preds.append(
+                    {
+                        "timestamp": t_cur.strftime("%Y-%m-%d %H:%M:%S"),
+                        "hour": t_cur.strftime("%H:%M"),
+                        "predicted_kw": round(p_kw, 2),
+                        "actual_kw": round(float(act), 2) if act is not None else None,
+                    }
+                )
 
         pred_vals = [p["predicted_kw"] for p in preds]
         act_vals = [p["actual_kw"] for p in preds if p["actual_kw"] is not None]
@@ -703,12 +1014,25 @@ class FinalBuildingService:
             ss_tot = float(np.sum((yt - np.mean(yt)) ** 2))
             r2 = round(float(1.0 - np.sum((yt - yp) ** 2) / ss_tot), 4) if ss_tot > 1e-6 else None
 
+        has_actuals = len(act_vals) == 24
         return {
             "scope": "building",
             "target_id": self.cfg.building.building_name,
             "forecast_date": forecast_date,
             "date_category": date_category,
-            "has_actuals": len(act_vals) == 24,
+            "last_historical_date": last_hist_date,
+            "days_beyond_dataset": days_beyond,
+            "horizon_tier": horizon_tier,
+            "reliability_note": reliability_note,
+            "status_message": (
+                None
+                if has_actuals
+                else "Actual electricity readings are not yet available for this date."
+            ),
+            "predicted_daily_kwh": round(sum(pred_vals), 2),
+            "historical_reference_metrics": eval_summary.get("building_test_metrics"),
+            "multi_horizon_eval": self._get_multi_horizon_eval() if not has_actuals else None,
+            "has_actuals": has_actuals,
             "is_synthetic": True,
             "disclaimer": (
                 "GreenView Residency synthetic demonstration forecast. Actual and predicted lines "
@@ -788,6 +1112,8 @@ class FinalBuildingService:
         res = {
             "optimization_id": out.optimization_id,
             "forecast_date": out.forecast_date,
+            "uses_simulated_future_schedules": bool(fc.get("days_beyond_dataset", 0) > 0),
+            "forecast_days_beyond_dataset": int(fc.get("days_beyond_dataset", 0)),
             "objective": "minimize_peak_demand_p_max",
             "status": out.status,
             "solve_time_seconds": out.solve_time_seconds,
@@ -819,6 +1145,7 @@ class FinalBuildingService:
             "is_synthetic": True,
         }
         self._last_opt = res
+        self._save_opt_run(res)
         return res
 
     def preview_all_notifications(self, flat_number: str | None = None) -> dict[str, Any]:

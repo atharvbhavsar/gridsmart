@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { GridSmartApiClient } from "./api/client";
+import type { FinalAuthSession } from "./api/finalClient";
 import {
   AppLayout,
   isTabId,
@@ -8,12 +9,14 @@ import {
 } from "./components/layout/AppLayout";
 import { BrandedLoader } from "./components/ui/BrandedLoader";
 import { AppStateProvider } from "./context/AppStateContext";
+import { GlobalDateProvider } from "./context/GlobalDateContext";
 import { DemandForecastingPage } from "./pages/DemandForecastingPage";
 import { BuildingOverviewPage } from "./pages/final/BuildingOverviewPage";
 import { FinalFlatManagementPage } from "./pages/final/FinalFlatManagementPage";
 import { FinalForecastingPage } from "./pages/final/FinalForecastingPage";
 import { FinalOptimizationPage } from "./pages/final/FinalOptimizationPage";
 import { FinalPerformancePage } from "./pages/final/FinalPerformancePage";
+import { ResidentFlatView } from "./pages/final/ResidentFlatView";
 import { LoginPage } from "./pages/LoginPage";
 import { ModelPerformancePage } from "./pages/ModelPerformancePage";
 import { PeakOptimizationPage } from "./pages/PeakOptimizationPage";
@@ -80,53 +83,93 @@ export default function App({
   initialTab?: TabId;
 }) {
   const defaultEnv: EnvironmentMode = customClient ? "uci" : "final";
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    if (customClient) return true;
+  const [session, setSession] = useState<FinalAuthSession | null>(() => {
+    if (customClient) {
+      return {
+        authenticated: true,
+        email: "admin@gridsmart.local",
+        role: "admin",
+        flat_id: null,
+        flat_number: null,
+        resident_name: "Administrator",
+        session_token: "test",
+      };
+    }
     try {
-      return window.sessionStorage.getItem("gridsmart_auth") === "1";
+      const raw = window.sessionStorage.getItem("gridsmart_session");
+      if (raw) return JSON.parse(raw) as FinalAuthSession;
+      if (window.sessionStorage.getItem("gridsmart_auth") === "1") {
+        return {
+          authenticated: true,
+          email: "admin@gridsmart.local",
+          role: "admin",
+          flat_id: null,
+          flat_number: null,
+          resident_name: "Administrator",
+          session_token: "legacy",
+        };
+      }
+      return null;
     } catch {
-      return false;
+      return null;
     }
   });
   const [signingIn, setSigningIn] = useState(false);
 
-  const handleLogin = () => {
+  const handleLogin = (nextSession: FinalAuthSession) => {
     setSigningIn(true);
     try {
       window.sessionStorage.setItem("gridsmart_auth", "1");
+      window.sessionStorage.setItem("gridsmart_session", JSON.stringify(nextSession));
     } catch {
       /* ignore storage restriction */
     }
     window.setTimeout(() => {
-      setIsAuthenticated(true);
+      setSession(nextSession);
       setSigningIn(false);
-    }, 700);
+    }, 500);
   };
 
   const handleLogout = () => {
     try {
       window.sessionStorage.removeItem("gridsmart_auth");
+      window.sessionStorage.removeItem("gridsmart_session");
+      window.sessionStorage.removeItem("gridsmart_token");
     } catch {
       /* ignore */
     }
-    setIsAuthenticated(false);
+    setSession(null);
   };
 
   if (signingIn) {
     return <BrandedLoader fullscreen label="Signing in to GridSmart..." />;
   }
 
-  if (!isAuthenticated) {
+  if (!session) {
     return <LoginPage onLogin={handleLogin} />;
   }
 
+  if (session.role === "resident" && session.flat_number) {
+    return (
+      <GlobalDateProvider>
+        <ResidentFlatView
+          flatNumber={session.flat_number}
+          residentName={session.resident_name}
+          onLogout={handleLogout}
+        />
+      </GlobalDateProvider>
+    );
+  }
+
   return (
-    <AppStateProvider customClient={customClient}>
-      <AppShell
-        initialTab={initialTab}
-        initialEnvironment={defaultEnv}
-        onLogout={customClient ? undefined : handleLogout}
-      />
-    </AppStateProvider>
+    <GlobalDateProvider>
+      <AppStateProvider customClient={customClient}>
+        <AppShell
+          initialTab={initialTab}
+          initialEnvironment={defaultEnv}
+          onLogout={customClient ? undefined : handleLogout}
+        />
+      </AppStateProvider>
+    </GlobalDateProvider>
   );
 }

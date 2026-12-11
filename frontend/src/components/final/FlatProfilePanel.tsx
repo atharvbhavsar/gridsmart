@@ -99,7 +99,9 @@ export function FlatProfilePanel({ profile }: { profile: FinalFlatProfileRespons
               <div>Occupants: <strong>{flat.occupants}</strong></div>
               <div>Meter: <strong className="font-mono">{flat.meter_id}</strong></div>
               <div>Meter Status: <strong>{flat.meter_status}</strong></div>
-              <div>Max Allowed: <strong>{flat.maximum_allowed_load_kw} kW</strong></div>
+              <div>Sanctioned Load: <strong>{flat.sanctioned_load_kw} kW</strong></div>
+              <div>Max Allowed Load: <strong>{flat.maximum_allowed_load_kw} kW</strong></div>
+              <div>Connected Load: <strong>{flat.total_connected_load_kw} kW</strong></div>
             </div>
           </div>
         </Card>
@@ -167,6 +169,28 @@ export function FlatProfilePanel({ profile }: { profile: FinalFlatProfileRespons
           </div>
         </Card>
       </div>
+
+      {/* Historical 30-Day Electricity Consumption Graph */}
+      {profile.historical_daily_series.length > 0 && (
+        <Card>
+          <SectionHeader
+            title="Historical Electricity Consumption (Last 30 Days)"
+            subtitle="Daily metered energy consumption (kWh) and daily peak power demand (kW) for your flat."
+          />
+          <div className="mt-3 h-60 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={profile.historical_daily_series}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#64748B" }} minTickGap={16} />
+                <YAxis tick={{ fontSize: 11, fill: "#64748B" }} unit=" kWh" />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey="daily_kwh" name="Daily Consumption (kWh)" fill="#0A3D6B" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+      )}
 
       {/* Appliance-wise Consumption Bar Chart + Normalized Peer Comparison */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -324,6 +348,85 @@ export function FlatProfilePanel({ profile }: { profile: FinalFlatProfileRespons
           </table>
         </div>
       </Card>
+
+      {/* Previous Optimization Recommendations & Notification History */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <Card>
+          <SectionHeader
+            title="Previous Optimization Recommendations"
+            subtitle="History of appliance schedule recommendations generated for this flat."
+          />
+          {profile.previous_recommendations.length === 0 ? (
+            <p className="mt-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-[13px] text-[#64748B]">
+              No previous optimization recommendations recorded for this flat yet.
+            </p>
+          ) : (
+            <div className="mt-3 overflow-x-auto rounded-[8px] border border-[#E2E8F0]">
+              <table className="w-full text-left text-[12px]">
+                <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-semibold text-[#64748B]">
+                  <tr>
+                    <th className="px-3 py-2">Date</th>
+                    <th className="px-3 py-2">Appliance</th>
+                    <th className="px-3 py-2">Original</th>
+                    <th className="px-3 py-2">Recommended</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0] bg-white">
+                  {profile.previous_recommendations.slice(0, 10).map((pr, idx) => (
+                    <tr key={`${pr.optimization_id}-${pr.appliance_name}-${idx}`}>
+                      <td className="px-3 py-2 font-mono text-[#475569]">{pr.forecast_date}</td>
+                      <td className="px-3 py-2 font-medium text-[#0F172A]">{pr.appliance_name}</td>
+                      <td className="px-3 py-2 font-mono text-[#64748B]">{pr.original_time}</td>
+                      <td className="px-3 py-2 font-mono font-semibold text-[#059669]">{pr.recommended_time}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Card>
+
+        <Card>
+          <SectionHeader
+            title="Notification History"
+            subtitle="Email notifications sent for this flat's schedule updates."
+          />
+          {profile.notification_history.length === 0 ? (
+            <p className="mt-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-[13px] text-[#64748B]">
+              No email notifications recorded for this flat yet.
+            </p>
+          ) : (
+            <div className="mt-3 overflow-x-auto rounded-[8px] border border-[#E2E8F0]">
+              <table className="w-full text-left text-[12px]">
+                <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-semibold text-[#64748B]">
+                  <tr>
+                    <th className="px-3 py-2">Time (UTC)</th>
+                    <th className="px-3 py-2">Appliance</th>
+                    <th className="px-3 py-2">Recipient</th>
+                    <th className="px-3 py-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0] bg-white">
+                  {profile.notification_history.slice(0, 10).map((nl) => (
+                    <tr key={nl.log_id}>
+                      <td className="px-3 py-2 font-mono text-[#475569]">
+                        {String(nl.timestamp_utc).slice(0, 16).replace("T", " ")}
+                      </td>
+                      <td className="px-3 py-2 font-medium text-[#0F172A]">{nl.appliance_name}</td>
+                      <td className="px-3 py-2 font-mono text-[#64748B]">{nl.recipient_email}</td>
+                      <td className="px-3 py-2">
+                        <span className="rounded bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-medium text-[#059669]">
+                          {nl.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Card>
+      </div>
     </div>
   );
 }

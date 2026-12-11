@@ -72,3 +72,7 @@ data/raw_excel/*.xlsx
 data/demo_society/raw/
 data/demo_society/interim/
 data/demo_society/processed/
+
+# Runtime auth secret and local SQLite resident accounts DB
+data/final_building/metadata/.auth_secret
+data/final_building/metadata/resident_accounts.db

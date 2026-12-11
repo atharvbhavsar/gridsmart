@@ -47,11 +47,28 @@ export interface FinalForecastPoint {
   actual_kw: number | null;
 }
 
+export interface MultiHorizonEvalRow {
+  horizon_days: number;
+  windows: number;
+  mae_kw: number;
+  rmse_kw: number;
+  wape_pct: number;
+  r2_score: number | null;
+}
+
 export interface FinalForecastResponse {
   scope: "building" | "flat";
   target_id: string;
   forecast_date: string;
   date_category: string;
+  last_historical_date?: string;
+  days_beyond_dataset?: number;
+  horizon_tier?: "historical" | "short_term" | "medium_term" | "long_term";
+  reliability_note?: string;
+  status_message?: string | null;
+  predicted_daily_kwh?: number;
+  historical_reference_metrics?: Record<string, number | string> | null;
+  multi_horizon_eval?: MultiHorizonEvalRow[] | null;
   has_actuals: boolean;
   is_synthetic: boolean;
   disclaimer: string;
@@ -85,7 +102,9 @@ export interface FinalFlatProfileResponse {
     resident_email_id: string;
     meter_id: string;
     meter_status: string;
+    sanctioned_load_kw: number;
     maximum_allowed_load_kw: number;
+    total_connected_load_kw: number;
   };
   consumption_summary: {
     selected_date: string;
@@ -115,6 +134,11 @@ export interface FinalFlatProfileResponse {
     wape_pct: number | null;
     r2_score: number | null;
   };
+  historical_daily_series: Array<{
+    date: string;
+    daily_kwh: number;
+    peak_kw: number;
+  }>;
   held_out_evaluation: Record<string, unknown> | null;
   appliances: Array<{
     device_id: string;
@@ -136,6 +160,17 @@ export interface FinalFlatProfileResponse {
     share_pct: number;
   }>;
   optimization_recommendations: FinalRecommendation[];
+  previous_recommendations: Array<{
+    optimization_id: string;
+    forecast_date: string;
+    created_at: string;
+    appliance_name: string;
+    original_time: string;
+    recommended_time: string;
+    required_energy_kwh: number;
+    constraint_status: string;
+  }>;
+  notification_history: EmailSendResult[];
   before_after_series: Array<{ hour: string; before_kw: number; after_kw: number }>;
   peer_comparison: {
     this_flat_daily_kwh: number;
@@ -171,6 +206,8 @@ export interface FinalRecommendation {
 export interface FinalOptimizationResponse {
   optimization_id: string;
   forecast_date: string;
+  uses_simulated_future_schedules?: boolean;
+  forecast_days_beyond_dataset?: number;
   objective: string;
   status: string;
   solve_time_seconds: number;
@@ -247,6 +284,12 @@ const BASE = (import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000").repl
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const headers: Record<string, string> = {};
   if (init?.body) headers["Content-Type"] = "application/json";
+  try {
+    const token = window.sessionStorage.getItem("gridsmart_token");
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+  } catch {
+    /* ignore storage restriction */
+  }
   const res = await fetch(`${BASE}${path}`, {
     ...init,
     headers: { ...headers, ...(init?.headers as Record<string, string> | undefined) },
@@ -258,7 +301,46 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
+export interface FinalAuthSession {
+  authenticated: boolean;
+  email: string;
+  role: "admin" | "resident";
+  flat_id: string | null;
+  flat_number: string | null;
+  resident_name: string;
+  session_token: string;
+}
+
 export const finalApi = {
+  login: (email: string, password: string, mode: "auto" | "admin" | "resident" = "auto") =>
+    req<FinalAuthSession>("/api/v1/final/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password, mode }),
+    }),
+  residentLogin: (flatNumber: string, password: string) =>
+    req<FinalAuthSession>("/api/v1/final/auth/resident-login", {
+      method: "POST",
+      body: JSON.stringify({ flat_number: flatNumber, password }),
+    }),
+  getMyResidentProfile: (selectedDate = "2026-05-15", hour = 19) =>
+    req<FinalFlatProfileResponse>(
+      `/api/v1/final/resident/me/profile?selected_date=${encodeURIComponent(selectedDate)}&hour=${hour}`
+    ),
+  downloadResidentReportPdf: async (forecastDate: string) => {
+    const headers: Record<string, string> = {};
+    try {
+      const token = window.sessionStorage.getItem("gridsmart_token");
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+    } catch {
+      /* ignore */
+    }
+    const res = await fetch(
+      `${BASE}/api/v1/final/resident/me/report.pdf?forecast_date=${encodeURIComponent(forecastDate)}`,
+      { headers }
+    );
+    if (!res.ok) throw new Error(`HTTP ${res.status}: Failed to download PDF report`);
+    return await res.blob();
+  },
   getBuildingGrid: (params: {
     selected_date: string;
     hour: number;
@@ -284,25 +366,33 @@ export const finalApi = {
     req<FinalFlatProfileResponse>(
       `/api/v1/final/flats/${encodeURIComponent(flatId)}?selected_date=${encodeURIComponent(selectedDate)}&hour=${hour}`
     ),
-  generateForecast: (body: { scope: "building" | "flat"; target_id?: string | null; forecast_date: string }) =>
+  generateForecast: (
+    body: { scope: "building" | "flat"; target_id?: string | null; forecast_date: string },
+    signal?: AbortSignal
+  ) =>
     req<FinalForecastResponse>("/api/v1/final/forecasts", {
       method: "POST",
       body: JSON.stringify(body),
+      signal,
     }),
   getModelPerformance: (flatId?: string) =>
     req<Record<string, unknown>>(
       `/api/v1/final/model-performance${flatId ? `?flat_id=${encodeURIComponent(flatId)}` : ""}`
     ),
-  optimize: (body: {
-    forecast_date: string;
-    allowed_floors?: number[] | null;
-    allowed_categories?: string[] | null;
-    flexibility_level?: "default" | "low" | "medium" | "high" | "custom";
-    custom_flexibility_pct?: number | null;
-  }) =>
+  optimize: (
+    body: {
+      forecast_date: string;
+      allowed_floors?: number[] | null;
+      allowed_categories?: string[] | null;
+      flexibility_level?: "default" | "low" | "medium" | "high" | "custom";
+      custom_flexibility_pct?: number | null;
+    },
+    signal?: AbortSignal
+  ) =>
     req<FinalOptimizationResponse>("/api/v1/final/optimize", {
       method: "POST",
       body: JSON.stringify(body),
+      signal,
     }),
   previewAllEmails: (flatNumber?: string) =>
     req<PreviewAllEmailResponse>(

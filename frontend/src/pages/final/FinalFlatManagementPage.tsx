@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Search } from "lucide-react";
+import { ArrowLeft, Building2, Search } from "lucide-react";
 import {
   finalApi,
   type FinalFlatProfileResponse,
@@ -8,8 +8,10 @@ import {
 import { FlatProfilePanel } from "../../components/final/FlatProfilePanel";
 import { ErrorBanner, LoadingState } from "../../components/StatePanel";
 import { Card, INPUT_CLS, PageHeader, SecondaryButton } from "../../components/ui/DesignSystem";
+import { useGlobalDate } from "../../context/GlobalDateContext";
 
 export function FinalFlatManagementPage() {
+  const { selectedDate, setSelectedDate, minDate, maxDate } = useGlobalDate();
   const [flats, setFlats] = useState<GridFlatCell[]>([]);
   const [search, setSearch] = useState("");
   const [floor, setFloor] = useState("ALL");
@@ -20,14 +22,14 @@ export function FinalFlatManagementPage() {
   const [profile, setProfile] = useState<FinalFlatProfileResponse | null>(null);
   const [profLoading, setProfLoading] = useState(false);
 
-  const PAGE_SIZE = 25;
+  const PAGE_SIZE = 10;
 
   const load = async () => {
     setLoading(true);
     setError(null);
     try {
       const res = await finalApi.getBuildingGrid({
-        selected_date: "2026-05-15",
+        selected_date: selectedDate,
         hour: 19,
         mode: "actual",
         floor,
@@ -45,12 +47,35 @@ export function FinalFlatManagementPage() {
 
   useEffect(() => {
     void load();
-  }, [search, floor, scheduleChangeOnly]);
+  }, [selectedDate, search, floor, scheduleChangeOnly]);
+
+  useEffect(() => {
+    if (!profile) return;
+    const fid = profile.flat.flat_id;
+    let cancelled = false;
+    setProfLoading(true);
+    void finalApi
+      .getFlatProfile(fid, selectedDate, 19)
+      .then((next) => {
+        if (!cancelled) setProfile(next);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load flat profile.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setProfLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedDate]);
 
   const openFlat = async (fid: string) => {
     setProfLoading(true);
     try {
-      setProfile(await finalApi.getFlatProfile(fid, "2026-05-15", 19));
+      setProfile(await finalApi.getFlatProfile(fid, selectedDate, 19));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load flat profile.");
     } finally {
@@ -78,6 +103,28 @@ export function FinalFlatManagementPage() {
       <PageHeader
         title="Flat Management"
         subtitle="Directory of all 200 flats in GreenView Residency with house area, meter telemetry, and schedule change status."
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2">
+              <label htmlFor="flat-mgmt-date" className="text-[12px] font-medium text-[#64748B]">
+                Date
+              </label>
+              <input
+                id="flat-mgmt-date"
+                type="date"
+                value={selectedDate}
+                min={minDate}
+                max={maxDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className={`${INPUT_CLS} !w-40`}
+              />
+            </div>
+            <span className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <Building2 className="h-4 w-4 text-[#0A3D6B]" aria-hidden="true" />
+              <span>200 Flats · 20 Floors</span>
+            </span>
+          </div>
+        }
       />
 
       {error && <ErrorBanner title="Error" message={error} onRetry={() => void load()} />}
@@ -97,7 +144,7 @@ export function FinalFlatManagementPage() {
           <select
             value={floor}
             onChange={(e) => setFloor(e.target.value)}
-            className="h-[42px] rounded-[8px] border border-[#E2E8F0] bg-white px-3 text-[14px] text-[#0F172A]"
+            className="h-[40px] rounded-lg border border-[#E2E8F0] bg-white px-3 text-[13px] text-[#0F172A] focus:border-[#0A3D6B] focus:outline-none"
           >
             <option value="ALL">All 20 Floors</option>
             {Array.from({ length: 20 }, (_, i) => 20 - i).map((fl) => (
@@ -106,12 +153,12 @@ export function FinalFlatManagementPage() {
               </option>
             ))}
           </select>
-          <label className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-[8px] border border-[#E2E8F0] bg-[#F4F7FB] px-3.5 text-[14px] font-medium text-[#0F172A]">
+          <label className="inline-flex h-[40px] cursor-pointer items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 text-[13px] font-medium text-[#0F172A]">
             <input
               type="checkbox"
               checked={scheduleChangeOnly}
               onChange={(e) => setScheduleChangeOnly(e.target.checked)}
-              className="accent-[#0369A1]"
+              className="accent-[#0A3D6B]"
             />
             Schedule Change Required
           </label>
@@ -149,27 +196,46 @@ export function FinalFlatManagementPage() {
                   <td className="px-4 py-3 text-[#475569] tabular-nums">{f.floor_number}</td>
                   <td className="px-4 py-3 text-[#0F172A]">{f.resident_name}</td>
                   <td className="px-4 py-3 text-[#475569]">{f.flat_type}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-[#0F172A]">{f.house_area_sqft}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-[#475569]">{f.occupants}</td>
-                  <td className="px-4 py-3 text-right font-medium tabular-nums text-[#0F172A]">
+                  <td className="px-4 py-3 text-right font-mono-num text-[#0F172A]">
+                    {f.house_area_sqft.toLocaleString()}
+                  </td>
+                  <td className="px-4 py-3 text-right font-mono-num text-[#475569]">{f.occupants}</td>
+                  <td
+                    className={`px-4 py-3 text-right font-mono-num ${
+                      f.actual_kw !== null && f.actual_kw >= 4.5
+                        ? "font-semibold text-[#0A3D6B]"
+                        : "font-medium text-[#0F172A]"
+                    }`}
+                  >
                     {f.actual_kw !== null ? f.actual_kw.toFixed(2) : "—"}
                   </td>
                   <td className="px-4 py-3">
                     {f.schedule_change_required ? (
-                      <span className="inline-flex items-center rounded-[6px] border border-[#FDE68A] bg-[#FFFBEB] px-2.5 py-0.5 text-[12px] font-medium text-[#D97706]">
+                      <span className="inline-flex items-center rounded-full border border-[#E7D8C3] bg-[#F5EFE6] px-2.5 py-0.5 text-[11.5px] font-medium text-[#7C5A32]">
                         Schedule Change Required
                       </span>
                     ) : (
-                      <span className="inline-flex items-center rounded-[6px] bg-[#F1F5F9] px-2.5 py-0.5 text-[12px] text-[#64748B]">
+                      <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-0.5 text-[11.5px] font-medium text-[#475569]">
                         No Change
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-[12px] text-[#475569]">{f.meter_status}</td>
+                  <td className="px-4 py-3 text-[12px] font-medium text-[#15803D]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          f.meter_status.toLowerCase() === "active"
+                            ? "bg-[#16A34A]"
+                            : "bg-[#94A3B8]"
+                        }`}
+                      />
+                      <span className="capitalize">{f.meter_status}</span>
+                    </span>
+                  </td>
                   <td className="px-4 py-3 text-right">
                     <SecondaryButton
                       onClick={() => void openFlat(f.flat_id)}
-                      className="!px-3 !text-[13px]"
+                      className="!h-8 !px-3 !text-[12px]"
                     >
                       View Profile
                     </SecondaryButton>
@@ -184,7 +250,7 @@ export function FinalFlatManagementPage() {
         {totalPages > 1 && (
           <div className="mt-4 flex items-center justify-between text-[13px] text-[#64748B]">
             <span className="tabular-nums">
-              Page {pageIdx + 1} of {totalPages}
+              Page {pageIdx + 1} of {totalPages} · {PAGE_SIZE} units per floor
             </span>
             <div className="flex items-center gap-2">
               <SecondaryButton

@@ -197,8 +197,12 @@ def build_demand_forecast_pdf(
         pred_pk_hr = forecast_result.get("predicted_peak_hour")
         act_pk_kw = forecast_result.get("actual_peak_kw")
         act_pk_hr = forecast_result.get("actual_peak_hour")
+        daily_kwh = forecast_result.get("predicted_daily_kwh")
+        days_beyond = int(forecast_result.get("days_beyond_dataset", 0) or 0)
 
         peak_line = f"Predicted Peak: {pred_pk_kw} kW at {pred_pk_hr}"
+        if daily_kwh is not None:
+            peak_line += f"   |   Predicted Daily Energy: {daily_kwh} kWh"
         if act_pk_kw is not None:
             peak_line += f"   |   Actual Peak: {act_pk_kw} kW at {act_pk_hr}"
         ax_hdr.text(0.0, 0.50, peak_line, fontsize=10, fontweight="bold", color="#1e3a8a", va="top")
@@ -216,13 +220,13 @@ def build_demand_forecast_pdf(
         elif eval_summary and "building_test_metrics" in eval_summary:
             bm = eval_summary["building_test_metrics"]
             metrics_line = (
-                f"Held-Out Building Test — MAE: {bm.get('mae_kw')} kW | "
-                f"RMSE: {bm.get('rmse_kw')} kW | MAPE: {bm.get('mape_pct')}% | "
-                f"WAPE: {bm.get('wape_pct')}% | R2: {bm.get('r2_score')}"
+                f"Actual readings unavailable ({days_beyond}d beyond 2026-05-31). "
+                f"1d test ref: MAE {bm.get('mae_kw')} kW | WAPE {bm.get('wape_pct')}% | "
+                f"R2 {bm.get('r2_score')}."
             )
         else:
-            metrics_line = "Future forecast horizon: ground-truth actuals not yet observed."
-        ax_hdr.text(0.0, 0.28, metrics_line, fontsize=9, color="#334155", va="top")
+            metrics_line = "Actual electricity readings are not yet available for this date."
+        ax_hdr.text(0.0, 0.28, metrics_line, fontsize=8.8, color="#334155", va="top")
 
         # Demand Chart
         ax_plt = fig.add_axes([0.08, 0.12, 0.86, 0.56])

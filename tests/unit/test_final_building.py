@@ -344,3 +344,103 @@ def test_final_building_end_to_end_api_if_built() -> None:
         )
         assert r_pdf_fc.status_code == 200
         assert r_pdf_fc.content[:4] == b"%PDF"
+
+
+@pytest.mark.unit
+def test_final_future_forecasting_multi_horizon_and_optimization() -> None:
+    cfg = load_final_building_settings(Path("configs/final_building.yaml"))
+    if not (cfg.paths.processed_dir / "hourly_building_consumption.parquet").exists():
+        pytest.skip("Final building pipeline not yet built")
+
+    app = create_app(load_default_forecasting_engine=False)
+    with TestClient(app) as client:
+        # Historical testing date + last available dataset date
+        for hdate in ("2026-05-15", "2026-05-31"):
+            r_hist = client.post(
+                "/api/v1/final/forecasts",
+                json={"scope": "building", "forecast_date": hdate},
+            )
+            assert r_hist.status_code == 200
+            hj = r_hist.json()
+            assert hj["forecast_date"] == hdate
+            assert hj["has_actuals"] is True
+            assert len(hj["predictions"]) == 24
+            assert hj["wape_pct"] is not None
+            assert all(
+                p["predicted_kw"] >= 10.0 and p["actual_kw"] is not None for p in hj["predictions"]
+            )
+
+        # Future horizons: +1d, +7d, +1 month, +6 months, 2027
+        expected_tiers = [
+            ("2026-06-01", 1, "short_term"),
+            ("2026-06-07", 7, "short_term"),
+            ("2026-06-30", 30, "medium_term"),
+            ("2026-12-10", 193, "long_term"),
+            ("2027-01-15", 229, "long_term"),
+        ]
+        for fdate, exp_days, exp_tier in expected_tiers:
+            r_fut = client.post(
+                "/api/v1/final/forecasts",
+                json={"scope": "building", "forecast_date": fdate},
+            )
+            assert r_fut.status_code == 200
+            fj = r_fut.json()
+            assert fj["forecast_date"] == fdate
+            assert fj["date_category"] == "future_forecast"
+            assert fj["has_actuals"] is False
+            assert fj["days_beyond_dataset"] == exp_days
+            assert fj["horizon_tier"] == exp_tier
+            assert fj["status_message"] == (
+                "Actual electricity readings are not yet available for this date."
+            )
+            assert fj["mae_kw"] is None and fj["wape_pct"] is None and fj["r2_score"] is None
+            assert fj["actual_peak_kw"] is None
+            assert len(fj["predictions"]) == 24
+            assert all(
+                p["timestamp"].startswith(fdate)
+                and p["predicted_kw"] >= 10.0
+                and p["actual_kw"] is None
+                for p in fj["predictions"]
+            )
+            assert fj["predicted_daily_kwh"] > 0.0
+            assert len(fj["multi_horizon_eval"]) == 3
+
+        # Individual flat forecasting in 2026 & 2027
+        for fdate in ("2026-12-10", "2027-01-15"):
+            r_flat = client.post(
+                "/api/v1/final/forecasts",
+                json={"scope": "flat", "target_id": "305", "forecast_date": fdate},
+            )
+            assert r_flat.status_code == 200
+            flj = r_flat.json()
+            assert flj["scope"] == "flat"
+            assert flj["target_id"] == "305"
+            assert flj["forecast_date"] == fdate
+            assert flj["has_actuals"] is False
+            assert len(flj["predictions"]) == 24
+            assert all(
+                p["predicted_kw"] >= 0.05 and p["actual_kw"] is None for p in flj["predictions"]
+            )
+
+        # Future peak optimization + future PDF export
+        r_opt_fut = client.post("/api/v1/final/optimize", json={"forecast_date": "2026-12-10"})
+        assert r_opt_fut.status_code == 200
+        oj = r_opt_fut.json()
+        assert oj["forecast_date"] == "2026-12-10"
+        assert oj["uses_simulated_future_schedules"] is True
+        assert oj["is_valid"] is True
+        assert oj["energy_conserved"] is True
+        assert oj["optimized_peak_kw"] <= oj["original_peak_kw"]
+
+        r_pdf_fut = client.get(
+            "/api/v1/final/reports/demand-forecast.pdf?scope=building&forecast_date=2026-12-10"
+        )
+        assert r_pdf_fut.status_code == 200
+        assert r_pdf_fut.content[:4] == b"%PDF"
+
+        # Invalid out-of-range date rejected cleanly
+        r_bad = client.post(
+            "/api/v1/final/forecasts",
+            json={"scope": "building", "forecast_date": "2023-01-01"},
+        )
+        assert r_bad.status_code == 400

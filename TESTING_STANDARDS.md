@@ -1,4 +1,3 @@
-
 # GRIDSMART — UNIVERSAL TESTING PRD
 
 Act as an independent senior QA engineer and software auditor.
@@ -44,7 +43,7 @@ Produce a testing report containing:
 - Fixes applied.
 - Test execution commands.
 - Remaining limitations.
-- Final module status: PASS, FAIL or BLOCKED.
+- Final module status: PASS, FAIL or .
 
 Save test reports inside reports/testing/.
 

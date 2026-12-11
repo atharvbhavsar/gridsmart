@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Activity, Clock, Download, Play, TrendingUp, Zap } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { CalendarClock, Download, Info, Play } from "lucide-react";
 import {
   CartesianGrid,
   Legend,
@@ -18,45 +18,63 @@ import {
   Card,
   INPUT_CLS,
   KpiCard,
+  MetricStrip,
   PageHeader,
   PrimaryButton,
   SecondaryButton,
   SecondaryLink,
   SectionHeader,
 } from "../../components/ui/DesignSystem";
+import { useGlobalDate } from "../../context/GlobalDateContext";
 
 export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string) => void }) {
+  const { selectedDate: forecastDate, setSelectedDate: setForecastDate } = useGlobalDate();
   const [scope, setScope] = useState<"building" | "flat">("building");
   const [flatNo, setFlatNo] = useState("305");
-  const [forecastDate, setForecastDate] = useState("2026-05-15");
   const [data, setData] = useState<FinalForecastResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const requestSeqRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   const runForecast = async (
     nextScope = scope,
     nextFlat = flatNo,
     nextDate = forecastDate
   ) => {
+    const seq = ++requestSeqRef.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     setLoading(true);
     setError(null);
+    setData(null);
     try {
-      const res = await finalApi.generateForecast({
-        scope: nextScope,
-        target_id: nextScope === "flat" ? nextFlat : null,
-        forecast_date: nextDate,
-      });
+      const res = await finalApi.generateForecast(
+        {
+          scope: nextScope,
+          target_id: nextScope === "flat" ? nextFlat : null,
+          forecast_date: nextDate,
+        },
+        controller.signal
+      );
+      if (seq !== requestSeqRef.current) return;
       setData(res);
     } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (seq !== requestSeqRef.current) return;
       setError(err instanceof Error ? err.message : "Forecast generation failed.");
     } finally {
-      setLoading(false);
+      if (seq === requestSeqRef.current) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    void runForecast("building", "305", "2026-05-15");
-  }, []);
+    void runForecast(scope, flatNo, forecastDate);
+  }, [forecastDate]);
 
   const actPeakPt =
     data?.has_actuals && data.actual_peak_hour
@@ -75,9 +93,9 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
           <div className="flex flex-wrap items-center gap-3">
             <SecondaryLink
               href={finalApi.demandForecastPdfUrl({
-                scope,
-                target_id: scope === "flat" ? flatNo : null,
-                forecast_date: forecastDate,
+                scope: data?.scope ?? scope,
+                target_id: (data?.scope ?? scope) === "flat" ? (data?.target_id ?? flatNo) : null,
+                forecast_date: data?.forecast_date ?? forecastDate,
               })}
               download
             >
@@ -124,7 +142,7 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
               type="date"
               value={forecastDate}
               min="2024-01-08"
-              max="2026-06-01"
+              max="2028-12-31"
               onChange={(e) => setForecastDate(e.target.value)}
               className={`mt-1.5 ${INPUT_CLS}`}
             />
@@ -134,87 +152,128 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
             <Play className="h-[18px] w-[18px]" />
             Predict Next 24 Hours
           </PrimaryButton>
-
-          <SecondaryButton
-            onClick={() => {
-              setForecastDate("2026-06-01");
-              void runForecast(scope, flatNo, "2026-06-01");
-            }}
-          >
-            June 1, 2026 (Future Mode)
-          </SecondaryButton>
         </div>
       </Card>
 
       {error && <ErrorBanner title="Forecast error" message={error} />}
-      {loading && <LoadingState label="Generating 24-hour causal forecast..." />}
+      {loading && <LoadingState label={`Generating 24-hour causal forecast for ${forecastDate}...`} />}
 
-      {data && (
+      {!loading && data && data.forecast_date !== forecastDate && (
+        <div className="rounded-[8px] border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-[13px] text-[#92400E]">
+          Forecast results for <strong>{forecastDate}</strong> are not yet loaded. Click{" "}
+          <strong>Predict Next 24 Hours</strong> to generate predictions for this date.
+        </div>
+      )}
+
+      {data && data.forecast_date === forecastDate && (
         <>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#E2E8F0] bg-white px-4 py-2.5 text-[13px] text-[#334155]">
             <span>
               <strong>{data.target_id}</strong> · Forecast Date: <strong>{data.forecast_date}</strong>
+              {typeof data.days_beyond_dataset === "number" && data.days_beyond_dataset > 0 && (
+                <span className="ml-2 text-[#64748B]">
+                  ({data.days_beyond_dataset} day(s) beyond {data.last_historical_date ?? "2026-05-31"})
+                </span>
+              )}
             </span>
-            <span className="rounded-[6px] border border-[#BAE6FD] bg-[#E0F2FE] px-2.5 py-0.5 text-[12px] font-semibold text-[#075985]">
-              {data.date_category === "held_out_test"
-                ? "Held-Out Test Period"
-                : data.date_category === "future_forecast"
-                ? "Future Forecast (No Actuals Yet)"
-                : "Historical Period"}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {data.horizon_tier && data.horizon_tier !== "historical" && (
+                <span className="rounded-[6px] border border-[#FDE68A] bg-[#FFFBEB] px-2.5 py-0.5 text-[12px] font-semibold text-[#92400E]">
+                  {data.horizon_tier === "short_term"
+                    ? "Short-Term Horizon (1–7d)"
+                    : data.horizon_tier === "medium_term"
+                    ? "Medium-Term Horizon (8–30d)"
+                    : "Long-Term Horizon (>30d)"}
+                </span>
+              )}
+              <span className="rounded-md bg-[#0A3D6B] px-2.5 py-0.5 text-[11.5px] font-medium text-white">
+                {data.date_category === "held_out_test"
+                  ? "Historical Evaluation Mode (Held-Out Test)"
+                  : data.date_category === "future_forecast"
+                  ? "Future Forecasting Mode"
+                  : "Historical Evaluation Mode"}
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              label="Predicted Peak Demand"
-              value={`${data.predicted_peak_kw.toFixed(2)} kW`}
-              subtext={`Expected peak time: ${data.predicted_peak_hour}`}
-              icon={Zap}
+          {!data.has_actuals && (
+            <div className="flex items-start gap-3 rounded-[8px] border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-3 text-[13px] text-[#075985]">
+              <Info className="mt-0.5 h-4 w-4 shrink-0" />
+              <div>
+                <p className="font-semibold">
+                  {data.status_message ?? "Actual electricity readings are not yet available for this date."}
+                </p>
+                <p className="mt-0.5 text-[12px] text-[#334155]">
+                  {data.reliability_note ??
+                    "Predictions are generated recursively from the last historical observation (2026-05-31). Uncertainty increases for distant future dates."}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {data.has_actuals ? (
+            <MetricStrip
+              items={[
+                {
+                  label: "Predicted Peak Demand",
+                  value: `${data.predicted_peak_kw.toFixed(2)} kW`,
+                  rightNote: `@ ${data.predicted_peak_hour}`,
+                  tone: "primary",
+                },
+                {
+                  label: "Actual Peak Demand",
+                  value:
+                    data.actual_peak_kw !== null
+                      ? `${data.actual_peak_kw.toFixed(2)} kW`
+                      : "N/A",
+                  rightNote: data.actual_peak_hour ? `@ ${data.actual_peak_hour}` : undefined,
+                  tone: "neutral",
+                },
+                {
+                  label: "24-Hour Accuracy",
+                  value: data.wape_pct !== null ? `${data.wape_pct.toFixed(2)}% WAPE` : "—",
+                  rightNote: `R² ${data.r2_score?.toFixed(4) ?? "-"} · MAE ${data.mae_kw?.toFixed(1) ?? "-"} kW`,
+                  tone: "success",
+                },
+              ]}
             />
-            <KpiCard
-              label="Actual Peak Demand"
-              value={data.actual_peak_kw !== null ? `${data.actual_peak_kw.toFixed(2)} kW` : "Not Available Yet"}
-              subtext={
-                data.actual_peak_hour
-                  ? `Observed peak time: ${data.actual_peak_hour}`
-                  : "Beyond dataset end date (2026-05-31)"
-              }
-              icon={Clock}
-            />
-            <KpiCard
-              label="Peak Magnitude & Timing Diff"
-              value={
-                data.peak_magnitude_diff_kw !== null
-                  ? `${data.peak_magnitude_diff_kw >= 0 ? "+" : ""}${data.peak_magnitude_diff_kw.toFixed(2)} kW`
-                  : "Future Horizon"
-              }
-              subtext={
-                data.peak_timing_diff_hours !== null
-                  ? `Timing difference: ${data.peak_timing_diff_hours} hour(s)`
-                  : "Predicted peak only"
-              }
-              icon={TrendingUp}
-            />
-            <KpiCard
-              label="24-Hour Accuracy (WAPE / R²)"
-              value={data.wape_pct !== null ? `${data.wape_pct.toFixed(2)}% WAPE` : "Future Mode"}
-              subtext={
-                data.rmse_kw !== null
-                  ? `MAE: ${data.mae_kw?.toFixed(2)} kW · RMSE: ${data.rmse_kw.toFixed(2)} kW · MAPE: ${data.mape_pct?.toFixed(2) ?? "-"}% · R²: ${data.r2_score?.toFixed(4) ?? "-"}`
-                  : "Actuals unavailable for future date"
-              }
-              icon={Activity}
-              tone={data.wape_pct !== null ? "success" : "default"}
-            />
-          </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <KpiCard
+                label="Predicted Peak Demand"
+                value={`${data.predicted_peak_kw.toFixed(2)} kW`}
+                subtext={`Expected peak time: ${data.predicted_peak_hour}`}
+                icon={Play}
+                tone="primary"
+              />
+              <KpiCard
+                label="Predicted Daily Energy"
+                value={`${(
+                  data.predicted_daily_kwh ??
+                  data.predictions.reduce((acc, p) => acc + p.predicted_kw, 0)
+                ).toFixed(2)} kWh`}
+                subtext={`24 hourly predictions for ${data.forecast_date}`}
+              />
+              <KpiCard
+                label="Distance Beyond Historical Data"
+                value={`+${data.days_beyond_dataset ?? 1} Day(s)`}
+                subtext={`Last historical observation: ${data.last_historical_date ?? "2026-05-31"}`}
+                icon={CalendarClock}
+              />
+            </div>
+          )}
 
           <Card>
             <SectionHeader
-              title={`Actual vs Predicted 24-Hour Electricity Demand — ${data.target_id} (${data.forecast_date})`}
+              title={
+                data.has_actuals
+                  ? `Actual vs Predicted 24-Hour Electricity Demand — ${data.target_id} (${data.forecast_date})`
+                  : `Predicted 24-Hour Electricity Demand — ${data.target_id} (${data.forecast_date})`
+              }
               subtitle={
                 data.has_actuals
                   ? "Dark blue solid line shows actual consumption; green dashed line shows causal 24h prediction on the exact same hourly timestamps."
-                  : "Future Forecast Mode: Displays predicted 24-hour demand and predicted peak (no fake actuals generated)."
+                  : "Future Forecasting Mode: Displays recursive 24-hour predicted demand and expected peak (actuals unavailable for this date)."
               }
             />
             <div className="mt-4 h-80 w-full">
@@ -230,8 +289,8 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
                       type="monotone"
                       dataKey="actual_kw"
                       name="Actual Demand (kW)"
-                      stroke="#075985"
-                      strokeWidth={2.5}
+                      stroke="#0A3D6B"
+                      strokeWidth={2.25}
                       dot={{ r: 2 }}
                     />
                   )}
@@ -239,8 +298,8 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
                     type="monotone"
                     dataKey="predicted_kw"
                     name="Predicted Demand (kW)"
-                    stroke="#059669"
-                    strokeWidth={2.5}
+                    stroke="#16A34A"
+                    strokeWidth={2.25}
                     strokeDasharray="6 4"
                     dot={{ r: 2 }}
                   />
@@ -296,6 +355,53 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
               </ResponsiveContainer>
             </div>
           </Card>
+
+          {!data.has_actuals && data.multi_horizon_eval && data.multi_horizon_eval.length > 0 && (
+            <Card>
+              <SectionHeader
+                title="Historical Model Reliability Reference (Held-Out Test Split — Not Future Accuracy)"
+                subtitle="Recursive multi-step accuracy measured on historical held-out test windows. Long-term future dates carry higher uncertainty than short-term horizons."
+              />
+              <div className="mt-3 overflow-x-auto rounded-[8px] border border-[#E2E8F0]">
+                <table className="w-full text-left text-[13px]">
+                  <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[12px] font-semibold text-[#64748B]">
+                    <tr>
+                      <th className="px-4 py-2">Evaluated Horizon</th>
+                      <th className="px-4 py-2 text-right">Test Windows</th>
+                      <th className="px-4 py-2 text-right">MAE (kW)</th>
+                      <th className="px-4 py-2 text-right">RMSE (kW)</th>
+                      <th className="px-4 py-2 text-right">WAPE (%)</th>
+                      <th className="px-4 py-2 text-right">R²</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0] bg-white">
+                    {data.multi_horizon_eval.map((row) => (
+                      <tr key={row.horizon_days}>
+                        <td className="px-4 py-2 font-medium text-[#0F172A]">
+                          {row.horizon_days}-Day Recursive
+                        </td>
+                        <td className="px-4 py-2 text-right tabular-nums text-[#475569]">
+                          {row.windows}
+                        </td>
+                        <td className="px-4 py-2 text-right tabular-nums text-[#0F172A]">
+                          {row.mae_kw.toFixed(2)}
+                        </td>
+                        <td className="px-4 py-2 text-right tabular-nums text-[#0F172A]">
+                          {row.rmse_kw.toFixed(2)}
+                        </td>
+                        <td className="px-4 py-2 text-right tabular-nums text-[#075985]">
+                          {row.wape_pct.toFixed(2)}%
+                        </td>
+                        <td className="px-4 py-2 text-right tabular-nums text-[#059669]">
+                          {row.r2_score !== null ? row.r2_score.toFixed(4) : "—"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          )}
 
           <details className="rounded-[10px] border border-[#E2E8F0] bg-white p-5">
             <summary className="cursor-pointer text-[14px] font-semibold text-[#0F172A]">

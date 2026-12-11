@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  CheckCircle2,
   Download,
   Mail,
   Pause,
@@ -10,7 +9,6 @@ import {
   SkipBack,
   SkipForward,
   Sliders,
-  Zap,
 } from "lucide-react";
 import {
   CartesianGrid,
@@ -33,19 +31,20 @@ import { ErrorBanner, LoadingState } from "../../components/StatePanel";
 import {
   Card,
   INPUT_CLS,
-  KpiCard,
+  MetricStrip,
   PageHeader,
   PrimaryButton,
   SecondaryButton,
   SecondaryLink,
   SectionHeader,
 } from "../../components/ui/DesignSystem";
+import { useGlobalDate } from "../../context/GlobalDateContext";
 
 const CATEGORIES = ["Washing Machine", "Water Heater", "Dishwasher", "EV Charger"];
 const HOURS_24 = Array.from({ length: 24 }, (_, h) => h);
 
 export function FinalOptimizationPage() {
-  const [forecastDate, setForecastDate] = useState("2026-05-15");
+  const { selectedDate: forecastDate, setSelectedDate: setForecastDate } = useGlobalDate();
   const [flexLevel, setFlexLevel] = useState<"default" | "low" | "medium" | "high" | "custom">("default");
   const [customFlexPct, setCustomFlexPct] = useState("12");
   const [selectedCats, setSelectedCats] = useState<string[]>(CATEGORIES);
@@ -68,19 +67,31 @@ export function FinalOptimizationPage() {
   const [confirmSendOpen, setConfirmSendOpen] = useState(false);
   const [emailSending, setEmailSending] = useState(false);
   const [emailResult, setEmailResult] = useState<SendAllEmailResponse | null>(null);
+  const optSeqRef = useRef(0);
+  const optAbortRef = useRef<AbortController | null>(null);
 
   const runOpt = async () => {
+    const seq = ++optSeqRef.current;
+    optAbortRef.current?.abort();
+    const controller = new AbortController();
+    optAbortRef.current = controller;
+
     setLoading(true);
     setError(null);
+    setResult(null);
     setIsPlaying(false);
     setEmailResult(null);
     try {
-      const res = await finalApi.optimize({
-        forecast_date: forecastDate,
-        allowed_categories: selectedCats,
-        flexibility_level: flexLevel,
-        custom_flexibility_pct: flexLevel === "custom" ? Number(customFlexPct) || 10 : null,
-      });
+      const res = await finalApi.optimize(
+        {
+          forecast_date: forecastDate,
+          allowed_categories: selectedCats,
+          flexibility_level: flexLevel,
+          custom_flexibility_pct: flexLevel === "custom" ? Number(customFlexPct) || 10 : null,
+        },
+        controller.signal
+      );
+      if (seq !== optSeqRef.current) return;
       setResult(res);
       setAnimStep(0);
       const firstShifted = res.device_recommendations.find((r) => r.was_shifted) ?? res.device_recommendations[0];
@@ -88,18 +99,23 @@ export function FinalOptimizationPage() {
         setSimFlat(firstShifted.flat_number);
       }
       const prev = await finalApi.previewAllEmails();
+      if (seq !== optSeqRef.current) return;
       setEmailPreview(prev);
       setFlatAssignments(prev.flat_assignments || {});
     } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (seq !== optSeqRef.current) return;
       setError(err instanceof Error ? err.message : "MILP peak optimization failed.");
     } finally {
-      setLoading(false);
+      if (seq === optSeqRef.current) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
     void runOpt();
-  }, []);
+  }, [forecastDate]);
 
   const shiftedBatches = useMemo(() => {
     if (!result) return [];
@@ -253,7 +269,7 @@ export function FinalOptimizationPage() {
               type="date"
               value={forecastDate}
               min="2024-01-08"
-              max="2026-06-01"
+              max="2028-12-31"
               onChange={(e) => setForecastDate(e.target.value)}
               className={`mt-1.5 ${INPUT_CLS}`}
             />
@@ -277,10 +293,10 @@ export function FinalOptimizationPage() {
                   key={opt.id}
                   type="button"
                   onClick={() => setFlexLevel(opt.id)}
-                  className={`h-[42px] rounded-[8px] border px-3.5 text-[13px] font-semibold transition-colors duration-150 ${
+                  className={`h-[40px] rounded-lg border px-3.5 text-[13px] font-medium transition-colors duration-150 ${
                     flexLevel === opt.id
-                      ? "border-[#0369A1] bg-[#E0F2FE] text-[#075985]"
-                      : "border-[#E2E8F0] bg-white text-[#334155] hover:bg-[#F4F7FB]"
+                      ? "border-[#0A3D6B] bg-[#0A3D6B] text-white"
+                      : "border-[#E2E8F0] bg-white text-[#334155] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   {opt.label}
@@ -318,10 +334,10 @@ export function FinalOptimizationPage() {
                 key={c}
                 type="button"
                 onClick={() => toggleCat(c)}
-                className={`h-[42px] rounded-[8px] border px-3.5 font-semibold transition-colors duration-150 ${
+                className={`h-[40px] rounded-lg border px-3.5 font-medium transition-colors duration-150 ${
                   selectedCats.includes(c)
-                    ? "border-[#0369A1] bg-[#E0F2FE] text-[#075985]"
-                    : "border-[#E2E8F0] bg-white text-[#64748B] hover:bg-[#F4F7FB]"
+                    ? "border-[#0A3D6B] bg-[#EFF6FF] text-[#0A3D6B]"
+                    : "border-[#E2E8F0] bg-white text-[#64748B] hover:bg-[#F8FAFC]"
                 }`}
               >
                 {c}
@@ -335,39 +351,55 @@ export function FinalOptimizationPage() {
       </Card>
 
       {error && <ErrorBanner title="Optimization error" message={error} />}
-      {loading && <LoadingState label="Solving 200-flat MILP peak minimization with HiGHS..." />}
+      {loading && (
+        <LoadingState
+          label={`Solving 200-flat MILP peak minimization for ${forecastDate} with HiGHS...`}
+        />
+      )}
 
-      {result && animState && (
+      {!loading && result && result.forecast_date !== forecastDate && (
+        <div className="rounded-[8px] border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-[13px] text-[#92400E]">
+          Optimization results for <strong>{forecastDate}</strong> are not yet loaded. Click{" "}
+          <strong>Optimize Peak Demand</strong> to run MILP optimization for this date.
+        </div>
+      )}
+
+      {result && result.forecast_date === forecastDate && animState && (
         <>
-          {/* Pure Peak & Energy KPIs (Peak Reduction % Prominent, Zero Currency) */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              label="Peak Demand Reduction"
-              value={`${result.peak_reduction_pct.toFixed(2)}%`}
-              subtext={`Shaved ${result.peak_reduction_kw.toFixed(2)} kW at peak hour`}
-              icon={CheckCircle2}
-              tone={result.is_valid ? "success" : "danger"}
-            />
-            <KpiCard
-              label="Original Building Peak"
-              value={`${result.original_peak_kw.toFixed(2)} kW`}
-              subtext={`Energy before: ${result.total_energy_before_kwh.toLocaleString()} kWh`}
-              icon={Zap}
-            />
-            <KpiCard
-              label="Optimized Building Peak"
-              value={`${result.optimized_peak_kw.toFixed(2)} kW`}
-              subtext={`Energy after: ${result.total_energy_after_kwh.toLocaleString()} kWh (${result.energy_conserved ? "100% Conserved" : "Check"})`}
-              icon={CheckCircle2}
-              tone={result.is_valid ? "success" : "danger"}
-            />
-            <KpiCard
-              label="Rescheduled Appliances"
-              value={`${result.appliances_rescheduled} Shifted`}
-              subtext={`${result.flats_with_schedule_changes} affected flats · ${result.flexibility_share_pct}% flexible share`}
-              icon={Sliders}
-            />
-          </div>
+          {result.uses_simulated_future_schedules && (
+            <div className="rounded-[8px] border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5 text-[13px] text-[#075985]">
+              <strong>Future Forecast Optimization ({result.forecast_date}):</strong> Using recursive ML demand predictions (+{result.forecast_days_beyond_dataset ?? 1} day(s) beyond 2026-05-31) with simulated flexible appliance schedules. No actual future meter readings required.
+            </div>
+          )}
+          {/* Pure Peak & Energy KPIs (Stitch Hairline Metric Strip) */}
+          <MetricStrip
+            items={[
+              {
+                label: "Original Building Peak",
+                value: `${result.original_peak_kw.toFixed(2)} kW`,
+                rightNote: `${result.total_energy_before_kwh.toLocaleString()} kWh`,
+                tone: "primary",
+              },
+              {
+                label: "Optimized Building Peak",
+                value: `${result.optimized_peak_kw.toFixed(2)} kW`,
+                rightNote: result.energy_conserved ? "100% Conserved" : "Check",
+                tone: result.is_valid ? "neutral" : "critical",
+              },
+              {
+                label: "Peak Demand Reduction",
+                value: `${result.peak_reduction_pct.toFixed(2)}%`,
+                rightNote: `-${result.peak_reduction_kw.toFixed(2)} kW`,
+                tone: result.is_valid ? "success" : "critical",
+              },
+              {
+                label: "Rescheduled Appliances",
+                value: `${result.appliances_rescheduled} Shifted`,
+                rightNote: `${result.flats_with_schedule_changes} flats`,
+                tone: "neutral",
+              },
+            ]}
+          />
 
           {/* Animated Flat-Level Load-Shifting Simulation + Mini 20x10 Grid */}
           <Card>

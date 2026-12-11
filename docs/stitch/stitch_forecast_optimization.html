@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GridSmart — GreenView Residency | Demand Forecasting &amp; Peak Optimization</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#a2c9ff",
+            "on-primary-container": "#81a9dd",
+            "on-secondary-fixed-variant": "#005320",
+            "on-tertiary-fixed-variant": "#5f411b",
+            "on-secondary-container": "#007230",
+            "tertiary-fixed": "#ffddba",
+            "outline-variant": "#c3c6d0",
+            "tertiary": "#392100",
+            "on-primary-fixed-variant": "#1c4877",
+            "surface": "#f8f9ff",
+            "surface-container": "#e5eeff",
+            "surface-variant": "#d3e4fe",
+            "surface-bright": "#f8f9ff",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#62df7d",
+            "surface-container-high": "#dce9ff",
+            "primary-container": "#0a3d6b",
+            "tertiary-fixed-dim": "#ebbf8e",
+            "on-secondary-fixed": "#002109",
+            "on-error": "#ffffff",
+            "background": "#f8f9ff",
+            "tertiary-container": "#533611",
+            "on-tertiary-container": "#c89f71",
+            "secondary-fixed": "#7ffc97",
+            "secondary-container": "#7cf994",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "primary": "#00274a",
+            "on-primary-fixed": "#001c38",
+            "surface-container-highest": "#d3e4fe",
+            "on-background": "#0b1c30",
+            "surface-container-low": "#eff4ff",
+            "inverse-surface": "#213145",
+            "on-surface": "#0b1c30",
+            "on-surface-variant": "#42474f",
+            "surface-dim": "#cbdbf5",
+            "inverse-primary": "#a2c9ff",
+            "on-tertiary": "#ffffff",
+            "surface-tint": "#376090",
+            "secondary": "#006e2d",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d3e4ff",
+            "on-tertiary-fixed": "#2b1700",
+            "on-error-container": "#93000a",
+            "outline": "#737780",
+            "on-primary": "#ffffff",
+            "inverse-on-surface": "#eaf1ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "metric-sm": [
+              "JetBrains Mono"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "metric-md": [
+              "JetBrains Mono"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "metric-lg": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "metric-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "metric-md": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "metric-lg": [
+              "28px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top h-14 flex justify-between items-center w-full px-6 shrink-0 z-30">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-size: 18px;">bolt</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary dark:text-inverse-primary tracking-tight">GridSmart</span>
+</div>
+<div class="hidden md:flex items-center gap-2 pl-4 border-l border-outline-variant">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 px-2 py-1 rounded" href="#">GreenView Residency</a>
+<span class="text-outline-variant font-label-md text-label-md">/</span>
+<a class="font-label-md text-label-md text-primary dark:text-inverse-primary font-semibold px-2 py-1 rounded" href="#">Demand Forecasting</a>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-md text-label-md transition-colors duration-150" id="horizon-btn" type="button">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="calendar_today" style="font-size: 16px;">calendar_today</span>
+<span id="horizon-label">Today · 24h Horizon</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more" style="font-size: 16px;">expand_more</span>
+</button>
+<div class="flex items-center gap-1">
+<button aria-label="notifications" class="p-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</button>
+<button aria-label="settings" class="p-2 rounded-lg text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="pl-2 border-l border-outline-variant flex items-center">
+<img alt="Operator profile avatar" class="w-8 h-8 rounded-lg object-cover border border-outline-variant" data-alt="Minimalist corporate headshot portrait of a senior energy grid operations engineer in smart casual attire against a clean, bright neutral light-gray studio background. Crisp natural lighting, calm authoritative expression, high-resolution modern enterprise aesthetic matching a clean white and deep navy user interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHBTkYSYhZXKc-Dc2gx_yMNTdSHkwOBWr_PtAsswgkQoPo6iqLbPwpBY8YemV2j80rnNFuZjmHNhJytHF6pD1cLoG12wRCPi-7mWH-JfIQDU87yW4SFqPDOz4e4fNzifK6AdLez6HuSHwz58GvVj1H08WIST1xNtK8Fb6d3lMhFfvBWiT2KmBDqao6cKiCJ0OP1Opt3uvmfuVhQSwLWIUfI31Ano6S7f3gyE9CclJHduroy7filgVoGm1F-RZAhKg"/>
+</div>
+</div>
+</header>
+<!-- Main Shell -->
+<div class="flex flex-1 min-h-0">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline docked left w-60 h-full flex-col justify-between px-3 py-4 shrink-0">
+<div class="space-y-6">
+<!-- Site Header -->
+<div class="flex items-center gap-3 px-2 py-2 rounded-lg bg-surface-container-low border border-outline-variant">
+<img alt="GreenView Residency emblem" class="w-9 h-9 rounded-lg object-cover border border-outline-variant shrink-0" data-alt="Architectural minimalist emblem of a modern sustainable residential apartment complex with clean geometric lines, solar roof accents, and subtle deep navy and emerald green tones on a crisp white background. Flat vector-inspired corporate aesthetic with high clarity and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbMv_MUKq_6KD050hZOeXFdbJh2XUY06FbzxG7OApsQOSiJDpRoqh8dk248Vy8832qSupCWzOBSvhj3p0-axRlRr09AiyfmaWgL68iE2-VOnpxTEfKzAHxqazZ20zNizdUGDtnKyiFxh5vNyErKpVyCgG208_uBvFYxSmjHFTwkRJVJxtLQ6zkDpim89g1OjGxIm9SbX9OVWBmF6ediG3VrLrBgeIHAIad2FkOVOSk7oWOJDQgzS_hQID23JLXTpw"/>
+<div class="min-w-0">
+<div class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface truncate">GreenView Residency</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">200 Residential Flats</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Primary Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary rounded-lg font-label-md text-label-md transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span>Demand Forecasting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span>Peak Optimization</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Appliance Schedules</span>
+</a>
+</nav>
+</div>
+<!-- Footer Status Card -->
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1; font-size: 18px;">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface tracking-wide">SOLVER ONLINE</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 bg-surface p-4 md:p-6 overflow-x-hidden">
+<div class="max-w-7xl mx-auto space-y-5">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Demand Forecasting &amp; Peak Optimization</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">24-hour load profile, automated peak shaving, and residential appliance dispatch schedule.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors duration-150" id="run-opt-btn" type="button">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-size: 18px;">play_arrow</span>
+<span id="run-opt-text">Run Optimization</span>
+</button>
+</div>
+</div>
+<!-- 3 Hairline Summary Metrics -->
+<section class="grid grid-cols-1 md:grid-cols-3 bg-surface-container-lowest border border-outline-variant rounded-lg divide-y md:divide-y-0 md:divide-x divide-outline-variant">
+<div class="p-4 flex flex-col justify-between gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Predicted Peak</span>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums">523.80 kW</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">19:00–20:00</span>
+</div>
+</div>
+<div class="p-4 flex flex-col justify-between gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Optimized Peak</span>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums">319.07 kW</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">21:00–22:00</span>
+</div>
+</div>
+<div class="p-4 flex flex-col justify-between gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Reduction</span>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-metric-lg text-metric-lg text-secondary tabular-nums">39.09%</span>
+<span class="font-metric-sm text-metric-sm text-secondary tabular-nums">-204.73 kW</span>
+</div>
+</div>
+</section>
+<!-- Dual-Line 24-Hour Demand Comparison Chart -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 md:p-5">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">24-Hour Demand Comparison</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hourly aggregate kW load across 200 residential flats (00:00 – 23:00)</p>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2">
+<span class="w-4 h-0.5 border-t-2 border-dashed border-primary-container inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Predicted Baseline (kW)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-4 h-0.5 bg-secondary inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface">Optimized Load (kW)</span>
+</div>
+</div>
+</div>
+<!-- SVG Chart -->
+<div class="w-full overflow-x-auto">
+<div class="min-w-[680px]">
+<svg aria-label="24-hour demand comparison line chart" class="w-full h-auto" role="img" viewbox="0 0 840 280">
+<!-- Horizontal Gridlines & Y-axis Labels -->
+<g class="stroke-outline-variant" stroke-width="1">
+<line stroke-dasharray="2 3" x1="56" x2="820" y1="24" y2="24"></line>
+<line stroke-dasharray="2 3" x1="56" x2="820" y1="68" y2="68"></line>
+<line stroke-dasharray="2 3" x1="56" x2="820" y1="112" y2="112"></line>
+<line stroke-dasharray="2 3" x1="56" x2="820" y1="156" y2="156"></line>
+<line stroke-dasharray="2 3" x1="56" x2="820" y1="200" y2="200"></line>
+<line x1="56" x2="820" y1="244" y2="244"></line>
+</g>
+<!-- Y-Axis Labels -->
+<g class="fill-on-surface-variant font-metric-sm" font-size="11" text-anchor="end">
+<text x="48" y="28">600</text>
+<text x="48" y="72">480</text>
+<text x="48" y="116">360</text>
+<text x="48" y="160">240</text>
+<text x="48" y="204">120</text>
+<text x="48" y="248">0 kW</text>
+</g>
+<!-- X-Axis Labels (00:00 to 23:00) -->
+<g class="fill-on-surface-variant font-metric-sm" font-size="11" text-anchor="middle">
+<text x="56" y="264">00:00</text>
+<text x="155" y="264">03:00</text>
+<text x="255" y="264">06:00</text>
+<text x="355" y="264">09:00</text>
+<text x="454" y="264">12:00</text>
+<text x="554" y="264">15:00</text>
+<text x="654" y="264">18:00</text>
+<text x="753" y="264">21:00</text>
+<text x="820" y="264">23:00</text>
+</g>
+<!-- Predicted Baseline (kW) Dashed Line -->
+<polyline fill="none" points="56,196 89,202 122,206 155,204 189,198 222,184 255,156 288,132 322,126 355,134 388,142 421,148 454,144 488,138 521,130 554,116 587,94 621,68 654,54 687,52 720,64 753,88 787,128 820,168" stroke="#0a3d6b" stroke-dasharray="5 4" stroke-width="2"></polyline>
+<!-- Optimized Load (kW) Solid Emerald Line -->
+<polyline fill="none" points="56,162 89,158 122,154 155,156 189,164 222,168 255,154 288,146 322,142 355,146 388,148 421,146 454,142 488,140 521,138 554,136 587,132 621,130 654,128 687,127 720,127 753,129 787,140 820,156" stroke="#006e2d" stroke-width="2.5"></polyline>
+<!-- Peak Callout: Predicted 523.80 kW at 19:00 (x=687, y=52) -->
+<circle cx="687" cy="52" fill="#0a3d6b" r="4" stroke="#ffffff" stroke-width="1.5"></circle>
+<g transform="translate(612, 22)">
+<rect fill="#ffffff" height="22" rx="4" stroke="#c3c6d0" stroke-width="1" width="114" x="0" y="0"></rect>
+<text class="font-metric-sm" fill="#0b1c30" font-size="11" font-weight="600" text-anchor="middle" x="57" y="14.5">Peak: 523.80 kW</text>
+</g>
+<!-- Peak Callout: Optimized 319.07 kW at 21:00 (x=753, y=127) -->
+<circle cx="720" cy="127" fill="#006e2d" r="4" stroke="#ffffff" stroke-width="1.5"></circle>
+<g transform="translate(664, 140)">
+<rect fill="#ffffff" height="22" rx="4" stroke="#62df7d" stroke-width="1" width="118" x="0" y="0"></rect>
+<text class="font-metric-sm" fill="#006e2d" font-size="11" font-weight="600" text-anchor="middle" x="59" y="14.5">Opt: 319.07 kW</text>
+</g>
+</svg>
+</div>
+</div>
+</section>
+<!-- Structured Appliance Schedule Table -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-4 py-3.5 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Appliance Dispatch &amp; Load Shifting Schedule</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automated flexible load groups across GreenView Residency</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5 Active Load Groups</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant h-9">
+<th class="px-4 font-label-sm text-label-sm text-on-surface-variant font-medium">Appliance / Load Group</th>
+<th class="px-4 font-label-sm text-label-sm text-on-surface-variant font-medium">Flats / Units</th>
+<th class="px-4 font-label-sm text-label-sm text-on-surface-variant font-medium">Original Window</th>
+<th class="px-4 font-label-sm text-label-sm text-on-surface-variant font-medium">Optimized Window</th>
+<th class="px-4 font-label-sm text-label-sm text-on-surface-variant font-medium text-right">Load (kW)</th>
+<th class="px-4 font-label-sm text-label-sm text-on-surface-variant font-medium text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="h-10 hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="px-4 font-body-sm text-body-sm text-on-surface font-medium">EV Charging Banks (Level 2)</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">48 Bays</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">18:00 – 21:30</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums">01:00 – 04:30</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums text-right">112.40</td>
+<td class="px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary bg-tertiary-fixed/40 border border-tertiary-fixed-dim">Shifted</span>
+</td>
+</tr>
+<tr class="h-10 hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="px-4 font-body-sm text-body-sm text-on-surface font-medium">Heat Pump Water Heaters</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">200 Flats</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">18:30 – 20:30</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums">14:00 – 16:00</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums text-right">64.20</td>
+<td class="px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm text-secondary bg-secondary-container/30 border border-secondary-fixed-dim">Active</span>
+</td>
+</tr>
+<tr class="h-10 hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="px-4 font-body-sm text-body-sm text-on-surface font-medium">Common HVAC Chillers</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">4 Towers</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">17:30 – 21:00</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums">15:30 – 17:30</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums text-right">48.50</td>
+<td class="px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm text-secondary bg-secondary-container/30 border border-secondary-fixed-dim">Active</span>
+</td>
+</tr>
+<tr class="h-10 hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="px-4 font-body-sm text-body-sm text-on-surface font-medium">Laundry / Dryer Cycles</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">140 Units</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">19:00 – 21:00</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums">22:30 – 00:30</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums text-right">36.80</td>
+<td class="px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary bg-tertiary-fixed/40 border border-tertiary-fixed-dim">Scheduled</span>
+</td>
+</tr>
+<tr class="h-10 hover:bg-surface-container-low/60 transition-colors duration-150">
+<td class="px-4 font-body-sm text-body-sm text-on-surface font-medium">Basement Ventilation Fans</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">12 Zones</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">18:00 – 22:00</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums">02:00 – 05:00</td>
+<td class="px-4 font-metric-sm text-metric-sm text-on-surface tabular-nums text-right">14.60</td>
+<td class="px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary bg-tertiary-fixed/40 border border-tertiary-fixed-dim">Shifted</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    (function () {
+      const runBtn = document.getElementById('run-opt-btn');
+      const runText = document.getElementById('run-opt-text');
+      if (runBtn && runText) {
+        runBtn.addEventListener('click', function () {
+          runBtn.disabled = true;
+          runText.textContent = 'Solving...';
+          setTimeout(function () {
+            runText.textContent = 'Optimization Updated';
+            setTimeout(function () {
+              runText.textContent = 'Run Optimization';
+              runBtn.disabled = false;
+            }, 1400);
+          }, 600);
+        });
+      }
+
+      const horizonBtn = document.getElementById('horizon-btn');
+      const horizonLabel = document.getElementById('horizon-label');
+      const horizons = ['Today · 24h Horizon', 'Tomorrow · 24h Horizon', '7-Day Rolling'];
+      let idx = 0;
+      if (horizonBtn && horizonLabel) {
+        horizonBtn.addEventListener('click', function () {
+          idx = (idx + 1) % horizons.length;
+          horizonLabel.textContent = horizons[idx];
+        });
+      }
+    })();
+  </script>
+</body></html>

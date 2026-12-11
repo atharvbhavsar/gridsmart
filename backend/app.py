@@ -103,7 +103,7 @@ def create_app(
         allow_origins=cfg.server.cors_allowed_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "X-Request-ID", cfg.security.api_key_header],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID", cfg.security.api_key_header],
     )
     register_exception_handlers(app)
 

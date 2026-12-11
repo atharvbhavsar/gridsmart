@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Query
+import hmac
+import os
+
+from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import Response
 from pydantic import BaseModel
 
@@ -14,6 +17,37 @@ _svc = FinalBuildingService()
 
 def get_final_service() -> FinalBuildingService:
     return _svc
+
+
+def _get_optional_session(authorization: str | None = Header(default=None)) -> dict | None:
+    if not authorization:
+        return None
+    scheme, _, token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not token.strip():
+        return None
+    return _svc.auth_store.verify_session_token(token.strip())
+
+
+def _require_resident_session(
+    authorization: str | None = Header(default=None),
+) -> dict:
+    session = _get_optional_session(authorization)
+    if not session or session.get("role") != "resident" or not session.get("flat_id"):
+        raise HTTPException(status_code=401, detail="Resident authentication required.")
+    return session
+
+
+def _assert_flat_access(session: dict | None, flat_id_or_num: str) -> None:
+    if session and session.get("role") == "resident":
+        allowed = {
+            str(session.get("flat_id", "")).lower(),
+            str(session.get("flat_number", "")).lower(),
+        }
+        if flat_id_or_num.strip().lower() not in allowed:
+            raise HTTPException(
+                status_code=403,
+                detail="Access denied: residents can only view their own flat.",
+            )
 
 
 class FinalForecastRequest(BaseModel):
@@ -87,11 +121,52 @@ def flat_profile(
     flat_id: str,
     selected_date: str = Query(default="2026-05-15"),
     hour: int = Query(default=19, ge=0, le=23),
+    authorization: str | None = Header(default=None),
 ) -> dict:
+    session = _get_optional_session(authorization)
+    _assert_flat_access(session, flat_id)
     try:
         return _svc.get_flat_profile(flat_id, selected_date=selected_date, hour=hour)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.get("/resident/me/profile")
+def resident_my_profile(
+    selected_date: str = Query(default="2026-05-15"),
+    hour: int = Query(default=19, ge=0, le=23),
+    authorization: str | None = Header(default=None),
+) -> dict:
+    session = _require_resident_session(authorization)
+    try:
+        return _svc.get_flat_profile(
+            str(session["flat_id"]), selected_date=selected_date, hour=hour
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.get("/resident/me/report.pdf")
+def resident_my_report_pdf(
+    forecast_date: str = Query(default="2026-05-15"),
+    authorization: str | None = Header(default=None),
+) -> Response:
+    session = _require_resident_session(authorization)
+    try:
+        pdf_bytes, fname = _svc.export_demand_forecast_pdf(
+            scope="flat",
+            target_id=str(session["flat_id"]),
+            forecast_date=forecast_date,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
 
 
 @router.post("/forecasts")
@@ -102,6 +177,8 @@ def forecast(req: FinalForecastRequest) -> dict:
             target_id=req.target_id,
             forecast_date=req.forecast_date,
         )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
@@ -113,13 +190,16 @@ def model_performance(flat_id: str | None = Query(default=None)) -> dict:
 
 @router.post("/optimize")
 def optimize(req: FinalOptimizeRequest) -> dict:
-    return _svc.optimize_building(
-        forecast_date=req.forecast_date,
-        allowed_floors=req.allowed_floors,
-        allowed_categories=req.allowed_categories,
-        flexibility_level=req.flexibility_level,
-        custom_flexibility_pct=req.custom_flexibility_pct,
-    )
+    try:
+        return _svc.optimize_building(
+            forecast_date=req.forecast_date,
+            allowed_floors=req.allowed_floors,
+            allowed_categories=req.allowed_categories,
+            flexibility_level=req.flexibility_level,
+            custom_flexibility_pct=req.custom_flexibility_pct,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @router.get("/email/preview-all")
@@ -161,11 +241,22 @@ def download_demand_forecast_pdf(
     scope: str = Query(default="building"),
     target_id: str | None = Query(default=None),
     forecast_date: str = Query(default="2026-05-15"),
+    authorization: str | None = Header(default=None),
 ) -> Response:
+    session = _get_optional_session(authorization)
+    if session and session.get("role") == "resident":
+        if scope != "flat" or not target_id:
+            raise HTTPException(
+                status_code=403,
+                detail="Access denied: residents can only download their own flat report.",
+            )
+        _assert_flat_access(session, target_id)
     try:
         pdf_bytes, fname = _svc.export_demand_forecast_pdf(
             scope=scope, target_id=target_id, forecast_date=forecast_date
         )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     return Response(
@@ -209,4 +300,88 @@ def report_download(
         content=content,
         media_type=media,
         headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
+
+
+class FinalLoginRequest(BaseModel):
+    email: str
+    password: str
+    mode: str = "auto"
+
+
+class ResidentLoginRequest(BaseModel):
+    flat_number: str
+    password: str
+
+
+def _issue_admin_session(email: str) -> dict:
+    token = _svc.auth_store.create_session_token(
+        role="admin",
+        email=email,
+        resident_name="Administrator",
+    )
+    return {
+        "authenticated": True,
+        "email": email,
+        "role": "admin",
+        "flat_id": None,
+        "flat_number": None,
+        "resident_name": "Administrator",
+        "session_token": token,
+    }
+
+
+def _issue_resident_session(res: dict) -> dict:
+    token = _svc.auth_store.create_session_token(
+        role="resident",
+        email=res["email"],
+        resident_name=res["resident_name"],
+        flat_id=res["flat_id"],
+        flat_number=res["flat_number"],
+    )
+    return {
+        "authenticated": True,
+        "email": res["email"],
+        "role": "resident",
+        "flat_id": res["flat_id"],
+        "flat_number": res["flat_number"],
+        "resident_name": res["resident_name"],
+        "session_token": token,
+    }
+
+
+@router.post("/auth/resident-login")
+def resident_login(req: ResidentLoginRequest) -> dict:
+    res = _svc.auth_store.authenticate_resident(req.flat_number, req.password)
+    if res:
+        return _issue_resident_session(res)
+    raise HTTPException(
+        status_code=401,
+        detail="Invalid flat number or password.",
+    )
+
+
+@router.post("/auth/login")
+def final_login(req: FinalLoginRequest) -> dict:
+    expected_email = os.getenv("GRIDSMART_ADMIN_EMAIL", "admin@gridsmart.local").strip().lower()
+    expected_pw = os.getenv("GRIDSMART_ADMIN_PASSWORD", "GridSmart@2026")
+    given = req.email.strip()
+    given_lower = given.lower()
+    mode = req.mode.strip().lower()
+
+    if (
+        mode in ("auto", "admin")
+        and given_lower in (expected_email, "admin")
+        and hmac.compare_digest(req.password, expected_pw)
+    ):
+        return _issue_admin_session(expected_email)
+
+    if mode in ("auto", "resident"):
+        res = _svc.auth_store.authenticate_resident(given, req.password)
+        if res:
+            return _issue_resident_session(res)
+
+    raise HTTPException(
+        status_code=401,
+        detail="Invalid credentials. Please check your login and password.",
     )
