@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
 import hmac
 import os
 
-from fastapi import APIRouter, Header, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import Response
 from pydantic import BaseModel
 
@@ -144,6 +145,57 @@ def resident_my_profile(
         )
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+class ResidentProfileUpdateRequest(BaseModel):
+    resident_name: str
+    resident_phone_number: str
+    resident_email_id: str
+    occupants: int = 2
+
+
+@router.patch("/resident/me/profile")
+def update_resident_my_profile(
+    req: ResidentProfileUpdateRequest,
+    authorization: str | None = Header(default=None),
+) -> dict:
+    session = _require_resident_session(authorization)
+    try:
+        updated = _svc.update_resident_profile(
+            str(session["flat_id"]),
+            resident_name=req.resident_name,
+            resident_phone_number=req.resident_phone_number,
+            resident_email_id=req.resident_email_id,
+            occupants=req.occupants,
+        )
+        return {"status": "updated", "profile": updated}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+class ApplianceOverrideItem(BaseModel):
+    device_id: str
+    quantity: int = 1
+    rated_power_kw: float = 0.5
+    typical_operating_hours: float = 1.0
+    is_flexible: bool = False
+
+
+class ResidentAppliancesUpdateRequest(BaseModel):
+    appliances: list[ApplianceOverrideItem]
+
+
+@router.patch("/resident/me/appliances")
+def update_resident_my_appliances(
+    req: ResidentAppliancesUpdateRequest,
+    authorization: str | None = Header(default=None),
+) -> dict:
+    session = _require_resident_session(authorization)
+    updated = _svc.update_resident_appliances(
+        str(session["flat_id"]),
+        [a.model_dump() for a in req.appliances],
+    )
+    return {"status": "updated", "appliances": updated}
 
 
 @router.get("/resident/me/report.pdf")
@@ -385,3 +437,119 @@ def final_login(req: FinalLoginRequest) -> dict:
         status_code=401,
         detail="Invalid credentials. Please check your login and password.",
     )
+
+
+class LiveContextRequest(BaseModel):
+    sim_date: str = "2026-05-15"
+    sim_hour: int = 19
+
+
+@router.get("/live/snapshot")
+def live_snapshot() -> dict:
+    mgr = _svc.realtime
+    if mgr.latest_snapshot is None:
+        return mgr.step_tick()
+    return mgr.latest_snapshot
+
+
+@router.get("/live/meters/{flat_id}")
+def live_meter_detail(flat_id: str) -> dict:
+    mgr = _svc.realtime
+    if not mgr.latest_flat_readings:
+        mgr.step_tick()
+    reading = mgr.latest_flat_readings.get(flat_id)
+    if reading is None:
+        for r in mgr.latest_flat_readings.values():
+            if str(r.get("flat_number")) == flat_id:
+                reading = r
+                break
+    if reading is None:
+        raise HTTPException(status_code=404, detail=f"Virtual meter not found: {flat_id}")
+    return reading
+
+
+@router.post("/live/start")
+def live_start() -> dict:
+    mgr = _svc.realtime
+    if mgr.latest_snapshot is None:
+        mgr.step_tick()
+    return mgr.start()
+
+
+@router.post("/live/stop")
+def live_stop() -> dict:
+    return _svc.realtime.stop()
+
+
+@router.post("/live/surge")
+def live_surge(duration_ticks: int = Query(default=6, ge=2, le=30)) -> dict:
+    mgr = _svc.realtime
+    mgr.start()
+    return mgr.trigger_unexpected_surge(duration_ticks=duration_ticks)
+
+
+@router.post("/live/lower-demand")
+def live_lower_demand(duration_ticks: int = Query(default=4, ge=1, le=20)) -> dict:
+    mgr = _svc.realtime
+    mgr.start()
+    return mgr.trigger_lower_demand_demo(duration_ticks=duration_ticks)
+
+
+class LiveForecastSelectionRequest(BaseModel):
+    reference_date: str
+    target_date: str
+
+
+@router.get("/live/availability")
+def live_availability(selected_date: str | None = Query(default=None)) -> dict:
+    return _svc.realtime.get_availability(selected_date=selected_date)
+
+
+@router.post("/live/forecast-selection")
+def live_forecast_selection(req: LiveForecastSelectionRequest) -> dict:
+    return _svc.realtime.set_forecast_selection(req.reference_date, req.target_date)
+
+
+@router.post("/live/context")
+def live_set_context(req: LiveContextRequest) -> dict:
+    mgr = _svc.realtime
+    mgr.sim_date = req.sim_date
+    mgr.sim_hour = max(0, min(23, int(req.sim_hour)))
+    return mgr.step_tick()
+
+
+@router.websocket("/ws/live")
+async def ws_live_monitoring(websocket: WebSocket) -> None:
+    await websocket.accept()
+    mgr = _svc.realtime
+    mgr.start()
+    try:
+        while True:
+            snap = mgr.latest_snapshot or mgr.step_tick()
+            await websocket.send_json(snap)
+            await asyncio.sleep(mgr.interval_seconds)
+    except WebSocketDisconnect:
+        return
+    except Exception:
+        return
+
+
+@router.websocket("/ws/resident-live")
+async def ws_resident_live(websocket: WebSocket, token: str = Query(...)) -> None:
+    session = _svc.auth_store.verify_session_token(token)
+    if not session or session.get("role") != "resident" or not session.get("flat_id"):
+        await websocket.close(code=4401)
+        return
+    await websocket.accept()
+    flat_id = str(session["flat_id"])
+    mgr = _svc.realtime
+    mgr.start()
+    try:
+        while True:
+            payload = mgr.get_resident_live_payload(flat_id)
+            await websocket.send_json(payload)
+            await asyncio.sleep(mgr.interval_seconds)
+    except WebSocketDisconnect:
+        return
+    except Exception:
+        return

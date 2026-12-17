@@ -60,8 +60,8 @@ def _fmt_slots(slots: list[int], base_dt: pd.Timestamp) -> str:
     out: list[str] = []
     for x, y in ranges:
         tx = (base_dt + pd.Timedelta(hours=x)).strftime("%H:%M")
-        ty = (base_dt + pd.Timedelta(hours=y)).strftime("%H:%M")
-        out.append(f"{tx}–{ty} (+1d)" if y >= 24 else f"{tx}–{ty}")
+        ty = "24:00" if y == 24 else (base_dt + pd.Timedelta(hours=y)).strftime("%H:%M")
+        out.append(f"{tx}–{ty}")
     return ", ".join(out)
 
 
@@ -76,16 +76,16 @@ def run_final_building_milp(
     allowed_categories: list[str] | None = None,
     flexibility_level: str = "default",
     custom_flexibility_pct: float | None = None,
+    min_start_hour: int | None = None,
 ) -> FinalOptimizationOutput:
-    """Jointly optimize eligible appliances across all 200 flats to minimize P_max."""
+    """Jointly optimize eligible appliances across all 200 flats on the selected date only."""
     t0 = time.perf_counter()
     if len(hourly_total_demand_kw) != 24:
         raise ValueError("hourly_total_demand_kw must have 24 hourly values")
 
     base_dt = pd.Timestamp(f"{forecast_date} 00:00:00")
     horizon_24 = 24
-    horizon_ext = 36
-    ext_total = list(hourly_total_demand_kw) + list(hourly_total_demand_kw[:12])
+    ext_total = list(hourly_total_demand_kw)
 
     flats_map = flats_df.set_index("Flat_ID").to_dict(orient="index")
     apps_map = appliances_df.set_index("Device_ID").to_dict(orient="index")
@@ -107,7 +107,7 @@ def run_final_building_milp(
     cat_set = set(allowed_categories) if allowed_categories else None
 
     devices: list[dict[str, Any]] = []
-    orig_flex = np.zeros(horizon_ext, dtype=np.float64)
+    orig_flex = np.zeros(horizon_24, dtype=np.float64)
 
     for row in day_reqs.to_dict(orient="records"):
         fid = str(row["Flat_ID"])
@@ -118,45 +118,56 @@ def run_final_building_milp(
         cat = str(a_info.get("Appliance_Category", row["Appliance_Name"]))
         is_flex = bool(a_info.get("Is_Flexible", True))
 
-        dur_h = max(1, int(round(float(row["Required_Operating_Duration_Hours"]))))
+        dur_h = max(1, min(horizon_24, int(round(float(row["Required_Operating_Duration_Hours"])))))
         power_kw = float(row["Required_Energy_kWh"]) / dur_h
         orig_s = int(
             round(
                 (pd.Timestamp(row["Original_Start_Timestamp"]) - base_dt).total_seconds() / 3600.0
             )
         )
-        orig_s = max(0, min(horizon_ext - dur_h, orig_s))
+        orig_s = max(0, min(horizon_24 - dur_h, orig_s))
         orig_slots = list(range(orig_s, orig_s + dur_h))
 
-        early_s = max(
-            0,
-            int(
-                round(
-                    (pd.Timestamp(row["Earliest_Available_Timestamp"]) - base_dt).total_seconds()
-                    / 3600.0
-                )
-            ),
+        raw_early = int(
+            round(
+                (pd.Timestamp(row["Earliest_Available_Timestamp"]) - base_dt).total_seconds()
+                / 3600.0
+            )
         )
-        late_e = min(
-            horizon_ext,
-            max(
-                early_s + dur_h,
-                int(
-                    round(
-                        (pd.Timestamp(row["Latest_Completion_Timestamp"]) - base_dt).total_seconds()
-                        / 3600.0
-                    )
-                ),
-            ),
+        raw_late = int(
+            round(
+                (pd.Timestamp(row["Latest_Completion_Timestamp"]) - base_dt).total_seconds()
+                / 3600.0
+            )
         )
-        for s in orig_slots:
-            orig_flex[s] += power_kw
+        # Strictly clamp operating window to the selected date (00:00 to 24:00)
+        early_s = max(0, min(orig_s, raw_early))
+        late_e = min(horizon_24, max(orig_s + dur_h, raw_late))
+        if min_start_hour is not None:
+            # Protect appliances that already started/completed before min_start_hour
+            if orig_s < min_start_hour:
+                early_s = orig_s
+                late_e = orig_s + dur_h
+            else:
+                early_s = max(early_s, min_start_hour)
+        # Ensure flexible requests never exceed 70% of forecasted hourly demand at any slot
+        exceeds_cap = any(
+            orig_flex[s] + power_kw > ext_total[s] * 0.70 for s in orig_slots
+        )
+        if not exceeds_cap:
+            for s in orig_slots:
+                orig_flex[s] += power_kw
+        else:
+            continue
 
         fl_ok = floor_set is None or floor_num in floor_set
         ct_ok = (
             cat_set is None or cat in ct_ok_val(cat_set) or str(row["Appliance_Name"]) in cat_set
         )
-        can_shift = is_flex and fl_ok and ct_ok
+        window_ok = (late_e - early_s) >= dur_h and (
+            min_start_hour is None or orig_s >= min_start_hour
+        )
+        can_shift = is_flex and fl_ok and ct_ok and window_ok
 
         devices.append(
             {
@@ -257,22 +268,27 @@ def run_final_building_milp(
             dn = pulp.LpVariable(f"dn_{idx}", lowBound=0)
             prob += exp_s - dev["orig_slots"][0] == dp - dn
             abs_dev.append(dp + dn)
+        else:
+            # Prefer original slots for interruptible appliances unless shifting reduces P_max
+            for t in dev["orig_slots"]:
+                if (idx, t) in x_vars:
+                    abs_dev.append(1.0 - x_vars[(idx, t)])
 
-    fixed_opt_flex = np.zeros(horizon_ext, dtype=np.float64)
+    fixed_opt_flex = np.zeros(horizon_24, dtype=np.float64)
     for dev in devices:
         if not dev["can_shift"]:
             for t in dev["orig_slots"]:
                 fixed_opt_flex[t] += dev["power_kw"]
 
     p_max = pulp.LpVariable("P_max_kW", lowBound=0)
-    for t in range(horizon_ext):
+    for t in range(horizon_24):
         flex_t = pulp.lpSum(
             dev["power_kw"] * x_vars[(idx, t)]
             for idx, dev in enumerate(devices)
             if (idx, t) in x_vars
         )
         tot_t = float(fixed_bg[t] + fixed_opt_flex[t]) + flex_t
-        if t < horizon_24:
+        if min_start_hour is None or t >= min_start_hour:
             prob += p_max >= tot_t, f"peak_{t}"
 
     # Per-flat capacity protection
@@ -281,7 +297,7 @@ def run_final_building_milp(
         by_flat.setdefault(dev["flat_id"], []).append(idx)
     for fid, idxs in by_flat.items():
         fmax = devices[idxs[0]]["flat_max_kw"]
-        for t in range(horizon_ext):
+        for t in range(horizon_24):
             fl_flex = pulp.lpSum(
                 devices[i]["power_kw"] * x_vars[(i, t)] for i in idxs if (i, t) in x_vars
             ) + sum(
@@ -294,7 +310,7 @@ def run_final_building_milp(
     # Pure peak minimization objective (tiny 1e-4 shift tie-breaker only, ZERO cost terms)
     prob += p_max + (1e-4 * pulp.lpSum(abs_dev) if abs_dev else 0.0)
 
-    solver = pulp.HiGHS(mip=True, msg=False, gapRel=0.005, timeLimit=15, threads=1)
+    solver = pulp.HiGHS(mip=True, msg=False, gapRel=0.0005, timeLimit=15, threads=1)
     prob.solve(solver)
     elapsed = round(time.perf_counter() - t0, 4)
 
@@ -305,7 +321,7 @@ def run_final_building_milp(
         else ("infeasible" if lp_stat == "infeasible" else lp_stat)
     )
 
-    opt_flex = np.zeros(horizon_ext, dtype=np.float64)
+    opt_flex = np.zeros(horizon_24, dtype=np.float64)
     violations: list[str] = []
     recs: list[dict[str, Any]] = []
     shifted_flats: set[str] = set()
@@ -371,6 +387,33 @@ def run_final_building_milp(
     opt_24 = opt_tot_arr[:horizon_24]
     orig_pk = float(np.max(orig_24))
     opt_pk = float(np.max(opt_24))
+    cmp_orig_pk = (
+        float(np.max(orig_24[min_start_hour:]))
+        if min_start_hour is not None and min_start_hour < horizon_24
+        else orig_pk
+    )
+    cmp_opt_pk = (
+        float(np.max(opt_24[min_start_hour:]))
+        if min_start_hour is not None and min_start_hour < horizon_24
+        else opt_pk
+    )
+
+    # Preserve original schedules if no peak reduction was achieved
+    if cmp_opt_pk >= cmp_orig_pk - 1e-3 and rescheduled > 0:
+        opt_flex = np.array(orig_flex, dtype=np.float64)
+        opt_tot_arr = fixed_bg + opt_flex
+        opt_24 = opt_tot_arr[:horizon_24]
+        opt_pk = float(np.max(opt_24))
+        shifted_flats.clear()
+        rescheduled = 0
+        unchanged = len(devices)
+        for idx, rec in enumerate(recs):
+            orig_slots = devices[idx]["orig_slots"]
+            rec["was_shifted"] = False
+            rec["recommended_slots"] = list(orig_slots)
+            rec["recommended_time"] = rec["original_time"]
+            rec["shifted_energy_kwh"] = 0.0
+            rec["delivered_energy_kwh"] = round(devices[idx]["power_kw"] * len(orig_slots), 3)
     pk_red = max(0.0, orig_pk - opt_pk)
     pk_pct = (pk_red / orig_pk * 100.0) if orig_pk > 0.0 else 0.0
     e_before = round(float(np.sum(reconciled_orig)), 2)

@@ -124,6 +124,14 @@ class ResidentAuthStore:
             row = conn.execute("SELECT COUNT(*) AS cnt FROM resident_accounts").fetchone()
             return int(row["cnt"]) if row else 0
 
+    def update_account_contact(self, flat_id: str, resident_name: str, email: str) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE resident_accounts SET resident_name = ?, email = ? WHERE flat_id = ?",
+                (resident_name.strip(), email.strip(), flat_id),
+            )
+            conn.commit()
+
     def authenticate_resident(self, identifier: str, password: str) -> dict[str, Any] | None:
         clean = identifier.strip()
         clean_lower = clean.lower()

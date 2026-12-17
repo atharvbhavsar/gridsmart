@@ -1,4 +1,5 @@
-import { Cpu, Home, Mail, Phone, Ruler, ShieldCheck, User, Zap } from "lucide-react";
+import { useState } from "react";
+import { Cpu, Edit3, Home, Mail, Phone, Ruler, Save, ShieldCheck, User, X, Zap } from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -13,12 +14,55 @@ import {
   YAxis,
 } from "recharts";
 import type { FinalFlatProfileResponse } from "../../api/finalClient";
-import { Card, KpiCard, SectionHeader } from "../ui/DesignSystem";
+import { Card, KpiCard, PrimaryButton, SecondaryButton, SectionHeader } from "../ui/DesignSystem";
 import { ApplianceIcon } from "./ApplianceIcon";
 
-export function FlatProfilePanel({ profile }: { profile: FinalFlatProfileResponse }) {
+export interface EditableApplianceItem {
+  device_id: string;
+  quantity: number;
+  rated_power_kw: number;
+  typical_operating_hours: number;
+  is_flexible: boolean;
+}
+
+export function FlatProfilePanel({
+  profile,
+  onSaveAppliances,
+}: {
+  profile: FinalFlatProfileResponse;
+  onSaveAppliances?: (appliances: EditableApplianceItem[]) => Promise<void>;
+}) {
   const { flat, consumption_summary: cs, forecast_comparison: fc, peer_comparison: pc } = profile;
   const shiftedRecs = profile.optimization_recommendations.filter((r) => r.was_shifted);
+  const [editingApps, setEditingApps] = useState(false);
+  const [savingApps, setSavingApps] = useState(false);
+  const [draftApps, setDraftApps] = useState<Record<string, EditableApplianceItem>>({});
+
+  const startEditApps = () => {
+    const init: Record<string, EditableApplianceItem> = {};
+    for (const a of profile.appliances) {
+      init[a.device_id] = {
+        device_id: a.device_id,
+        quantity: a.quantity,
+        rated_power_kw: a.rated_power_kw,
+        typical_operating_hours: a.typical_operating_hours,
+        is_flexible: a.is_flexible,
+      };
+    }
+    setDraftApps(init);
+    setEditingApps(true);
+  };
+
+  const handleSaveApps = async () => {
+    if (!onSaveAppliances) return;
+    setSavingApps(true);
+    try {
+      await onSaveAppliances(Object.values(draftApps));
+      setEditingApps(false);
+    } finally {
+      setSavingApps(false);
+    }
+  };
 
   const peerRows = [
     { group: `Flat ${flat.flat_number}`, kwh: pc.this_flat_daily_kwh },
@@ -287,12 +331,40 @@ export function FlatProfilePanel({ profile }: { profile: FinalFlatProfileRespons
 
       {/* Registered Appliances Table */}
       <Card>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <SectionHeader
             title={`Registered Appliance Inventory (${profile.appliances.length})`}
             subtitle={`Operating status evaluated at ${cs.selected_hour}; non-flexible essential appliances remain protected.`}
           />
-          <Cpu className="h-5 w-5 text-[#1D4ED8]" />
+          <div className="flex items-center gap-2">
+            {onSaveAppliances && !editingApps && (
+              <SecondaryButton onClick={startEditApps} className="!h-8 !px-3 !text-[12px]">
+                <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
+                Edit Appliances
+              </SecondaryButton>
+            )}
+            {editingApps && (
+              <>
+                <PrimaryButton
+                  onClick={() => void handleSaveApps()}
+                  disabled={savingApps}
+                  className="!h-8 !px-3 !text-[12px]"
+                >
+                  <Save className="h-3.5 w-3.5" aria-hidden="true" />
+                  {savingApps ? "Saving..." : "Save Inventory"}
+                </PrimaryButton>
+                <SecondaryButton
+                  onClick={() => setEditingApps(false)}
+                  disabled={savingApps}
+                  className="!h-8 !px-3 !text-[12px]"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  Cancel
+                </SecondaryButton>
+              </>
+            )}
+            <Cpu className="h-5 w-5 text-[#1D4ED8]" />
+          </div>
         </div>
         <div className="mt-4 overflow-x-auto rounded-[8px] border border-[#E2E8F0]">
           <table className="w-full text-left text-[13px]">
@@ -309,41 +381,127 @@ export function FlatProfilePanel({ profile }: { profile: FinalFlatProfileRespons
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E2E8F0] bg-white">
-              {profile.appliances.map((a) => (
-                <tr key={a.device_id} className="transition-colors duration-150 hover:bg-[#F8FAFC]">
-                  <td className="px-4 py-2.5 font-medium text-[#0F172A]">
-                    <span className="inline-flex items-center gap-2.5">
-                      <ApplianceIcon name={a.appliance_name} category={a.category} active={a.active_at_selected_hour} size="sm" />
-                      <span>{a.appliance_name}</span>
-                    </span>
-                  </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums text-[#475569]">{a.quantity}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums text-[#0F172A]">{a.rated_power_kw.toFixed(2)}</td>
-                  <td className="px-4 py-2.5">
-                    {a.active_at_selected_hour ? (
-                      <span className="rounded-[6px] bg-[#E0F2FE] px-2 py-0.5 text-[11px] font-medium text-[#075985]">ON</span>
-                    ) : (
-                      <span className="rounded-[6px] bg-[#F4F7FB] px-2 py-0.5 text-[11px] text-[#64748B]">Standby</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums text-[#475569]">{a.typical_operating_hours} h</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums text-[#0F172A]">{a.simulated_daily_kwh.toFixed(2)}</td>
-                  <td className="px-4 py-2.5 text-[#475569]">
-                    {a.is_flexible ? "Flexible" : "Essential"}
-                  </td>
-                  <td className="px-4 py-2.5">
-                    {a.is_flexible ? (
-                      <span className="rounded-[6px] bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-medium text-[#059669]">
-                        Flexible (Eligible)
+              {profile.appliances.map((a) => {
+                const draft = draftApps[a.device_id];
+                return (
+                  <tr key={a.device_id} className="transition-colors duration-150 hover:bg-[#F8FAFC]">
+                    <td className="px-4 py-2.5 font-medium text-[#0F172A]">
+                      <span className="inline-flex items-center gap-2.5">
+                        <ApplianceIcon name={a.appliance_name} category={a.category} active={a.active_at_selected_hour} size="sm" />
+                        <span>{a.appliance_name}</span>
                       </span>
-                    ) : (
-                      <span className="rounded-[6px] bg-[#F1F5F9] px-2 py-0.5 text-[11px] text-[#475569]">
-                        Protected Essential
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                    <td className="px-4 py-2.5 text-right tabular-nums text-[#475569]">
+                      {editingApps && draft ? (
+                        <input
+                          type="number"
+                          min={1}
+                          max={20}
+                          value={draft.quantity}
+                          onChange={(e) =>
+                            setDraftApps((prev) => ({
+                              ...prev,
+                              [a.device_id]: { ...draft, quantity: Number(e.target.value) || 1 },
+                            }))
+                          }
+                          className="h-7 w-16 rounded border border-[#CBD5E1] px-2 text-right text-[12px]"
+                        />
+                      ) : (
+                        a.quantity
+                      )}
+                    </td>
+                    <td className="px-4 py-2.5 text-right tabular-nums text-[#0F172A]">
+                      {editingApps && draft ? (
+                        <input
+                          type="number"
+                          step="0.05"
+                          min={0.01}
+                          max={25}
+                          value={draft.rated_power_kw}
+                          onChange={(e) =>
+                            setDraftApps((prev) => ({
+                              ...prev,
+                              [a.device_id]: {
+                                ...draft,
+                                rated_power_kw: Number(e.target.value) || 0.1,
+                              },
+                            }))
+                          }
+                          className="h-7 w-20 rounded border border-[#CBD5E1] px-2 text-right text-[12px]"
+                        />
+                      ) : (
+                        a.rated_power_kw.toFixed(2)
+                      )}
+                    </td>
+                    <td className="px-4 py-2.5">
+                      {a.active_at_selected_hour ? (
+                        <span className="rounded-[6px] bg-[#E0F2FE] px-2 py-0.5 text-[11px] font-medium text-[#075985]">ON</span>
+                      ) : (
+                        <span className="rounded-[6px] bg-[#F4F7FB] px-2 py-0.5 text-[11px] text-[#64748B]">Standby</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-2.5 text-right tabular-nums text-[#475569]">
+                      {editingApps && draft ? (
+                        <input
+                          type="number"
+                          step="0.5"
+                          min={0.5}
+                          max={24}
+                          value={draft.typical_operating_hours}
+                          onChange={(e) =>
+                            setDraftApps((prev) => ({
+                              ...prev,
+                              [a.device_id]: {
+                                ...draft,
+                                typical_operating_hours: Number(e.target.value) || 1,
+                              },
+                            }))
+                          }
+                          className="h-7 w-16 rounded border border-[#CBD5E1] px-2 text-right text-[12px]"
+                        />
+                      ) : (
+                        `${a.typical_operating_hours} h`
+                      )}
+                    </td>
+                    <td className="px-4 py-2.5 text-right tabular-nums text-[#0F172A]">{a.simulated_daily_kwh.toFixed(2)}</td>
+                    <td className="px-4 py-2.5 text-[#475569]">
+                      {editingApps && draft ? (
+                        <select
+                          value={draft.is_flexible ? "flexible" : "essential"}
+                          onChange={(e) =>
+                            setDraftApps((prev) => ({
+                              ...prev,
+                              [a.device_id]: {
+                                ...draft,
+                                is_flexible: e.target.value === "flexible",
+                              },
+                            }))
+                          }
+                          className="h-7 rounded border border-[#CBD5E1] bg-white px-2 text-[12px]"
+                        >
+                          <option value="flexible">Flexible</option>
+                          <option value="essential">Essential</option>
+                        </select>
+                      ) : a.is_flexible ? (
+                        "Flexible"
+                      ) : (
+                        "Essential"
+                      )}
+                    </td>
+                    <td className="px-4 py-2.5">
+                      {a.is_flexible ? (
+                        <span className="rounded-[6px] bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-medium text-[#059669]">
+                          Flexible (Eligible)
+                        </span>
+                      ) : (
+                        <span className="rounded-[6px] bg-[#F1F5F9] px-2 py-0.5 text-[11px] text-[#475569]">
+                          Protected Essential
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

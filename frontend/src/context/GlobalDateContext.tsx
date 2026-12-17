@@ -1,9 +1,16 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 
 const STORAGE_KEY = "gridsmart_selected_date";
-export const DEFAULT_GLOBAL_DATE = "2026-05-15";
+export const DEFAULT_GLOBAL_DATE = "2026-12-10";
 export const MIN_GLOBAL_DATE = "2024-01-08";
 export const MAX_GLOBAL_DATE = "2028-12-31";
+
+export function addDaysIso(isoDate: string, days: number): string {
+  const [y = 2026, m = 12, d = 10] = isoDate.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  dt.setUTCDate(dt.getUTCDate() + days);
+  return dt.toISOString().slice(0, 10);
+}
 
 function isValidIsoDate(val: string | null): val is string {
   if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return false;
@@ -23,6 +30,7 @@ function readStoredDate(): string {
 interface GlobalDateContextValue {
   selectedDate: string;
   setSelectedDate: (date: string) => void;
+  forecastTargetDate: string;
   minDate: string;
   maxDate: string;
 }
@@ -47,6 +55,7 @@ export function GlobalDateProvider({ children }: { children: ReactNode }) {
       value={{
         selectedDate,
         setSelectedDate,
+        forecastTargetDate: addDaysIso(selectedDate, 1),
         minDate: MIN_GLOBAL_DATE,
         maxDate: MAX_GLOBAL_DATE,
       }}

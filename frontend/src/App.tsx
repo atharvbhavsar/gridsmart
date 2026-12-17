@@ -16,7 +16,9 @@ import { FinalFlatManagementPage } from "./pages/final/FinalFlatManagementPage";
 import { FinalForecastingPage } from "./pages/final/FinalForecastingPage";
 import { FinalOptimizationPage } from "./pages/final/FinalOptimizationPage";
 import { FinalPerformancePage } from "./pages/final/FinalPerformancePage";
+import { LiveMonitoringPage } from "./pages/final/LiveMonitoringPage";
 import { ResidentFlatView } from "./pages/final/ResidentFlatView";
+import { VirtualMeterRoomPage } from "./pages/final/VirtualMeterRoomPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ModelPerformancePage } from "./pages/ModelPerformancePage";
 import { PeakOptimizationPage } from "./pages/PeakOptimizationPage";
@@ -58,6 +60,8 @@ export function AppShell({
       {environmentMode === "final" ? (
         <>
           {activeTab === "building_overview" && <BuildingOverviewPage />}
+          {activeTab === "live_monitoring" && <LiveMonitoringPage />}
+          {activeTab === "meter_room" && <VirtualMeterRoomPage />}
           {activeTab === "flats" && <FinalFlatManagementPage />}
           {activeTab === "forecasting" && <FinalForecastingPage onNavigate={handleNavigate} />}
           {activeTab === "performance" && <FinalPerformancePage />}

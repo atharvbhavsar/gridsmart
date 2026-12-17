@@ -166,6 +166,7 @@ export interface FinalFlatProfileResponse {
     created_at: string;
     appliance_name: string;
     original_time: string;
+    earlier_optimized_time?: string;
     recommended_time: string;
     required_energy_kwh: number;
     constraint_status: string;
@@ -311,6 +312,128 @@ export interface FinalAuthSession {
   session_token: string;
 }
 
+export interface LiveHistoryPoint {
+  tick: number;
+  time_label: string;
+  timestamp_utc: string;
+  sim_hour: string;
+  current_kw: number;
+  predicted_kw: number;
+  expected_optimized_kw: number | null;
+  unexpected_surge_kw: number | null;
+  diff_kw: number;
+  diff_pct: number;
+  is_unexpected_surge: boolean;
+}
+
+export interface VirtualMeterReading {
+  flat_id: string;
+  flat_number: string;
+  floor_number: number;
+  meter_id: string;
+  timestamp: string;
+  power_kw: number;
+  energy_kwh: number;
+  live_accumulated_kwh: number;
+  cumulative_kwh: number;
+  voltage_v: number;
+  current_a: number;
+  frequency_hz: number;
+  power_factor: number;
+  active_appliances: number;
+  is_surge_contributor: boolean;
+  meter_status: string;
+  source: string;
+  is_simulated: boolean;
+  appliance_states?: Array<{
+    device_id: string;
+    appliance_name: string;
+    category: string;
+    rated_power_kw: number;
+    is_flexible: boolean;
+    status: string;
+    active: boolean;
+  }>;
+}
+
+export interface LiveAvailabilityResponse {
+  available: boolean;
+  message: string | null;
+  current_date_ist: string;
+  required_reference_date: string;
+  forecast_reference_date: string | null;
+  forecast_target_date: string | null;
+  current_datetime_ist: string;
+}
+
+export interface LiveMonitoringSnapshot {
+  is_simulated: boolean;
+  source: string;
+  transport_mode: string;
+  storage_backend: string;
+  running: boolean;
+  interval_seconds: number;
+  tick: number;
+  sim_date: string;
+  sim_hour: string;
+  monitoring_time: string;
+  current_datetime_ist?: string;
+  live_available?: boolean;
+  availability_message?: string | null;
+  forecast_reference_date?: string | null;
+  forecast_target_date?: string | null;
+  active_meters: number;
+  current_kw: number;
+  predicted_kw: number;
+  expected_optimized_kw: number | null;
+  diff_kw: number;
+  diff_pct: number;
+  is_unexpected_surge: boolean;
+  optimization_status: string;
+  last_optimization: {
+    optimization_id: string;
+    original_peak_kw: number;
+    optimized_peak_kw: number;
+    peak_reduction_kw: number;
+    peak_reduction_pct: number;
+    appliances_rescheduled: number;
+    flats_with_schedule_changes: number;
+  } | null;
+  latest_recommendations: Array<{
+    request_id: string;
+    flat_id: string;
+    flat_number: string;
+    appliance_name: string;
+    power_kw: number;
+    original_time: string;
+    earlier_optimized_time?: string;
+    recommended_time: string;
+  }>;
+  email_status: {
+    status: string;
+    sent_count: number;
+    duplicate_count: number;
+    failed_count: number;
+    recipients_targeted: number;
+    timestamp_utc: string;
+    results: EmailSendResult[];
+  } | null;
+  history: LiveHistoryPoint[];
+  meters?: VirtualMeterReading[];
+}
+
+export interface ResidentLivePayload {
+  is_simulated: boolean;
+  source: string;
+  monitoring_time: string;
+  sim_date: string;
+  sim_hour: string;
+  optimization_status: string;
+  flat_reading: VirtualMeterReading | null;
+  recommendations: FinalRecommendation[];
+  email_status: LiveMonitoringSnapshot["email_status"];
+}
+
 export const finalApi = {
   login: (email: string, password: string, mode: "auto" | "admin" | "resident" = "auto") =>
     req<FinalAuthSession>("/api/v1/final/auth/login", {
@@ -326,6 +449,29 @@ export const finalApi = {
     req<FinalFlatProfileResponse>(
       `/api/v1/final/resident/me/profile?selected_date=${encodeURIComponent(selectedDate)}&hour=${hour}`
     ),
+  updateMyResidentProfile: (body: {
+    resident_name: string;
+    resident_phone_number: string;
+    resident_email_id: string;
+    occupants: number;
+  }) =>
+    req<{ status: string; profile: Record<string, unknown> }>("/api/v1/final/resident/me/profile", {
+      method: "PATCH",
+      body: JSON.stringify(body),
+    }),
+  updateMyResidentAppliances: (
+    appliances: Array<{
+      device_id: string;
+      quantity: number;
+      rated_power_kw: number;
+      typical_operating_hours: number;
+      is_flexible: boolean;
+    }>
+  ) =>
+    req<{ status: string; appliances: unknown[] }>("/api/v1/final/resident/me/appliances", {
+      method: "PATCH",
+      body: JSON.stringify({ appliances }),
+    }),
   downloadResidentReportPdf: async (forecastDate: string) => {
     const headers: Record<string, string> = {};
     try {
@@ -441,4 +587,38 @@ export const finalApi = {
     if (params.target_id) q.set("target_id", params.target_id);
     return `${BASE}/api/v1/final/reports/demand-forecast.pdf?${q.toString()}`;
   },
+  getLiveSnapshot: () => req<LiveMonitoringSnapshot>("/api/v1/final/live/snapshot"),
+  getLiveAvailability: (selectedDate?: string) =>
+    req<LiveAvailabilityResponse>(
+      `/api/v1/final/live/availability${
+        selectedDate ? `?selected_date=${encodeURIComponent(selectedDate)}` : ""
+      }`
+    ),
+  setLiveForecastSelection: (referenceDate: string, targetDate: string) =>
+    req<LiveAvailabilityResponse>("/api/v1/final/live/forecast-selection", {
+      method: "POST",
+      body: JSON.stringify({ reference_date: referenceDate, target_date: targetDate }),
+    }),
+  getLiveMeterDetail: (flatId: string) =>
+    req<VirtualMeterReading>(`/api/v1/final/live/meters/${encodeURIComponent(flatId)}`),
+  startLive: () => req<{ running: boolean }>("/api/v1/final/live/start", { method: "POST" }),
+  stopLive: () => req<{ running: boolean }>("/api/v1/final/live/stop", { method: "POST" }),
+  triggerLiveSurge: (durationTicks = 6) =>
+    req<{ status: string; duration_ticks: number }>(
+      `/api/v1/final/live/surge?duration_ticks=${durationTicks}`,
+      { method: "POST" }
+    ),
+  triggerLiveLowerDemand: (durationTicks = 4) =>
+    req<{ status: string; duration_ticks: number }>(
+      `/api/v1/final/live/lower-demand?duration_ticks=${durationTicks}`,
+      { method: "POST" }
+    ),
+  setLiveContext: (simDate: string, simHour = 19) =>
+    req<LiveMonitoringSnapshot>("/api/v1/final/live/context", {
+      method: "POST",
+      body: JSON.stringify({ sim_date: simDate, sim_hour: simHour }),
+    }),
+  liveWsUrl: () => `${BASE.replace(/^http/, "ws")}/api/v1/final/ws/live`,
+  residentLiveWsUrl: (token: string) =>
+    `${BASE.replace(/^http/, "ws")}/api/v1/final/ws/resident-live?token=${encodeURIComponent(token)}`,
 };

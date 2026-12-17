@@ -7,7 +7,7 @@ building:
   configured_grid_capacity_kw: 420.0
   random_seed: 20261208
   start_date: "2024-01-01"
-  end_date: "2026-05-31"
+  end_date: "2026-12-10"
   interval_minutes: 15
   data_source: "synthetic_final_building"
 
@@ -33,6 +33,6 @@ email:
   smtp_use_tls_env: "SMTP_USE_TLS"
   smtp_from_email_env: "SMTP_FROM_EMAIL"
   allowed_recipients_default:
-    - "atharvbhavsar99@gmail.com"
-    - "aq593715@gmail.com"
-    - "bhavsaratharv9@gmail.com"
+    - "sajanbhoyar5@gmail.com"
+    - "sajanbhoyar3@gmail.com"
+    - "bhoyarsajan25@gmail.com"

@@ -816,7 +816,14 @@ def build_final_raw_excel_dataset(cfg: FinalBuildingSettings) -> FinalDatasetBui
     # 4. Worksheet — Flexible_Device_Requests (including overnight EV charging)
     req_rows: list[dict[str, Any]] = []
     req_counter = 1
-    req_dates = ["2026-05-15", "2026-05-30", "2026-05-31", "2026-06-01"]
+    req_dates = [
+        "2026-05-15",
+        "2026-05-30",
+        "2026-05-31",
+        "2026-06-01",
+        "2026-12-10",
+        "2026-12-11",
+    ]
     consent_map = clean_flats_df.set_index("Flat_ID")["Optimization_Consent"].to_dict()
 
     for r_date in req_dates:

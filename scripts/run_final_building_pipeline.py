@@ -55,7 +55,7 @@ def main() -> None:
                     "peak_reduction_kw": opt["peak_reduction_kw"],
                     "peak_reduction_pct": opt["peak_reduction_pct"],
                     "energy_conserved": opt["energy_conserved"],
-                    "participating_flats": opt["participating_flats"],
+                    "flats_with_schedule_changes": opt["flats_with_schedule_changes"],
                     "appliances_rescheduled": opt["appliances_rescheduled"],
                 },
             },

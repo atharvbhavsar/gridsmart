@@ -241,6 +241,8 @@ def send_recommendation_email(
 
 
 def _hhmm_to_12h(hhmm: str) -> str:
+    if hhmm.strip() == "24:00":
+        return "11:59 PM"
     h_str, m_str = hhmm.split(":")
     h = int(h_str) % 24
     suffix = "AM" if h < 12 else "PM"
@@ -270,15 +272,20 @@ def compose_flat_owner_email(
     flat_number: str,
     flat_recs: list[dict[str, Any]],
     forecast_date: str,
+    is_dynamic_surge: bool = False,
 ) -> tuple[str, str, str]:
-    """Build professional flat-specific text + blue/red highlighted HTML email for one flat."""
+    """Build professional flat-specific text + highlighted HTML email for one flat."""
     shifted = [r for r in flat_recs if r.get("was_shifted")]
     first = (shifted or flat_recs)[0] if (shifted or flat_recs) else {}
     resident_name = str(first.get("resident_name", "Resident"))
     floor_no = first.get("floor_number", "")
     floor_lbl = f"Floor {floor_no} · " if floor_no != "" else ""
 
-    subject = f"GridSmart – Schedule Update for Flat {flat_number} ({forecast_date})"
+    subject = (
+        "GridSmart – Updated Appliance Operating Schedule"
+        if is_dynamic_surge
+        else f"GridSmart – Schedule Update for Flat {flat_number} ({forecast_date})"
+    )
 
     if not shifted:
         text_body = (
@@ -307,32 +314,69 @@ def compose_flat_owner_email(
         )
         return subject, text_body, html_body
 
-    text_lines = [
-        f"Dear {resident_name} (Flat {flat_number}),",
-        "",
-        f"GridSmart has analyzed electricity demand for GreenView Residency on {forecast_date}.",
-        f"To reduce peak demand, please follow the updated schedule for Flat {flat_number}:",
-        "",
-    ]
+    if is_dynamic_surge:
+        text_lines = [
+            "Dear Resident,",
+            "",
+            (
+                "An unexpected increase in electricity demand has been detected "
+                "in GreenView Residency."
+            ),
+            (
+                "GridSmart has performed dynamic peak optimization and recommends the following "
+                "revised appliance operating schedule."
+            ),
+            "",
+        ]
+    else:
+        text_lines = [
+            f"Dear {resident_name} (Flat {flat_number}),",
+            "",
+            (
+                f"GridSmart has analyzed electricity demand for GreenView Residency "
+                f"on {forecast_date}."
+            ),
+            f"To reduce peak demand, please follow the updated schedule for Flat {flat_number}:",
+            "",
+        ]
     rows_html: list[str] = []
     for rec in shifted:
         app_name = str(rec["appliance_name"])
         orig_12 = format_readable_time_range(str(rec["original_time"]))
+        earlier_raw = str(rec.get("earlier_optimized_time") or rec["original_time"])
+        earlier_12 = format_readable_time_range(earlier_raw)
         rec_12 = format_readable_time_range(str(rec["recommended_time"]))
         dur_h = int(rec["required_duration_hours"])
         dur_lbl = "1 hour" if dur_h == 1 else f"{dur_h} hours"
         req_kwh = float(rec["required_energy_kwh"])
 
-        text_lines.extend(
-            [
-                f"  - Appliance: {app_name}",
-                f"    Scheduled Date: {forecast_date}",
-                f"    Original Time (Avoid Peak): {orig_12}",
-                f"    Recommended Time (Run Here): {rec_12}",
-                f"    Required Duration: {dur_lbl} | Energy: {req_kwh:.2f} kWh",
-                "",
-            ]
-        )
+        if is_dynamic_surge:
+            text_lines.extend(
+                [
+                    f"Flat Number: {flat_number}",
+                    f"Appliance: {app_name}",
+                    f"Original Operating Time: {orig_12}",
+                    f"Earlier Optimized Time: {earlier_12}",
+                    f"New Optimized Time: {rec_12}",
+                    f"Required Operating Duration: {dur_lbl}",
+                    f"Required Energy: {req_kwh:.2f} kWh",
+                    "Reason: Unexpected increase in current building electricity demand.",
+                    "",
+                ]
+            )
+            mid_cell = f"Orig: {html.escape(orig_12)}<br>Earlier: {html.escape(earlier_12)}"
+        else:
+            text_lines.extend(
+                [
+                    f"  - Appliance: {app_name}",
+                    f"    Scheduled Date: {forecast_date}",
+                    f"    Original Time (Avoid Peak): {orig_12}",
+                    f"    Recommended Time (Run Here): {rec_12}",
+                    f"    Required Duration: {dur_lbl} | Energy: {req_kwh:.2f} kWh",
+                    "",
+                ]
+            )
+            mid_cell = html.escape(orig_12)
 
         rows_html.append(
             "<tr>"
@@ -342,22 +386,39 @@ def compose_flat_owner_email(
             f'<span style="font-weight:400;font-size:12px;color:#64748b;">'
             f"{html.escape(dur_lbl)} · {req_kwh:.2f} kWh</span></td>"
             '<td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;'
-            'font-weight:600;color:#dc2626;font-size:13px;">'
-            f"{html.escape(orig_12)}</td>"
+            'color:#dc2626;font-weight:600;font-size:13px;">'
+            f"{mid_cell}</td>"
             '<td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;'
-            'font-weight:600;color:#1d4ed8;font-size:13px;">'
+            'font-weight:600;color:#059669;font-size:13px;">'
             f"{html.escape(forecast_date)} · {html.escape(rec_12)}</td>"
             "</tr>"
         )
 
-    text_lines.extend(
-        [
-            "Your appliance operating duration and total energy consumption remain unchanged.",
-            "",
-            "Regards,",
-            "GridSmart Energy Management System",
-        ]
-    )
+    if is_dynamic_surge:
+        text_lines.extend(
+            [
+                (
+                    "We request you to follow the revised operating schedule to help reduce "
+                    "upcoming peak electricity demand."
+                ),
+                (
+                    "Your updated recommendation is also available in your "
+                    "GridSmart resident dashboard."
+                ),
+                "",
+                "Regards,",
+                "GridSmart Energy Management System",
+            ]
+        )
+    else:
+        text_lines.extend(
+            [
+                "Your appliance operating duration and total energy consumption remain unchanged.",
+                "",
+                "Regards,",
+                "GridSmart Energy Management System",
+            ]
+        )
 
     html_body = (
         '<!DOCTYPE html><html><body style="font-family:Arial,sans-serif;background:#ffffff;'
@@ -576,6 +637,7 @@ def send_notifications_to_all(
     cfg: FinalBuildingSettings,
     flat_assignments: dict[str, str] | None = None,
     allow_duplicate: bool = False,
+    is_dynamic_surge: bool = False,
 ) -> dict[str, Any]:
     """Send each approved demo recipient ONLY their assigned flat's HTML schedule email."""
     recipients = get_allowed_recipients(cfg)
@@ -607,7 +669,10 @@ def send_notifications_to_all(
         flat_no = assignments[norm_email]
         flat_recs = by_flat.get(flat_no, [])
         subj, txt, htm = compose_flat_owner_email(
-            flat_number=flat_no, flat_recs=flat_recs, forecast_date=forecast_date
+            flat_number=flat_no,
+            flat_recs=flat_recs,
+            forecast_date=forecast_date,
+            is_dynamic_surge=is_dynamic_surge,
         )
         if not first_subj:
             first_subj, first_text, first_html = subj, txt, htm

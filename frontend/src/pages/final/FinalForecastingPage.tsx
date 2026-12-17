@@ -61,6 +61,9 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
       );
       if (seq !== requestSeqRef.current) return;
       setData(res);
+      if (nextScope === "building") {
+        void finalApi.setLiveForecastSelection(nextDate, nextDate).catch(() => {});
+      }
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return;
       if (seq !== requestSeqRef.current) return;
@@ -172,7 +175,7 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
               <strong>{data.target_id}</strong> · Forecast Date: <strong>{data.forecast_date}</strong>
               {typeof data.days_beyond_dataset === "number" && data.days_beyond_dataset > 0 && (
                 <span className="ml-2 text-[#64748B]">
-                  ({data.days_beyond_dataset} day(s) beyond {data.last_historical_date ?? "2026-05-31"})
+                  ({data.days_beyond_dataset} day(s) beyond {data.last_historical_date ?? "2026-12-10"})
                 </span>
               )}
             </span>
@@ -205,7 +208,7 @@ export function FinalForecastingPage({ onNavigate }: { onNavigate: (tab: string)
                 </p>
                 <p className="mt-0.5 text-[12px] text-[#334155]">
                   {data.reliability_note ??
-                    "Predictions are generated recursively from the last historical observation (2026-05-31). Uncertainty increases for distant future dates."}
+                    "Predictions are generated recursively from the last historical observation (2026-12-10). Uncertainty increases for distant future dates."}
                 </p>
               </div>
             </div>

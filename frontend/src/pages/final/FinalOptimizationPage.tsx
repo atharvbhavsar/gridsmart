@@ -368,7 +368,7 @@ export function FinalOptimizationPage() {
         <>
           {result.uses_simulated_future_schedules && (
             <div className="rounded-[8px] border border-[#BAE6FD] bg-[#F0F9FF] px-4 py-2.5 text-[13px] text-[#075985]">
-              <strong>Future Forecast Optimization ({result.forecast_date}):</strong> Using recursive ML demand predictions (+{result.forecast_days_beyond_dataset ?? 1} day(s) beyond 2026-05-31) with simulated flexible appliance schedules. No actual future meter readings required.
+              <strong>Future Forecast Optimization ({result.forecast_date}):</strong> Using recursive ML demand predictions (+{result.forecast_days_beyond_dataset ?? 1} day(s) beyond 2026-12-10) with simulated flexible appliance schedules. No actual future meter readings required.
             </div>
           )}
           {/* Pure Peak & Energy KPIs (Stitch Hairline Metric Strip) */}

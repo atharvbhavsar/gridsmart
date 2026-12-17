@@ -18,7 +18,7 @@ class BuildingSpec(BaseModel):
     configured_grid_capacity_kw: float = 420.0
     random_seed: int = 20261208
     start_date: str = "2024-01-01"
-    end_date: str = "2026-05-31"
+    end_date: str = "2026-12-10"
     interval_minutes: int = 15
     data_source: str = "synthetic_final_building"
 

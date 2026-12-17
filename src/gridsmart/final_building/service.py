@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import json
+import os
+import time
 from datetime import UTC, datetime
 from typing import Any
 
@@ -39,6 +41,15 @@ class FinalBuildingService:
         self._multi_horizon_cache: list[dict[str, Any]] | None = None
         self._last_opt: dict[str, Any] | None = None
         self._auth_store: ResidentAuthStore | None = None
+        self._realtime_mgr: Any | None = None
+
+    @property
+    def realtime(self) -> Any:
+        if self._realtime_mgr is None:
+            from gridsmart.final_building.realtime_monitor import RealtimeMonitoringManager
+
+            self._realtime_mgr = RealtimeMonitoringManager(self)
+        return self._realtime_mgr
 
     @property
     def auth_store(self) -> ResidentAuthStore:
@@ -48,6 +59,87 @@ class FinalBuildingService:
                 flats_df=self._df("flats", "flats_master.parquet"),
             )
         return self._auth_store
+
+    def _load_profile_overrides(self) -> dict[str, dict[str, Any]]:
+        path = self.cfg.paths.metadata_dir / "resident_profile_overrides.json"
+        if not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    def update_resident_profile(
+        self,
+        flat_id: str,
+        *,
+        resident_name: str,
+        resident_phone_number: str,
+        resident_email_id: str,
+        occupants: int,
+    ) -> dict[str, Any]:
+        overrides = self._load_profile_overrides()
+        clean_name = resident_name.strip()
+        clean_phone = resident_phone_number.strip()
+        clean_email = resident_email_id.strip()
+        clean_occ = max(1, min(20, int(occupants)))
+        if not clean_name:
+            raise ValueError("Resident name cannot be empty.")
+        if not clean_email or "@" not in clean_email:
+            raise ValueError("Please provide a valid email address.")
+        overrides[flat_id] = {
+            "resident_name": clean_name,
+            "resident_phone_number": clean_phone,
+            "resident_email_id": clean_email,
+            "occupants": clean_occ,
+            "updated_at": datetime.now(UTC).isoformat(),
+        }
+        self.cfg.paths.metadata_dir.mkdir(parents=True, exist_ok=True)
+        path = self.cfg.paths.metadata_dir / "resident_profile_overrides.json"
+        path.write_text(json.dumps(overrides, indent=2), encoding="utf-8")
+        self.auth_store.update_account_contact(flat_id, clean_name, clean_email)
+        return overrides[flat_id]
+
+    def _load_appliance_overrides(self) -> dict[str, list[dict[str, Any]]]:
+        path = self.cfg.paths.metadata_dir / "resident_appliance_overrides.json"
+        if not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    def update_resident_appliances(
+        self, flat_id: str, appliances: list[dict[str, Any]]
+    ) -> list[dict[str, Any]]:
+        cleaned: list[dict[str, Any]] = []
+        for item in appliances:
+            did = str(item.get("device_id", "")).strip()
+            if not did:
+                continue
+            qty = max(1, min(20, int(item.get("quantity", 1))))
+            rated = max(0.01, min(25.0, float(item.get("rated_power_kw", 0.5))))
+            hrs = max(0.5, min(24.0, float(item.get("typical_operating_hours", 1.0))))
+            is_flex = bool(item.get("is_flexible", False))
+            cleaned.append(
+                {
+                    "device_id": did,
+                    "quantity": qty,
+                    "rated_power_kw": round(rated, 2),
+                    "typical_operating_hours": round(hrs, 1),
+                    "is_flexible": is_flex,
+                }
+            )
+        overrides = self._load_appliance_overrides()
+        overrides[flat_id] = cleaned
+        self.cfg.paths.metadata_dir.mkdir(parents=True, exist_ok=True)
+        path = self.cfg.paths.metadata_dir / "resident_appliance_overrides.json"
+        path.write_text(json.dumps(overrides, indent=2), encoding="utf-8")
+        if self._realtime_mgr is not None:
+            self._realtime_mgr.refresh_flat_appliances(flat_id, cleaned)
+        return cleaned
 
     def _load_opt_history(self) -> list[dict[str, Any]]:
         path = self.cfg.paths.metadata_dir / "optimization_history.json"
@@ -77,7 +169,17 @@ class FinalBuildingService:
         history.append(entry)
         history = history[-20:]
         path = self.cfg.paths.metadata_dir / "optimization_history.json"
-        path.write_text(json.dumps(history, indent=2), encoding="utf-8")
+        tmp = self.cfg.paths.metadata_dir / f".optimization_history_{os.getpid()}.tmp"
+        payload = json.dumps(history, indent=2)
+        for attempt in range(4):
+            try:
+                tmp.write_text(payload, encoding="utf-8")
+                os.replace(tmp, path)
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
+                time.sleep(0.05)
 
     def _get_persisted_opt_for_date(self, forecast_date: str) -> dict[str, Any] | None:
         for entry in reversed(self._load_opt_history()):
@@ -139,8 +241,7 @@ class FinalBuildingService:
         }
         return np.array([[row_map[c] for c in feat_cols]], dtype=np.float32)
 
-    @staticmethod
-    def _horizon_metadata(days_beyond: int) -> tuple[str, str]:
+    def _horizon_metadata(self, days_beyond: int) -> tuple[str, str]:
         if days_beyond <= 0:
             return (
                 "historical",
@@ -615,6 +716,18 @@ class FinalBuildingService:
             raise KeyError(f"Flat not found: {flat_id_or_num}")
         f_row = m.iloc[0].to_dict()
         fid = str(f_row["Flat_ID"])
+        override = self._load_profile_overrides().get(fid, {})
+        if override:
+            f_row["Resident_Name"] = override.get("resident_name", f_row["Resident_Name"])
+            f_row["Resident_Phone_Number"] = override.get(
+                "resident_phone_number", f_row["Resident_Phone_Number"]
+            )
+            f_row["Resident_Email_ID"] = override.get(
+                "resident_email_id", f_row["Resident_Email_ID"]
+            )
+            f_row["Number_of_Occupants"] = override.get(
+                "occupants", f_row["Number_of_Occupants"]
+            )
         area_sqft = int(f_row["House_Area_sqft"])
 
         fh = hflat[hflat["Flat_ID"] == fid].sort_values("timestamp_start").copy()
@@ -687,42 +800,55 @@ class FinalBuildingService:
         f_apps = apps[apps["Flat_ID"] == fid].sort_values(
             ["Is_Flexible", "Device_Priority"], ascending=[False, True]
         )
+        app_ovr_map = {
+            str(x["device_id"]): x for x in self._load_appliance_overrides().get(fid, [])
+        }
         f_ops = ops[(ops["Flat_ID"] == fid) & (ops["Date"].astype(str) == selected_date)]
         ops_energy_map = f_ops.groupby("Appliance_Name")["Energy_Consumed_kWh"].sum().to_dict()
 
         app_list = []
         breakdown = []
         for a in f_apps.to_dict(orient="records"):
+            did = str(a["Device_ID"])
             nm = str(a["Appliance_Name"])
-            sim_kwh = float(ops_energy_map.get(nm, a["Typical_Daily_Energy_kWh"]))
+            ovr = app_ovr_map.get(did, {})
+            qty = int(ovr.get("quantity", a["Quantity"]))
+            rated_kw = float(ovr.get("rated_power_kw", a["Rated_Power_kW"]))
+            typ_hrs = float(ovr.get("typical_operating_hours", a["Typical_Daily_Operating_Hours"]))
+            is_flex = bool(ovr.get("is_flexible", a["Is_Flexible"]))
+            sim_kwh = (
+                round(rated_kw * typ_hrs, 2)
+                if ovr
+                else float(ops_energy_map.get(nm, a["Typical_Daily_Energy_kWh"]))
+            )
             is_active = bool(
-                not a["Is_Flexible"] and (hour >= 6 or nm in ("Refrigerator", "Wi-Fi Router"))
+                not is_flex and (hour >= 6 or nm in ("Refrigerator", "Wi-Fi Router"))
             )
             if self._last_opt and self._last_opt["forecast_date"] == selected_date:
                 rec_match = [
                     r
                     for r in self._last_opt["device_recommendations"]
-                    if r["device_id"] == a["Device_ID"]
+                    if r["device_id"] == did
                 ]
                 if rec_match and hour in rec_match[0]["recommended_slots"]:
                     is_active = True
             app_list.append(
                 {
-                    "device_id": str(a["Device_ID"]),
+                    "device_id": did,
                     "appliance_name": nm,
                     "category": str(a["Appliance_Category"]),
-                    "quantity": int(a["Quantity"]),
-                    "rated_power_kw": float(a["Rated_Power_kW"]),
-                    "typical_operating_hours": float(a["Typical_Daily_Operating_Hours"]),
+                    "quantity": qty,
+                    "rated_power_kw": rated_kw,
+                    "typical_operating_hours": typ_hrs,
                     "simulated_daily_kwh": round(sim_kwh, 2),
-                    "is_flexible": bool(a["Is_Flexible"]),
+                    "is_flexible": is_flex,
                     "is_interruptible": bool(a["Is_Interruptible"]),
                     "active_at_selected_hour": is_active,
                     "allowed_window": (
                         f"{a['Earliest_Operating_Time']}–{a['Latest_Completion_Time']}"
                     ),
                     "eligibility_status": (
-                        "Flexible (Eligible)" if bool(a["Is_Flexible"]) else "Protected Essential"
+                        "Flexible (Eligible)" if is_flex else "Protected Essential"
                     ),
                 }
             )
@@ -1191,6 +1317,7 @@ class FinalBuildingService:
         *,
         flat_assignments: dict[str, str] | None = None,
         allow_duplicate: bool = False,
+        is_dynamic_surge: bool = False,
     ) -> dict[str, Any]:
         if not self._last_opt:
             self.optimize_building()
@@ -1203,6 +1330,7 @@ class FinalBuildingService:
             cfg=self.cfg,
             flat_assignments=flat_assignments,
             allow_duplicate=allow_duplicate,
+            is_dynamic_surge=is_dynamic_surge,
         )
 
     def send_flat_owner_email(

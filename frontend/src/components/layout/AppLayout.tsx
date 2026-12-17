@@ -4,12 +4,14 @@ import {
   BarChart3,
   Building2,
   Calendar,
+  Cpu,
   FileText,
   Home,
   LogOut,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  Radio,
   Sliders,
   X,
   type LucideIcon,
@@ -19,6 +21,8 @@ import { useAppState } from "../../context/AppStateContext";
 export type EnvironmentMode = "final" | "uci";
 export type TabId =
   | "building_overview"
+  | "live_monitoring"
+  | "meter_room"
   | "flats"
   | "forecasting"
   | "performance"
@@ -40,6 +44,8 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const FINAL_NAV_ITEMS: NavItem[] = [
   { id: "building_overview", label: "Building Overview", icon: Building2 },
+  { id: "live_monitoring", label: "Live Monitoring", icon: Radio },
+  { id: "meter_room", label: "Virtual Smart Meter Room", icon: Cpu },
   { id: "flats", label: "Flat Management", icon: Home },
   { id: "forecasting", label: "Demand Forecasting", icon: Activity },
   { id: "performance", label: "Model Performance", icon: BarChart3 },
